@@ -517,8 +517,23 @@ First results at threshold 0.3 (share of files where the category fires):
 
 - Threats (chainsaw, engines, saws, fireworks) are found almost always (98%).
 - Main problem: **false threat alarms on background sound**, 31% overall and **15 of 20 wind
-  clips** (wind is heard as a vehicle). Still to do: threshold choice, gating (wind, music,
-  silence) and README findings.
+  clips** (wind is heard as a vehicle).
+
+First gating test (`scripts/week2_day3_gating.py` -> `data/results/week2_day3_gating.md`, cached
+scores, threshold 0.3), share of files raising a threat alarm:
+
+| rule | threat (recall) | human | species | background | wind | thunderstorm |
+|---|---|---|---|---|---|---|
+| A: any frame >= 0.3 | 98% | 9% | 16% | 31% | 75% | 85% |
+| B: A + threat > background in the same frame | 98% | 9% | 16% | 31% | 75% | 85% |
+| C: B on 2 consecutive frames (~1.4 s) | 92% | 3% | 7% | **14%** | 55% | 35% |
+
+- Rule B changes nothing: on wind, YAMNet's vehicle score is higher than its wind score, so
+  comparing the two cannot separate them.
+- Requiring the threat on 2 consecutive frames (C) **halves false alarms** (background 31% -> 14%,
+  species 16% -> 7%) for a small loss of recall (98% -> 92%).
+- Wind is still a problem (55%). Still to do: other thresholds, music / silence gating, and
+  whether video can confirm a vehicle (fusion, Day 5).
 
 ## Setup on a new machine
 
