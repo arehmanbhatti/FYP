@@ -499,7 +499,7 @@ Same detections (species_v2, conf 0.25, every 3rd frame) scored both ways on the
   peafowl_running (people talking), boar_berlin and nilgai_zoo carry natural sound. The fusion
   layer must ignore music and silence instead of trusting them.
 
-## Week 2 Day 3 (in progress): pretrained YAMNet audio branch
+## Week 2 Day 3: pretrained YAMNet audio branch
 
 `scripts/week2_day3_yamnet.py` -> `data/results/week2_day3_yamnet.md`. YAMNet's classes are
 mapped to threat / human / animal / background; a file's score per category is its peak over
@@ -532,8 +532,41 @@ scores, threshold 0.3), share of files raising a threat alarm:
   comparing the two cannot separate them.
 - Requiring the threat on 2 consecutive frames (C) **halves false alarms** (background 31% -> 14%,
   species 16% -> 7%) for a small loss of recall (98% -> 92%).
-- Wind is still a problem (55%). Still to do: other thresholds, music / silence gating, and
-  whether video can confirm a vehicle (fusion, Day 5).
+- Wind is still a problem (55%).
+
+Final rule (`scripts/week2_day3_rules.py` -> `data/results/week2_day3_rules.md`, cached scores).
+Looking at which YAMNet class fires showed the cause of the wind alarms:
+
+- Wind and rain fire YAMNet's generic parent class **"Vehicle"** (all 78 wind frames above 0.3),
+  almost never a specific one. Real vehicle threats usually also fire a specific class
+  (Engine, Helicopter, car horn, Chainsaw).
+- Thunderstorms fire **"Explosion"**, which fireworks also use.
+
+So the chosen rule is: threat score >= 0.3; **"Vehicle" counts only if a specific vehicle /
+engine / power tool class is >= 0.15** in the same frame; **explosion classes do not count in a
+frame where Thunder / Thunderstorm is >= 0.05**; and the alarm needs **2 consecutive frames**.
+
+| files raising a threat alarm | baseline (any frame >= 0.3) | chosen rule |
+|---|---|---|
+| threat (recall) | 98% | **91%** |
+| human | 9% | 3% |
+| confuser animals | 6% | 1% |
+| target species | 16% | 6% |
+| background | 31% | **4%** |
+| wind | 75% | **10%** |
+| rain | 40% | 0% |
+| thunderstorm | 85% | 15% |
+
+- **False threat alarms on background fall from 31% to 4%** (wind 75% -> 10%) for a recall loss
+  of 98% -> 91%. Recall per label: chainsaw 100%, engine 95%, helicopter 95%, fireworks 90%,
+  hand saw 85%, car horn 80% (horns are short, so 2 consecutive frames hurts them most).
+- Raising only the threshold cannot do this: thr 0.4 with 3 frames still gives 20% wind alarms at
+  81% recall.
+- Music / silence gating changes nothing: 2,369 of 13,706 frames are music or silence, but none
+  of them carries a threat score >= 0.3, so the gate is not needed for threat alarms.
+- Caveat: the rule was chosen on the same test set it is reported on (20 files per label), so
+  the numbers are optimistic. Day 7 checks it on the test videos' audio, and Day 5 fusion can
+  ask the video branch to confirm a vehicle.
 
 ## Setup on a new machine
 
@@ -570,6 +603,9 @@ venv\Scripts\python.exe scripts\video_pipeline.py --source data\sample_videos\ja
 venv\Scripts\python.exe scripts\week2_tracking_eval.py   (Week 2 Day 1: tracking vs per-frame labels)
 venv\Scripts\python.exe scripts\download_audio.py   (Week 2 Day 2: audio test set, iNaturalist + ESC-50)
 venv\Scripts\python.exe scripts\check_audio.py      (Week 2 Day 2: audio quality check with YAMNet)
+venv\Scripts\python.exe scripts\week2_day3_yamnet.py   (Week 2 Day 3: YAMNet categories, fills the score cache)
+venv\Scripts\python.exe scripts\week2_day3_gating.py   (Week 2 Day 3: first gating test, cached scores)
+venv\Scripts\python.exe scripts\week2_day3_rules.py    (Week 2 Day 3: final threat alarm rule, cached scores)
 ```
 
 On 8 GB RAM, close Chrome and other heavy apps while training; `--workers 1` uses less RAM.
@@ -607,6 +643,7 @@ FYP/
     week2_tracking_eval.py  Week 2 Day 1: tracking vs per-frame labels on the test clips
     audio_utils.py          Week 2: audio decoding (PyAV) and YAMNet
     download_audio.py, check_audio.py   Week 2 Day 2: audio test set and quality check
+    week2_day3_yamnet.py, week2_day3_gating.py, week2_day3_rules.py   Week 2 Day 3: YAMNet categories and threat alarm rule
     make_report.py, make_week1_report.py   PDF reports
   requirements.txt
 ```
