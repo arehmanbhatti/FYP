@@ -15,10 +15,17 @@ Three detectors run on each processed frame:
     the species model does not know; these are reported as 'unknown_animal'
     instead of being forced into one of the 8 species (turn off with --no-unknown)
 
+Week 2 Day 1: ByteTrack tracking (scripts/tracking.py). Each animal / person gets a track ID,
+its label is a vote over the whole track (no more frame-to-frame label flicker), and alerts are
+raised once per confirmed track (= per individual) instead of once per label every 10 s.
+--no-track gives the Week 1 behaviour.
+
 Outputs in data/results/pipeline/:
   <video>_annotated.mp4   frames with boxes and labels
   <video>_detections.csv  every detection: time, frame, label, confidence, box
-  <video>_alerts.csv      one alert per label per COOLDOWN_SEC of video
+  <video>_alerts.csv      with tracking: one alert per confirmed track (+1 if unknown -> species);
+                          without: one alert per label per COOLDOWN_SEC of video
+  <video>_tracks.csv      with tracking: one row per track (id, label, vote share, first / last seen)
 
 Usage:
     python scripts/video_pipeline.py --source data/sample_videos/leopard_india.webm
@@ -32,6 +39,8 @@ from pathlib import Path
 
 import cv2
 from ultralytics import YOLO
+
+from tracking import MultiTracker
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "results" / "pipeline"
@@ -101,10 +110,11 @@ def detect(species_model, person_model, frame, conf, species_imgsz, generic_mode
 
 
 def draw(frame, found):
-    for label, c, (x1, y1, x2, y2), is_person in found:
+    """found: [(label, conf, box, is_person)] or, with tracking, [(label, conf, box, is_person, track_id)]."""
+    for label, c, (x1, y1, x2, y2), is_person, *tid in found:
         color = PERSON_COLOR if is_person else UNKNOWN_COLOR if label == "unknown_animal" else SPECIES_COLOR
         cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
-        text = f"{label} {c:.2f}"
+        text = f"{label} #{tid[0]} {c:.2f}" if tid else f"{label} {c:.2f}"
         (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2)
         cv2.rectangle(frame, (x1, max(0, y1 - th - 8)), (x1 + tw + 6, y1), color, -1)
         cv2.putText(frame, text, (x1 + 3, y1 - 5), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
@@ -134,6 +144,7 @@ def main():
     parser.add_argument("--show", action="store_true", help="show a live window (press q to stop)")
     parser.add_argument("--no-unknown", action="store_true", help="skip the unknown-animal detector")
     parser.add_argument("--out", default=str(OUT), help="output folder")
+    parser.add_argument("--no-track", action="store_true", help="Week 1 behaviour: no tracking, per-label alerts")
     args = parser.parse_args()
     out = Path(args.out)
 
@@ -158,27 +169,45 @@ def main():
     det_file = open(out / f"{stem}_detections.csv", "w", newline="", encoding="utf-8")
     alert_file = open(out / f"{stem}_alerts.csv", "w", newline="", encoding="utf-8")
     det_log, alert_log = csv.writer(det_file), csv.writer(alert_file)
-    det_log.writerow(["timestamp", "video_time_s", "frame", "label", "conf", "x1", "y1", "x2", "y2"])
-    alert_log.writerow(["timestamp", "video_time_s", "label", "conf", "type"])
+    det_log.writerow(["timestamp", "video_time_s", "frame", "label", "conf", "x1", "y1", "x2", "y2",
+                      "track_id", "track_label"])
+    alert_log.writerow(["timestamp", "video_time_s", "label", "conf", "type", "track_id"])
+    tracker = None if args.no_track else MultiTracker(updates_per_sec=fps / args.every)
 
     last_alert, recent, found, idx, n_det = {}, [], [], 0, 0
+
+    def alert(t, now, label, c, is_person, tid=""):
+        kind = "HUMAN INTRUSION" if is_person else "WILDLIFE"
+        alert_log.writerow([now, f"{t:.2f}", label, f"{c:.3f}", kind, tid])
+        recent[:] = [a for a in recent if t - a[0] <= BANNER_SEC] + [(t, kind, label, c)]
+        print(f"[ALERT {t:6.1f}s] {kind}: {label} ({c:.2f})" + (f" track #{tid}" if tid != "" else ""))
+
     while True:
         ok, frame = cap.read()
         if not ok:
             break
         t = idx / fps
         if idx % args.every == 0:
-            found = detect(species_model, person_model, frame, args.conf, args.species_imgsz, generic_model)
+            raw = detect(species_model, person_model, frame, args.conf, args.species_imgsz, generic_model)
             now = datetime.now().isoformat(timespec="seconds")
-            for label, c, box, is_person in found:
-                det_log.writerow([now, f"{t:.2f}", idx, label, f"{c:.3f}", *box])
-                n_det += 1
-                if t - last_alert.get(label, -COOLDOWN_SEC) >= COOLDOWN_SEC:
-                    last_alert[label] = t
-                    kind = "HUMAN INTRUSION" if is_person else "WILDLIFE"
-                    alert_log.writerow([now, f"{t:.2f}", label, f"{c:.3f}", kind])
-                    recent = [a for a in recent if t - a[0] <= BANNER_SEC] + [(t, kind, label, c)]
-                    print(f"[ALERT {t:6.1f}s] {kind}: {label} ({c:.2f})")
+            if tracker is None:
+                found = raw
+                for label, c, box, is_person in found:
+                    det_log.writerow([now, f"{t:.2f}", idx, label, f"{c:.3f}", *box, "", ""])
+                    n_det += 1
+                    if t - last_alert.get(label, -COOLDOWN_SEC) >= COOLDOWN_SEC:
+                        last_alert[label] = t
+                        alert(t, now, label, c, is_person)
+            else:
+                found = []
+                for st, c, box in tracker.update(raw, t):
+                    label = st.label
+                    found.append((label, c, box, st.is_person, st.tid))
+                    det_log.writerow([now, f"{t:.2f}", idx, label, f"{c:.3f}", *box, st.tid, label])
+                    n_det += 1
+                    if st.should_alert():
+                        st.alerted = label
+                        alert(t, now, label, c, st.is_person, st.tid)
         draw(frame, found)
         frame = cv2.resize(frame, out_size) if scale < 1 else frame
         draw_alerts(frame, recent, t)
@@ -194,6 +223,15 @@ def main():
     det_file.close()
     alert_file.close()
     cv2.destroyAllWindows()
+    if tracker is not None:
+        with open(out / f"{stem}_tracks.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["track_id", "kind", "label", "vote_share", "hits", "confirmed", "first_s", "last_s", "votes"])
+            for (kind, _), st in sorted(tracker.tracks.items()):
+                votes = "; ".join(f"{k}={v:.2f}" for k, v in sorted(st.votes.items(), key=lambda kv: -kv[1]))
+                w.writerow([st.tid, "person" if kind == "p" else "animal", st.label, f"{st.share():.2f}", st.hits,
+                            st.confirmed, f"{st.first_t:.2f}", f"{st.last_t:.2f}", votes])
+        print("Individuals (confirmed tracks):", tracker.summary() or "none")
     print(f"\n{idx} frames, {n_det} detections logged. Outputs in {out}")
 
 

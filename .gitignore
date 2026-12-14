@@ -37,3 +37,10 @@ models/
 data/results/v2_review/
 data/build_v2_log.txt
 data/train_v2_log.txt
+
+# Week 2 audio test set (rebuild with scripts/download_audio.py; attribution/summary/check are tracked)
+data/audio/inat/
+data/audio/esc50/
+
+# TF Hub model cache (YAMNet, auto-downloaded by scripts/audio_utils.py)
+weights/tfhub/

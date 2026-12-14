@@ -402,6 +402,103 @@ wrong label. v1 runs without the unknown-animal detector, as in Week 1.
 - **Caveat:** test boxes are still automatic pseudo-labels, and the IR images are synthetic, not real
   camera-trap footage. Roboflow review, Pakistan data and a field test are next.
 
+## Week 2 plan: complete the base paper's AI system
+
+Week 1 built the visual branch and the output layer. Week 2 adds the rest of the base paper's
+pipeline (Velpula et al. 2026): tracking, the YAMNet audio branch and the fusion layer. Backend,
+database and dashboard follow in Week 3, once the AI output format is final.
+
+| Day | Task | Expected result |
+|---|---|---|
+| 1 | ByteTrack tracking, per-track label voting, one alert per individual | Stable labels, fewer false alerts, individual counts |
+| 2 | Audio setup: extract audio from video, install YAMNet, collect test sounds (species calls, speech, gunshot, chainsaw, vehicle) | Audio test set with sources and licences |
+| 3 | YAMNet audio branch: 521 AudioSet classes mapped to threat / human / animal / background | Pretrained audio results per category |
+| 4 | Species calls: small classifier on YAMNet embeddings for target species where calls exist | Audio species accuracy vs pretrained mapping |
+| 5 | Fusion layer: time-aligned late fusion of video tracks and audio events, alert levels | Fusion rules and their effect on alerts |
+| 6 | Integrate audio + fusion into `video_pipeline.py`, test on clips with sound | One multimodal pipeline, CSV logs with audio |
+| 7 | Evaluation, report, supervisor demo | Week 2 report and demo video |
+
+Manual box review in Roboflow (Week 1 caveat) needs a person, so it runs alongside: the
+scripts above do not depend on it.
+
+## Week 2 Day 1: tracking (ByteTrack)
+
+`scripts/tracking.py`, used by `video_pipeline.py` by default (`--no-track` = Week 1 behaviour).
+
+- Ultralytics' ByteTrack gives every animal and person a track ID. Animals (8 species and
+  `unknown_animal`) share one class-agnostic tracker, so a label flip does not break the track;
+  people have their own tracker, so a person track can never be voted into an animal.
+- A track's label is a confidence-weighted vote over all its detections (`unknown_animal` counts
+  half). The box on screen shows the voted label and the track ID (`golden_jackal #3 0.81`).
+- A track is confirmed after 5 detections. Alerts are raised once per confirmed track (one per
+  individual), plus once more if an `unknown_animal` track turns out to be a target species.
+  Week 1 raised one alert per label every 10 s, so a single wrong frame was enough for an alert.
+- The tracker keeps a lost track for 3 s of video, whatever the frame rate.
+- New output `<video>_tracks.csv`: one row per track with its final label, vote share and votes.
+
+Evaluation: `scripts/week2_tracking_eval.py` -> `data/results/week2_day1_tracking.md`.
+Same detections (species_v2, conf 0.25, every 3rd frame) scored both ways on the 14 test clips:
+
+| Total over 14 clips | Week 1 (per frame) | Week 2 (tracked) |
+|---|---|---|
+| boxes with the correct label | 1647 | **1863** (+13%) |
+| boxes with a wrong label | 480 | **345** (-28%) |
+| label flicker on the same object | 163 | **6** |
+| correct alerts | 12 | 18 |
+| wrong alerts | 26 | **9** (-65%) |
+
+### Observations
+- **Flicker is gone:** jackals 126 -> 3 label changes. Its wrong boxes fall from 68 to 7, mostly
+  frames where one jackal briefly looked like a striped hyena.
+- **Wrong alerts drop by about two thirds**, because one bad frame no longer raises an alert: a
+  track needs 5 detections. Human hiking 5 -> 1, gazelle (impala) 5 -> 2, spotted hyena 1 -> 0.
+- **Tracking cannot fix a model that is consistently wrong.** The impala clip is still 'nilgai'
+  on every frame (201 -> 189 wrong boxes), and the stork on the crocodile clip is still a person
+  (2 alerts). These need better data, not tracking.
+- **Individual counts are an upper bound.** On the jackals clip, 9 tracks are confirmed, more
+  than the number of animals in the clip, because tracks break when jackals cross, leave the frame
+  or the camera cuts. The jackals' "correct alerts" 3 -> 9 is the same effect.
+
+## Week 2 Day 2: audio setup and test set
+
+- Installed TensorFlow 2.22, TensorFlow Hub and PyAV. `scripts/audio_utils.py` decodes the sound
+  of any audio or video file to 16 kHz mono (PyAV, no separate ffmpeg) and runs **YAMNet**
+  (Google, trained on AudioSet, 521 classes; 0.96 s frames every 0.48 s, a 1024-d embedding per
+  frame). The model is cached in `weights/tfhub/`.
+- Wikimedia Commons (source of the Week 1 videos) is blocked on the project network, so the
+  audio comes from two other sources (`scripts/download_audio.py`, licences and authors in
+  `data/audio/attribution.csv`):
+  - **iNaturalist** research-grade sound observations, open licence, one sound per observation:
+    peafowl 80, golden jackal 80, wild boar 40, leopard 3.
+  - **ESC-50** (Piczak 2015, CC BY-NC 3.0), 20 clips of 5 s per class, spread over the 5 folds:
+    threat (chainsaw, engine, hand saw, car horn, helicopter, fireworks), human (footsteps,
+    laughing, coughing, sneezing, clapping, breathing), confuser animals (dog, pig, cow, sheep,
+    cat, rooster, hen, crow, frog) and background (wind, rain, thunderstorm, crickets, insects,
+    birds, fire, water drops).
+  - Total **783 files**: 580 ESC-50 + 203 iNaturalist.
+- Quality check (`scripts/check_audio.py` -> `data/results/week2_day2_audio_check.md`,
+  per file in `data/audio/check.csv`): 1 iNaturalist jackal file does not decode, 3 recordings
+  are silent and 8 are flagged as music.
+
+### Findings
+- **Only 4 of the 8 species can be recognised by sound.** iNaturalist has no open-licence
+  sound observation for chinkara, striped hyena, nilgai or mugger, and leopard has only 3.
+  These animals are mostly silent. Audio species recognition (Day 4) is therefore limited to
+  peafowl, jackal and boar; for the rest, the audio branch can only detect threats and people.
+- **No gunshot or human speech recordings** in any reachable source. YAMNet has
+  "Gunshot, gunfire", "Machine gun" and "Speech" classes, so they can still be detected, but
+  without test data we cannot measure how well. Fireworks is the closest impulsive sound.
+- **Averaging YAMNet over a whole file hides short events.** Sneezing, coughing and car horn
+  are mostly "Silence" on average, because ESC-50 clips are padded with silence. Day 3 has to
+  score per 0.96 s frame (peak), not per file.
+- **Wind is heard as a vehicle** (12 of 20 wind clips have "Vehicle" as the top class). In the
+  field this would be a false threat alarm, so Day 3 must measure it.
+- **Most test clips have unusable sound for fusion:** leopard_india has a music soundtrack,
+  boar_bulgaria and the jaguarundi camera trap are silent, gazelle has no audio, and
+  leopard_tree, crocodile_nile and hyena_spotted are mostly safari-vehicle noise. Only
+  peafowl_running (people talking), boar_berlin and nilgai_zoo carry natural sound. The fusion
+  layer must ignore music and silence instead of trusting them.
+
 ## Setup on a new machine
 
 Large files are not in git (venv, photos, videos, weights). Rebuild them:
@@ -433,6 +530,10 @@ venv\Scripts\python.exe scripts\train.py --data data/yolo_dataset_v2/data.yaml -
 venv\Scripts\python.exe scripts\train.py --model yolo12n.pt --data data/yolo_dataset_v2/data.yaml --name species_v12
 venv\Scripts\python.exe scripts\evaluate_v2.py
 venv\Scripts\python.exe scripts\video_pipeline.py --source data\sample_videos\jackals.webm --conf 0.40 --out data\results\demo   (supervisor demo: boxes + alert banner)
+venv\Scripts\python.exe scripts\video_pipeline.py --source data\sample_videos\jackals.webm --no-track   (Week 1 behaviour, no tracking)
+venv\Scripts\python.exe scripts\week2_tracking_eval.py   (Week 2 Day 1: tracking vs per-frame labels)
+venv\Scripts\python.exe scripts\download_audio.py   (Week 2 Day 2: audio test set, iNaturalist + ESC-50)
+venv\Scripts\python.exe scripts\check_audio.py      (Week 2 Day 2: audio quality check with YAMNet)
 ```
 
 On 8 GB RAM, close Chrome and other heavy apps while training; `--workers 1` uses less RAM.
@@ -451,6 +552,7 @@ FYP/
     yolo_dataset_v2/        v2 set: more photos, negatives, IR copies, train/val/test
     sample_images/          test images
     sample_videos/          test clips (Day 3 / Day 7)
+    audio/                  Week 2 audio test set (iNaturalist + ESC-50), attribution.csv
     results/                Day 3/5/7 summaries, annotated images, pipeline output
   runs/species_v1/          fine-tuned model (weights/best.pt) and training plots
   runs/species_v2/, species_v12/   v2 models (YOLO11n, YOLO12n)
@@ -465,6 +567,10 @@ FYP/
     day7_videos.py          Day 7 prototype vs pretrained on test clips
     download_more.py, build_yolo_dataset_v2.py   v2 data and dataset
     evaluate_v2.py          v1 / v2 / v12 comparison on the v2 test split
+    tracking.py             Week 2: ByteTrack tracking + per-track label voting
+    week2_tracking_eval.py  Week 2 Day 1: tracking vs per-frame labels on the test clips
+    audio_utils.py          Week 2: audio decoding (PyAV) and YAMNet
+    download_audio.py, check_audio.py   Week 2 Day 2: audio test set and quality check
     make_report.py, make_week1_report.py   PDF reports
   requirements.txt
 ```

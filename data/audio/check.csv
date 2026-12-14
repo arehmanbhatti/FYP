@@ -1,0 +1,784 @@
+file,group,label,decodes,duration_s,dbfs,flags,yamnet_top3
+inat/indian_peafowl/38547156_57545.mp3,species,indian_peafowl,True,9.8,-20.9,,"Animal 0.46; Cat 0.32; Domestic animals, pets 0.30"
+inat/indian_peafowl/44092529_78678.mp3,species,indian_peafowl,True,10.1,-18.6,,"Animal 0.42; Domestic animals, pets 0.21; Wild animals 0.19"
+inat/indian_peafowl/47755581_98550.m4a,species,indian_peafowl,True,7.1,-41.4,,"Animal 0.56; Livestock, farm animals, working animals 0.29; Fowl 0.26"
+inat/indian_peafowl/52658029_119583.m4a,species,indian_peafowl,True,6.0,-53.7,,"Outside, rural or natural 0.24; Animal 0.10; Insect 0.08"
+inat/indian_peafowl/59401916_136005.m4a,species,indian_peafowl,True,24.5,-50.1,,Animal 0.44; Bird 0.33; Wild animals 0.31
+inat/indian_peafowl/60194074_137372.m4a,species,indian_peafowl,True,22.0,-24.9,,"Animal 0.17; Outside, rural or natural 0.16; Bird 0.10"
+inat/indian_peafowl/80214172_232762.wav,species,indian_peafowl,True,7.1,-54.2,,Animal 0.51; Bird 0.26; Wild animals 0.25
+inat/indian_peafowl/85314094_266220.mp3,species,indian_peafowl,True,12.7,-23.5,,"Animal 0.47; Wild animals 0.29; Outside, rural or natural 0.22"
+inat/indian_peafowl/85317334_266231.mp3,species,indian_peafowl,True,55.0,-37.2,,Animal 0.55; Wild animals 0.43; Bird 0.35
+inat/indian_peafowl/87749390_278083.mp3,species,indian_peafowl,True,6.4,-27.3,,Vehicle 0.23; Clip-clop 0.10; Horse 0.10
+inat/indian_peafowl/87844980_278915.m4a,species,indian_peafowl,True,6.4,-35.5,,"Animal 0.47; Goat 0.23; Livestock, farm animals, working animals 0.18"
+inat/indian_peafowl/97291925_313267.m4a,species,indian_peafowl,True,5.5,-23.8,,Vehicle 0.25; Camera 0.12; Single-lens reflex camera 0.10
+inat/indian_peafowl/98235354_322703.m4a,species,indian_peafowl,True,9.4,-30.5,,Animal 0.55; Bird 0.29; Wild animals 0.25
+inat/indian_peafowl/105911499_352158.wav,species,indian_peafowl,True,7.0,-9.7,,Whale vocalization 0.15; Animal 0.08; Wind 0.07
+inat/indian_peafowl/108565035_370386.wav,species,indian_peafowl,True,5.0,-26.8,,Speech 0.21; Animal 0.18; Cat 0.14
+inat/indian_peafowl/110816035_388137.wav,species,indian_peafowl,True,9.3,-50.7,,"Outside, rural or natural 0.40; Environmental noise 0.21; Animal 0.17"
+inat/indian_peafowl/110828677_388214.wav,species,indian_peafowl,True,5.9,-55.2,,"Outside, rural or natural 0.20; Animal 0.19; Wild animals 0.10"
+inat/indian_peafowl/112552951_402450.m4a,species,indian_peafowl,True,19.2,-34.3,,Animal 0.34; Wild animals 0.15; Bird 0.15
+inat/indian_peafowl/112789248_404143.m4a,species,indian_peafowl,True,8.8,-36.8,,"Animal 0.14; Outside, rural or natural 0.11; Vehicle 0.09"
+inat/indian_peafowl/114651795_419894.m4a,species,indian_peafowl,True,9.3,-35.1,,"Domestic animals, pets 0.31; Animal 0.31; Cat 0.14"
+inat/indian_peafowl/120531532_463446.m4a,species,indian_peafowl,True,25.7,-47.7,,"Silence 0.52; Inside, small room 0.06; Buzzer 0.04"
+inat/indian_peafowl/121028793_466610.m4a,species,indian_peafowl,True,7.3,-51.2,,"Animal 0.33; Fowl 0.24; Livestock, farm animals, working animals 0.23"
+inat/indian_peafowl/126329766_499613.m4a,species,indian_peafowl,True,5.1,-25.7,,"Animal 0.44; Livestock, farm animals, working animals 0.21; Crow 0.12"
+inat/indian_peafowl/128645938_510534.m4a,species,indian_peafowl,True,16.8,-33.3,,Crow 0.95; Animal 0.93; Bird 0.89
+inat/indian_peafowl/144718749_574574.m4a,species,indian_peafowl,True,9.8,-45.6,,"Water 0.18; Outside, rural or natural 0.16; Stream 0.12"
+inat/indian_peafowl/146752293_585631.m4a,species,indian_peafowl,True,10.3,-35.8,,"Outside, rural or natural 0.27; Animal 0.10; Silence 0.10"
+inat/indian_peafowl/155196732_645981.mp3,species,indian_peafowl,True,6.0,-68.7,silent,Silence 1.00; Speech 0.00; Music 0.00
+inat/indian_peafowl/157041899_659230.m4a,species,indian_peafowl,True,19.0,-27.3,,Animal 0.42; Bird 0.40; Wild animals 0.38
+inat/indian_peafowl/157896049_667028.wav,species,indian_peafowl,True,14.0,-51.3,,Silence 0.45; Animal 0.18; Bird 0.10
+inat/indian_peafowl/157934168_667322.wav,species,indian_peafowl,True,9.1,-45.1,,"Animal 0.40; Cat 0.22; Domestic animals, pets 0.21"
+inat/indian_peafowl/159055987_676297.m4a,species,indian_peafowl,True,10.7,-38.2,,Animal 0.24; Vehicle 0.14; Crow 0.13
+inat/indian_peafowl/159096730_676551.wav,species,indian_peafowl,True,5.5,-23.4,,Animal 0.32; Wild animals 0.26; Bird 0.24
+inat/indian_peafowl/162815860_705965.wav,species,indian_peafowl,True,12.9,-34.6,,Snoring 0.30; Breathing 0.28; Silence 0.17
+inat/indian_peafowl/163038561_707581.wav,species,indian_peafowl,True,30.0,-35.1,,"Speech 0.36; Animal 0.09; Outside, rural or natural 0.08"
+inat/indian_peafowl/164486774_718050.m4a,species,indian_peafowl,True,8.8,-26.3,,"Animal 0.35; Outside, rural or natural 0.25; Bird 0.16"
+inat/indian_peafowl/166512794_732244.wav,species,indian_peafowl,True,7.6,-22.9,,Emergency vehicle 0.23; Vehicle 0.21; Ambulance (siren) 0.15
+inat/indian_peafowl/166514681_732254.wav,species,indian_peafowl,True,5.8,-46.5,,"Speech 0.23; Animal 0.23; Domestic animals, pets 0.17"
+inat/indian_peafowl/169663809_752459.wav,species,indian_peafowl,True,5.6,-22.1,,"Animal 0.17; Outside, rural or natural 0.09; Vehicle 0.06"
+inat/indian_peafowl/171364310_761321.m4a,species,indian_peafowl,True,11.4,-41.2,,"Insect 0.30; Animal 0.29; Outside, rural or natural 0.28"
+inat/indian_peafowl/173262768_770707.wav,species,indian_peafowl,True,7.3,-41.7,,"Animal 0.31; Wild animals 0.17; Outside, rural or natural 0.17"
+inat/indian_peafowl/175902260_782168.m4a,species,indian_peafowl,True,33.7,-34.7,,Animal 0.53; Wild animals 0.42; Bird 0.41
+inat/indian_peafowl/192431203_852832.m4a,species,indian_peafowl,True,10.9,-21.6,,"Animal 0.42; Livestock, farm animals, working animals 0.17; Crow 0.13"
+inat/indian_peafowl/194029221_860316.mp3,species,indian_peafowl,True,7.7,-45.6,,"Animal 0.43; Fowl 0.25; Livestock, farm animals, working animals 0.24"
+inat/indian_peafowl/201151859_915272.mp3,species,indian_peafowl,True,5.7,-12.7,,Speech 0.27; Animal 0.23; Cat 0.23
+inat/indian_peafowl/201850528_923846.wav,species,indian_peafowl,True,9.1,-40.0,,"Animal 0.22; Outside, rural or natural 0.15; Livestock, farm animals, working animals 0.09"
+inat/indian_peafowl/205204562_951552.mp3,species,indian_peafowl,True,5.1,-26.3,,Wind 0.24; Wind noise (microphone) 0.17; Vehicle 0.13
+inat/indian_peafowl/210613767_994229.mp3,species,indian_peafowl,True,10.7,-38.1,,Animal 0.65; Bird 0.43; Wild animals 0.43
+inat/indian_peafowl/211421351_1001215.mp3,species,indian_peafowl,True,10.6,-27.3,,Animal 0.16; Wild animals 0.10; Bird 0.09
+inat/indian_peafowl/216014731_1040487.wav,species,indian_peafowl,True,3.7,-39.6,,Animal 0.87; Bird 0.62; Wild animals 0.61
+inat/indian_peafowl/216311609_1042889.wav,species,indian_peafowl,True,4.0,-45.2,,Animal 0.42; Wild animals 0.22; Bird 0.20
+inat/indian_peafowl/219102746_1067233.m4a,species,indian_peafowl,True,13.3,-33.0,,"Silence 0.45; Animal 0.22; Livestock, farm animals, working animals 0.15"
+inat/indian_peafowl/223662191_1099992.m4a,species,indian_peafowl,True,9.3,-33.4,,"Animal 0.66; Cat 0.42; Domestic animals, pets 0.41"
+inat/indian_peafowl/224095799_1102659.m4a,species,indian_peafowl,True,10.7,-22.0,,Animal 0.40; Bird 0.18; Wild animals 0.15
+inat/indian_peafowl/225823277_1112897.m4a,species,indian_peafowl,True,13.8,-30.0,,Animal 0.52; Wild animals 0.39; Bird 0.32
+inat/indian_peafowl/236565053_1166943.m4a,species,indian_peafowl,True,32.2,-40.6,,"Animal 0.17; Silence 0.09; Outside, rural or natural 0.08"
+inat/indian_peafowl/237796914_1184696.wav,species,indian_peafowl,True,4.7,-30.2,,"Outside, rural or natural 0.32; Animal 0.31; Bird 0.22"
+inat/indian_peafowl/237796915_1184697.wav,species,indian_peafowl,True,6.2,-34.0,,"Animal 0.64; Domestic animals, pets 0.36; Cat 0.31"
+inat/indian_peafowl/242012758_1202214.wav,species,indian_peafowl,True,7.4,-54.1,,Silence 0.30; Animal 0.23; Bird 0.11
+inat/indian_peafowl/244103043_1211602.wav,species,indian_peafowl,True,9.7,-27.6,,Animal 0.84; Bird 0.54; Wild animals 0.51
+inat/indian_peafowl/246143106_1224179.m4a,species,indian_peafowl,True,10.1,-38.6,,"Animal 0.68; Cat 0.44; Domestic animals, pets 0.43"
+inat/indian_peafowl/250217462_1243226.m4a,species,indian_peafowl,True,7.4,-18.9,,"Outside, rural or natural 0.40; Animal 0.18; Livestock, farm animals, working animals 0.05"
+inat/indian_peafowl/250310521_1243692.mp3,species,indian_peafowl,True,6.3,-21.0,,Animal 0.57; Bird 0.22; Wild animals 0.22
+inat/indian_peafowl/251902494_1251930.m4a,species,indian_peafowl,True,19.8,-53.6,,"Silence 0.61; Animal 0.08; Livestock, farm animals, working animals 0.05"
+inat/indian_peafowl/261260814_1304361.mp3,species,indian_peafowl,True,27.0,-30.7,,"Vehicle 0.23; Motor vehicle (road) 0.11; Outside, urban or manmade 0.09"
+inat/indian_peafowl/263440021_1319468.m4a,species,indian_peafowl,True,6.2,-20.4,,Vehicle 0.27; Motor vehicle (road) 0.21; Emergency vehicle 0.15
+inat/indian_peafowl/265450619_1336215.m4a,species,indian_peafowl,True,20.1,-26.8,,Animal 0.21; Cat 0.19; Speech 0.18
+inat/indian_peafowl/267140106_1350139.wav,species,indian_peafowl,True,10.4,-38.1,,"Animal 0.74; Cat 0.46; Domestic animals, pets 0.44"
+inat/indian_peafowl/267589899_1353675.m4a,species,indian_peafowl,True,3.9,-44.6,,Animal 0.42; Wild animals 0.25; Bird 0.23
+inat/indian_peafowl/268490542_1360615.m4a,species,indian_peafowl,True,13.0,-44.3,,Silence 0.65; Animal 0.13; Cat 0.11
+inat/indian_peafowl/268492631_1360636.m4a,species,indian_peafowl,True,19.5,-32.1,,"Animal 0.51; Cat 0.50; Domestic animals, pets 0.50"
+inat/indian_peafowl/271490858_1416273.m4a,species,indian_peafowl,True,6.5,-57.4,,Silence 0.81; Animal 0.10; Cat 0.05
+inat/indian_peafowl/273813415_1405311.mp3,species,indian_peafowl,True,2.1,-49.8,,Cricket 0.37; Insect 0.35; Animal 0.26
+inat/indian_peafowl/274338701_1409667.m4a,species,indian_peafowl,True,23.1,-23.4,,"Animal 0.25; Bird vocalization, bird call, bird song 0.17; Bird 0.17"
+inat/indian_peafowl/276379816_1424387.m4a,species,indian_peafowl,True,2.9,-42.2,,"Animal 0.63; Domestic animals, pets 0.49; Cat 0.41"
+inat/indian_peafowl/276853206_1427230.wav,species,indian_peafowl,True,6.8,-34.0,,"Outside, rural or natural 0.15; Animal 0.13; Vehicle 0.12"
+inat/indian_peafowl/277265953_1430444.m4a,species,indian_peafowl,True,16.8,-51.2,,"Silence 0.51; Animal 0.20; Domestic animals, pets 0.11"
+inat/indian_peafowl/277904114_1435936.m4a,species,indian_peafowl,True,8.0,-36.2,,Animal 0.64; Wild animals 0.31; Insect 0.25
+inat/indian_peafowl/277932590_1436104.wav,species,indian_peafowl,True,8.9,-54.7,,Silence 0.42; Animal 0.17; Cat 0.07
+inat/indian_peafowl/279187659_1446159.m4a,species,indian_peafowl,True,15.0,-35.6,,Animal 0.29; Wild animals 0.15; Bird 0.14
+inat/indian_peafowl/285056308_1548389.wav,species,indian_peafowl,True,6.1,-15.4,,"Animal 0.25; Domestic animals, pets 0.18; Cat 0.18"
+inat/golden_jackal/8846133_16401.mp3,species,golden_jackal,True,30.4,-28.2,,Animal 0.29; Wild animals 0.09; Bird 0.09
+inat/golden_jackal/36307450_51642.mp3,species,golden_jackal,True,25.0,-44.6,,Silence 0.73; Animal 0.05; Wild animals 0.03
+inat/golden_jackal/36635459_52741.mp3,species,golden_jackal,True,13.2,-34.1,,"Animal 0.23; Domestic animals, pets 0.17; Speech 0.17"
+inat/golden_jackal/36698501_52887.mp3,species,golden_jackal,True,24.2,-37.7,,Silence 0.35; Animal 0.23; Fowl 0.15
+inat/golden_jackal/36712649_52914.mp3,species,golden_jackal,True,112.9,-48.3,,"Animal 0.25; Outside, rural or natural 0.12; Wild animals 0.11"
+inat/golden_jackal/36777464_53045.mp3,species,golden_jackal,True,16.6,-28.3,,"Animal 0.38; Domestic animals, pets 0.22; Dog 0.21"
+inat/golden_jackal/38048773_55988.mp3,species,golden_jackal,True,10.1,-31.4,,Animal 0.20; Music 0.16; Fowl 0.10
+inat/golden_jackal/60946154_138871.mp3,species,golden_jackal,True,27.5,-50.5,,"Silence 0.40; Animal 0.16; Domestic animals, pets 0.12"
+inat/golden_jackal/62824932_143334.mp3,species,golden_jackal,True,52.4,-32.1,,"Vehicle 0.41; Emergency vehicle 0.28; Fire engine, fire truck (siren) 0.22"
+inat/golden_jackal/68044274_158561.mp3,species,golden_jackal,True,27.4,-38.6,,"Animal 0.22; Domestic animals, pets 0.19; Inside, small room 0.15"
+inat/golden_jackal/68620221_160581.mp3,species,golden_jackal,True,28.7,-46.2,,Animal 0.23; Vehicle 0.12; Goose 0.10
+inat/golden_jackal/71745055_175135.mp3,species,golden_jackal,True,31.5,-42.8,,"Silence 0.64; Animal 0.15; Livestock, farm animals, working animals 0.08"
+inat/golden_jackal/76723118_206405.wav,species,golden_jackal,True,17.9,-46.8,,"Animal 0.40; Domestic animals, pets 0.34; Cat 0.17"
+inat/golden_jackal/85375784_266616.mp3,species,golden_jackal,True,24.0,-38.1,,"Speech 0.31; Domestic animals, pets 0.28; Animal 0.26"
+inat/golden_jackal/88409720_281336.m4a,species,golden_jackal,True,13.2,-49.9,,"Animal 0.20; Outside, rural or natural 0.09; Livestock, farm animals, working animals 0.09"
+inat/golden_jackal/96945604_312144.mp3,species,golden_jackal,True,40.0,-53.6,,"Animal 0.34; Livestock, farm animals, working animals 0.23; Fowl 0.22"
+inat/golden_jackal/104755174_345471.m4a,species,golden_jackal,True,15.1,-50.1,,Animal 0.14; Speech 0.13; Wild animals 0.06
+inat/golden_jackal/106605834_356370.wav,species,golden_jackal,True,10.8,-39.1,,"Animal 0.30; Wild animals 0.10; Domestic animals, pets 0.09"
+inat/golden_jackal/106974519_358708.wav,species,golden_jackal,True,23.5,-13.3,,"Animal 0.29; Livestock, farm animals, working animals 0.14; Fowl 0.14"
+inat/golden_jackal/108604996_370790.wav,species,golden_jackal,True,6.5,-31.3,,"Animal 0.75; Domestic animals, pets 0.37; Dog 0.34"
+inat/golden_jackal/108941101_374098.mp3,species,golden_jackal,True,25.0,-45.1,,Animal 0.14; Alarm 0.11; Siren 0.09
+inat/golden_jackal/109415296_378052.mp3,species,golden_jackal,True,50.9,-26.5,,Animal 0.14; Siren 0.13; Alarm 0.13
+inat/golden_jackal/109415298_378061.wav,species,golden_jackal,True,18.8,-17.0,,Alarm 0.19; Siren 0.18; Emergency vehicle 0.17
+inat/golden_jackal/110739079_387619.wav,species,golden_jackal,True,24.0,-54.0,,Silence 0.38; Animal 0.13; Bird 0.07
+inat/golden_jackal/124551614_489485.wav,species,golden_jackal,True,38.7,-28.6,,Animal 0.29; Wild animals 0.24; Bird 0.20
+inat/golden_jackal/124876871_491495.wav,species,golden_jackal,True,45.9,-19.2,,Speech 0.27; Animal 0.10; Emergency vehicle 0.08
+inat/golden_jackal/142069502_563731.m4a,species,golden_jackal,True,19.0,-57.7,,"Silence 0.62; Animal 0.10; Livestock, farm animals, working animals 0.07"
+inat/golden_jackal/142538041_565561.mp3,species,golden_jackal,True,12.7,-51.7,,"Silence 0.38; Animal 0.22; Domestic animals, pets 0.20"
+inat/golden_jackal/146358677_584396.m4a,species,golden_jackal,True,7.9,-54.0,,"Animal 0.16; Livestock, farm animals, working animals 0.12; Silence 0.11"
+inat/golden_jackal/147177437_587809.mp3,species,golden_jackal,True,21.3,-20.0,,"Animal 0.50; Domestic animals, pets 0.37; Cat 0.19"
+inat/golden_jackal/147650319_590492.mp3,species,golden_jackal,True,21.8,-20.7,,"Animal 0.32; Howl 0.21; Domestic animals, pets 0.18"
+inat/golden_jackal/149049030_599731.wav,species,golden_jackal,True,12.8,-48.7,,Animal 0.38; Bird 0.14; Wild animals 0.14
+inat/golden_jackal/149231176_600982.mp3,species,golden_jackal,True,18.8,-23.0,,"Animal 0.36; Livestock, farm animals, working animals 0.16; Wild animals 0.16"
+inat/golden_jackal/155091097_645070.mp3,species,golden_jackal,True,20.9,-36.6,,"Animal 0.53; Domestic animals, pets 0.34; Dog 0.18"
+inat/golden_jackal/155507138_648205.mp3,species,golden_jackal,True,22.6,-52.1,,"Silence 0.45; Animal 0.18; Domestic animals, pets 0.17"
+inat/golden_jackal/155558059_648523.mp3,species,golden_jackal,True,14.9,-52.4,,Silence 0.86; Siren 0.04; Police car (siren) 0.04
+inat/golden_jackal/164430601_717657.mp3,species,golden_jackal,True,11.9,-43.0,,"Insect 0.35; Outside, rural or natural 0.29; Cricket 0.28"
+inat/golden_jackal/164857323_720612.m4a,species,golden_jackal,True,11.3,-52.5,,"Silence 0.76; Animal 0.08; Livestock, farm animals, working animals 0.04"
+inat/golden_jackal/176012592_782704.m4a,species,golden_jackal,True,13.7,-42.6,,Sound effect 0.07; Silence 0.06; Vehicle 0.04
+inat/golden_jackal/176675319_785573.m4a,species,golden_jackal,True,14.3,-29.1,,Rumble 0.15; Vehicle 0.11; Animal 0.10
+inat/golden_jackal/185782097_823122.wav,species,golden_jackal,True,57.5,-42.0,,"Animal 0.27; Livestock, farm animals, working animals 0.16; Fowl 0.15"
+inat/golden_jackal/186054591_824368.m4a,species,golden_jackal,True,10.6,-45.6,,"Silence 0.31; Animal 0.12; Domestic animals, pets 0.06"
+inat/golden_jackal/187245693_829357.mp3,species,golden_jackal,True,28.3,-54.2,,"Silence 0.46; Livestock, farm animals, working animals 0.07; Animal 0.07"
+inat/golden_jackal/189318716_838542.m4a,species,golden_jackal,True,18.4,-47.5,,"Animal 0.29; Silence 0.28; Domestic animals, pets 0.21"
+inat/golden_jackal/192681661_854047.mp3,species,golden_jackal,True,14.0,-40.0,,Animal 0.51; Wild animals 0.38; Bird 0.34
+inat/golden_jackal/192681931_854048.mp3,species,golden_jackal,True,12.8,-34.5,,"Speech 0.41; Animal 0.07; Livestock, farm animals, working animals 0.05"
+inat/golden_jackal/193714892_858950.m4a,species,golden_jackal,True,32.5,-23.0,,Animal 0.55; Wild animals 0.44; Cricket 0.31
+inat/golden_jackal/195248680_867723.wav,species,golden_jackal,True,15.9,-39.9,,Animal 0.21; Siren 0.11; Alarm 0.10
+inat/golden_jackal/198831843_892887.mp3,species,golden_jackal,True,50.8,-48.1,,"Animal 0.52; Fowl 0.22; Livestock, farm animals, working animals 0.21"
+inat/golden_jackal/203142807_934705.wav,species,golden_jackal,True,29.3,-53.3,,"Animal 0.36; Livestock, farm animals, working animals 0.18; Fowl 0.18"
+inat/golden_jackal/203142809_934709.wav,species,golden_jackal,True,49.3,-52.5,,"Animal 0.38; Fowl 0.20; Livestock, farm animals, working animals 0.19"
+inat/golden_jackal/203142810_934707.wav,species,golden_jackal,True,38.7,-41.8,,"Animal 0.41; Fowl 0.20; Livestock, farm animals, working animals 0.18"
+inat/golden_jackal/206754230_964029.wav,species,golden_jackal,True,31.8,-62.0,silent,Silence 1.00; Speech 0.00; Music 0.00
+inat/golden_jackal/234292455_1155074.wav,species,golden_jackal,True,20.5,-64.4,silent,Silence 1.00; Speech 0.00; Music 0.00
+inat/golden_jackal/244611974_1216109.m4a,species,golden_jackal,True,5.5,-33.2,,"Silence 0.30; Animal 0.19; Domestic animals, pets 0.17"
+inat/golden_jackal/254714773_1265266.wav,species,golden_jackal,True,12.9,-34.7,,Animal 0.38; Wild animals 0.22; Bird 0.18
+inat/golden_jackal/256636203_1275157.wav,species,golden_jackal,True,10.8,-21.2,,Frog 0.97; Wild animals 0.91; Animal 0.90
+inat/golden_jackal/257271542_1279031.mp3,species,golden_jackal,True,70.4,-46.9,,"Silence 0.68; Animal 0.05; Heart sounds, heartbeat 0.04"
+inat/golden_jackal/262284033_1310427.mp3,species,golden_jackal,True,19.7,-37.4,,"Silence 0.33; Animal 0.18; Domestic animals, pets 0.09"
+inat/golden_jackal/264335481_1325435.wav,species,golden_jackal,True,4.2,-50.3,,"Animal 0.37; Silence 0.25; Domestic animals, pets 0.12"
+inat/golden_jackal/265349364_1335246.mp3,species,golden_jackal,True,11.3,-25.2,,"Animal 0.52; Domestic animals, pets 0.39; Dog 0.37"
+inat/golden_jackal/267859914_1355760.m4a,species,golden_jackal,True,20.0,-49.2,,Rustle 0.16; Silence 0.15; Animal 0.11
+inat/golden_jackal/271068800_1379513.m4a,species,golden_jackal,True,16.8,-41.5,,Speech 0.21; Animal 0.10; Breathing 0.08
+inat/golden_jackal/271068928_1379515.m4a,species,golden_jackal,True,13.6,-36.2,,Speech 0.26; Animal 0.08; Breathing 0.06
+inat/golden_jackal/284209142_1485643.m4a,species,golden_jackal,True,11.7,-51.7,,Silence 0.17; Speech 0.14; Animal 0.12
+inat/golden_jackal/290749152_1530578.m4a,species,golden_jackal,True,26.0,-17.4,,"Outside, rural or natural 0.16; Animal 0.11; Speech 0.08"
+inat/golden_jackal/290751601_1530588.m4a,species,golden_jackal,True,8.6,-48.8,,"Silence 0.58; Inside, small room 0.07; Animal 0.05"
+inat/golden_jackal/291854734_1540386.mp3,species,golden_jackal,False,0.0,0.0,[Errno 1094995529] Invalid data found when processing input: 'avcodec_send_packe,
+inat/golden_jackal/300154339_1578046.m4a,species,golden_jackal,True,13.6,-32.6,,"Animal 0.32; Livestock, farm animals, working animals 0.25; Fowl 0.24"
+inat/golden_jackal/301495290_1583657.m4a,species,golden_jackal,True,25.0,-50.2,,"Animal 0.31; Wild animals 0.15; Domestic animals, pets 0.12"
+inat/golden_jackal/301665498_1584244.m4a,species,golden_jackal,True,10.1,-49.5,,Silence 0.27; Alarm 0.07; Siren 0.05
+inat/golden_jackal/309079038_1615660.m4a,species,golden_jackal,True,28.9,-52.8,,"Silence 0.73; Fowl 0.09; Livestock, farm animals, working animals 0.08"
+inat/golden_jackal/309079086_1615661.m4a,species,golden_jackal,True,25.6,-48.5,,"Silence 0.48; Animal 0.29; Livestock, farm animals, working animals 0.15"
+inat/golden_jackal/309079223_1615662.m4a,species,golden_jackal,True,21.4,-59.6,,"Silence 0.94; Chicken, rooster 0.01; Livestock, farm animals, working animals 0.01"
+inat/golden_jackal/309321822_1616528.m4a,species,golden_jackal,True,17.8,-41.8,,"Silence 0.37; Inside, small room 0.03; Breathing 0.03"
+inat/golden_jackal/309445149_1617017.wav,species,golden_jackal,True,21.4,-39.4,music,Music 0.20; Animal 0.20; Cat 0.11
+inat/golden_jackal/312317509_1629913.wav,species,golden_jackal,True,53.2,-59.5,,"Silence 0.43; Outside, rural or natural 0.08; Bell 0.04"
+inat/golden_jackal/317999998_1654622.mp3,species,golden_jackal,True,5.8,-50.9,,Silence 0.68; Animal 0.20; Fowl 0.10
+inat/golden_jackal/318250515_1655780.wav,species,golden_jackal,True,17.4,-56.3,,"Silence 0.34; Chicken, rooster 0.27; Livestock, farm animals, working animals 0.27"
+inat/golden_jackal/323356315_1679001.mp3,species,golden_jackal,True,28.4,-24.6,,Animal 0.22; Speech 0.16; Wild animals 0.15
+inat/wild_boar/32595481_46930.m4a,species,wild_boar,True,60.6,-33.9,,"Outside, rural or natural 0.43; Animal 0.17; Wild animals 0.09"
+inat/wild_boar/39325823_59247.mp3,species,wild_boar,True,11.1,-41.8,,"Speech 0.44; Inside, small room 0.04; Breathing 0.04"
+inat/wild_boar/45163406_87210.mp3,species,wild_boar,True,11.6,-27.4,,Animal 0.42; Wild animals 0.30; Bird 0.26
+inat/wild_boar/90577304_289615.m4a,species,wild_boar,True,15.6,-52.5,,Silence 0.29; Animal 0.28; Wild animals 0.14
+inat/wild_boar/94925117_305676.wav,species,wild_boar,True,64.9,-32.2,,"Outside, rural or natural 0.19; Animal 0.12; Rustle 0.11"
+inat/wild_boar/95207774_306624.wav,species,wild_boar,True,4.0,-24.5,,"Animal 0.32; Roaring cats (lions, tigers) 0.21; Roar 0.10"
+inat/wild_boar/102736741_336189.wav,species,wild_boar,True,3.7,-40.3,,"Outside, rural or natural 0.30; Wind 0.10; Water 0.10"
+inat/wild_boar/103618006_340258.m4a,species,wild_boar,True,6.1,-16.6,,"Pig 0.75; Livestock, farm animals, working animals 0.57; Animal 0.57"
+inat/wild_boar/103872024_341274.mp3,species,wild_boar,True,8.7,-15.3,,Vehicle 0.20; Water 0.16; Ocean 0.11
+inat/wild_boar/105459561_349005.wav,species,wild_boar,True,59.0,-22.7,,"Animal 0.38; Domestic animals, pets 0.23; Cat 0.15"
+inat/wild_boar/118517713_449664.wav,species,wild_boar,True,67.3,-27.1,music,Music 0.14; Animal 0.07; Tools 0.06
+inat/wild_boar/138685802_549237.wav,species,wild_boar,True,3.2,-28.5,,"Wind 0.31; Rustling leaves 0.23; Domestic animals, pets 0.15"
+inat/wild_boar/143866330_570813.mp3,species,wild_boar,True,85.9,-31.4,,Speech 0.29; Animal 0.14; Dog 0.10
+inat/wild_boar/149270939_601345.mp3,species,wild_boar,True,5.7,-41.4,,"Vehicle 0.08; White noise 0.08; Outside, rural or natural 0.07"
+inat/wild_boar/155290804_646578.mp3,species,wild_boar,True,8.7,-34.1,,Wild animals 0.62; Bird 0.60; Animal 0.60
+inat/wild_boar/156693309_656638.m4a,species,wild_boar,True,16.2,-45.2,,"Speech 0.19; Animal 0.08; Domestic animals, pets 0.05"
+inat/wild_boar/157512074_663390.m4a,species,wild_boar,True,22.4,-42.1,,Silence 0.28; Speech 0.21; Animal 0.15
+inat/wild_boar/180872137_802779.m4a,species,wild_boar,True,67.0,-40.7,,Wild animals 0.40; Animal 0.39; Cricket 0.35
+inat/wild_boar/187322396_829677.m4a,species,wild_boar,True,14.5,-44.8,,Animal 0.08; Speech 0.05; Vehicle 0.04
+inat/wild_boar/192472679_853096.mp3,species,wild_boar,True,9.6,-35.9,,"Outside, rural or natural 0.18; Speech 0.14; Animal 0.09"
+inat/wild_boar/198139417_887940.wav,species,wild_boar,True,27.5,-17.3,,Fire 0.19; Crackle 0.17; Bicycle 0.13
+inat/wild_boar/204378963_943709.mp3,species,wild_boar,True,1.5,-48.6,,"Outside, rural or natural 0.18; Silence 0.08; Rustling leaves 0.08"
+inat/wild_boar/223552154_1099366.mp3,species,wild_boar,True,4.7,-33.1,,Animal 0.33; Wild animals 0.20; Bird 0.20
+inat/wild_boar/247799728_1231592.mp3,species,wild_boar,True,5.0,-57.7,,"Silence 0.70; Inside, small room 0.04; Animal 0.03"
+inat/wild_boar/252884974_1259802.m4a,species,wild_boar,True,10.8,-53.6,,Silence 0.77; Speech 0.06; Breathing 0.01
+inat/wild_boar/256176606_1279509.m4a,species,wild_boar,True,10.1,-27.0,,Vehicle 0.43; Speech 0.37; Motor vehicle (road) 0.08
+inat/wild_boar/259178980_1289988.wav,species,wild_boar,True,16.5,-23.5,,Rustle 0.23; Wind 0.20; Animal 0.13
+inat/wild_boar/264551962_1326812.m4a,species,wild_boar,True,35.8,-55.4,,Silence 0.63; Environmental noise 0.16; Animal 0.09
+inat/wild_boar/267859283_1355758.m4a,species,wild_boar,True,20.0,-43.7,,Animal 0.59; Bird 0.47; Wild animals 0.46
+inat/wild_boar/324761466_1685528.wav,species,wild_boar,True,24.6,-54.5,,"Silence 0.67; Animal 0.03; Outside, rural or natural 0.03"
+inat/wild_boar/324944756_1686469.wav,species,wild_boar,True,49.0,-36.2,,"Animal 0.27; Livestock, farm animals, working animals 0.14; Outside, rural or natural 0.07"
+inat/wild_boar/331163840_1718730.wav,species,wild_boar,True,92.1,-42.5,,"Animal 0.20; Outside, rural or natural 0.11; Livestock, farm animals, working animals 0.09"
+inat/wild_boar/332404424_1726367.m4a,species,wild_boar,True,17.8,-48.1,,"Silence 0.15; Animal 0.14; Outside, rural or natural 0.11"
+inat/wild_boar/332453179_1726840.mp3,species,wild_boar,True,11.6,-21.5,,"Boat, Water vehicle 0.19; Vehicle 0.17; Speech 0.16"
+inat/wild_boar/337949962_1762283.wav,species,wild_boar,True,11.9,-50.5,,"Silence 0.17; Inside, small room 0.14; Rustle 0.12"
+inat/wild_boar/345206393_1823373.m4a,species,wild_boar,True,3.2,-15.6,,"Speech 0.49; Domestic animals, pets 0.12; Dog 0.12"
+inat/wild_boar/355269904_1900224.mp3,species,wild_boar,True,6.4,-50.7,,"Inside, small room 0.17; Whispering 0.14; Speech 0.10"
+inat/wild_boar/359452708_1934916.m4a,species,wild_boar,True,10.0,-20.7,,Water 0.34; Stream 0.29; Gurgling 0.15
+inat/wild_boar/366473413_1988581.wav,species,wild_boar,True,12.5,-48.7,,"Silence 0.43; Animal 0.11; Outside, rural or natural 0.11"
+inat/wild_boar/389554338_2111072.m4a,species,wild_boar,True,61.7,-59.9,,"Silence 0.92; Inside, small room 0.01; Crumpling, crinkling 0.01"
+inat/leopard/74821201_192583.mp3,species,leopard,True,39.0,-50.2,,Wild animals 0.67; Frog 0.64; Animal 0.63
+inat/leopard/359452924_1934919.m4a,species,leopard,True,5.5,-22.5,,Animal 0.17; Vehicle 0.13; Motor vehicle (road) 0.08
+inat/leopard/369953823_2011554.m4a,species,leopard,True,5.2,-21.5,,Pig 0.14; Animal 0.13; Oink 0.12
+esc50/chainsaw/1-116765-A-41.wav,threat,chainsaw,True,5.0,-15.2,,Vehicle 0.21; Engine 0.21; Alarm 0.15
+esc50/chainsaw/1-19898-B-41.wav,threat,chainsaw,True,5.0,-18.0,,Chainsaw 0.61; Light engine (high frequency) 0.55; Engine 0.47
+esc50/chainsaw/1-47250-A-41.wav,threat,chainsaw,True,5.0,-16.3,,Vehicle 0.73; Car 0.31; Motor vehicle (road) 0.31
+esc50/chainsaw/1-64398-A-41.wav,threat,chainsaw,True,5.0,-17.4,,Chainsaw 0.80; Light engine (high frequency) 0.76; Engine 0.57
+esc50/chainsaw/2-50667-A-41.wav,threat,chainsaw,True,5.0,-14.4,,Chainsaw 0.38; Light engine (high frequency) 0.34; Engine 0.27
+esc50/chainsaw/2-50668-A-41.wav,threat,chainsaw,True,5.0,-18.9,,Vehicle 0.42; Engine 0.18; Chainsaw 0.18
+esc50/chainsaw/2-68391-A-41.wav,threat,chainsaw,True,5.0,-31.4,,Chainsaw 0.48; Light engine (high frequency) 0.44; Engine 0.33
+esc50/chainsaw/2-77945-A-41.wav,threat,chainsaw,True,5.0,-16.4,,Engine 0.38; Chainsaw 0.37; Light engine (high frequency) 0.33
+esc50/chainsaw/3-118656-A-41.wav,threat,chainsaw,True,5.0,-17.2,,Chainsaw 0.44; Light engine (high frequency) 0.41; Engine 0.34
+esc50/chainsaw/3-118657-B-41.wav,threat,chainsaw,True,5.0,-13.6,,"Vehicle 0.41; Accelerating, revving, vroom 0.25; Engine 0.23"
+esc50/chainsaw/3-118658-B-41.wav,threat,chainsaw,True,5.0,-12.4,,Tools 0.31; Chainsaw 0.31; Power tool 0.29
+esc50/chainsaw/3-118972-B-41.wav,threat,chainsaw,True,5.0,-10.9,,Chainsaw 0.67; Light engine (high frequency) 0.65; Engine 0.63
+esc50/chainsaw/4-149294-A-41.wav,threat,chainsaw,True,5.0,-16.0,,Vehicle 0.42; Motor vehicle (road) 0.15; Car 0.14
+esc50/chainsaw/4-157611-A-41.wav,threat,chainsaw,True,5.0,-13.8,,Vehicle 0.74; Motor vehicle (road) 0.24; Car 0.20
+esc50/chainsaw/4-165823-A-41.wav,threat,chainsaw,True,5.0,-15.6,,Chainsaw 0.79; Light engine (high frequency) 0.77; Engine 0.68
+esc50/chainsaw/4-169127-A-41.wav,threat,chainsaw,True,5.0,-21.4,,Light engine (high frequency) 0.45; Chainsaw 0.45; Engine 0.38
+esc50/chainsaw/5-170338-A-41.wav,threat,chainsaw,True,5.0,-17.3,,Vehicle 0.65; Motor vehicle (road) 0.32; Car 0.30
+esc50/chainsaw/5-171653-A-41.wav,threat,chainsaw,True,5.0,-16.7,,Chainsaw 0.75; Light engine (high frequency) 0.75; Engine 0.62
+esc50/chainsaw/5-185579-B-41.wav,threat,chainsaw,True,5.0,-13.4,,Chainsaw 0.60; Light engine (high frequency) 0.57; Engine 0.48
+esc50/chainsaw/5-216370-B-41.wav,threat,chainsaw,True,5.0,-15.0,,Chainsaw 0.36; Light engine (high frequency) 0.34; Vehicle 0.33
+esc50/engine/1-18527-A-44.wav,threat,engine,True,5.0,-22.4,,Vehicle 0.78; Truck 0.14; Motor vehicle (road) 0.11
+esc50/engine/1-22882-A-44.wav,threat,engine,True,5.0,-20.7,,Vehicle 0.33; Engine 0.26; Heavy engine (low frequency) 0.16
+esc50/engine/1-50455-A-44.wav,threat,engine,True,5.0,-24.8,,Vehicle 0.34; Silence 0.30; Idling 0.10
+esc50/engine/1-61261-A-44.wav,threat,engine,True,5.0,-21.6,,Vehicle 0.48; Engine 0.19; Idling 0.12
+esc50/engine/2-106014-A-44.wav,threat,engine,True,5.0,-24.3,,Vehicle 0.82; Motor vehicle (road) 0.15; Car 0.09
+esc50/engine/2-106015-B-44.wav,threat,engine,True,5.0,-19.4,,Vehicle 0.36; Engine 0.12; Car 0.11
+esc50/engine/2-106487-A-44.wav,threat,engine,True,5.0,-19.0,,Engine 0.45; Vehicle 0.42; Idling 0.38
+esc50/engine/2-107228-B-44.wav,threat,engine,True,5.0,-23.8,,Motorcycle 0.41; Vehicle 0.35; Motor vehicle (road) 0.18
+esc50/engine/3-115382-A-44.wav,threat,engine,True,5.0,-9.3,,Vehicle 0.56; Motor vehicle (road) 0.19; Motorcycle 0.19
+esc50/engine/3-128160-A-44.wav,threat,engine,True,5.0,-34.6,,Vehicle 0.56; Idling 0.36; Engine 0.31
+esc50/engine/3-141240-B-44.wav,threat,engine,True,5.0,-32.5,,Vehicle 0.39; Car 0.18; Engine 0.17
+esc50/engine/3-154758-A-44.wav,threat,engine,True,5.0,-30.2,,Engine 0.43; Vibration 0.29; Idling 0.26
+esc50/engine/4-171652-A-44.wav,threat,engine,True,5.0,-14.5,,Chainsaw 0.87; Light engine (high frequency) 0.85; Engine 0.67
+esc50/engine/4-186936-A-44.wav,threat,engine,True,5.0,-17.4,,Engine 0.49; Idling 0.37; Vibration 0.26
+esc50/engine/4-186940-A-44.wav,threat,engine,True,5.0,-11.5,,Vehicle 0.68; Truck 0.35; Silence 0.20
+esc50/engine/4-195451-A-44.wav,threat,engine,True,5.0,-16.0,,Engine 0.77; Idling 0.47; Medium engine (mid frequency) 0.42
+esc50/engine/5-209992-A-44.wav,threat,engine,True,5.0,-20.0,,Vehicle 0.64; Engine 0.22; Idling 0.19
+esc50/engine/5-232272-A-44.wav,threat,engine,True,5.0,-23.2,,Vehicle 0.37; Engine 0.23; Vibration 0.15
+esc50/engine/5-240671-A-44.wav,threat,engine,True,5.0,-9.8,,Vehicle 0.74; Engine 0.25; Motor vehicle (road) 0.16
+esc50/engine/5-243773-B-44.wav,threat,engine,True,5.0,-22.6,,Vehicle 0.42; Engine 0.18; Idling 0.13
+esc50/hand_saw/1-18810-A-49.wav,threat,hand_saw,True,5.0,-22.1,,Wood 0.50; Tools 0.48; Rub 0.45
+esc50/hand_saw/1-46353-A-49.wav,threat,hand_saw,True,5.0,-28.3,,Sawing 0.85; Wood 0.85; Rub 0.75
+esc50/hand_saw/1-7974-B-49.wav,threat,hand_saw,True,5.0,-28.1,,Silence 0.53; Rub 0.37; Wood 0.35
+esc50/hand_saw/1-9887-A-49.wav,threat,hand_saw,True,5.0,-21.0,,"Animal 0.13; Domestic animals, pets 0.09; Squeal 0.08"
+esc50/hand_saw/2-135860-A-49.wav,threat,hand_saw,True,5.0,-22.8,,Sawing 0.40; Wood 0.34; Silence 0.30
+esc50/hand_saw/2-51630-A-49.wav,threat,hand_saw,True,5.0,-22.3,,Sawing 0.64; Wood 0.60; Rub 0.56
+esc50/hand_saw/2-59321-A-49.wav,threat,hand_saw,True,5.0,-14.7,,Rub 0.83; Wood 0.82; Sawing 0.80
+esc50/hand_saw/2-60180-B-49.wav,threat,hand_saw,True,5.0,-16.9,,Sawing 0.24; Wood 0.17; Snicker 0.16
+esc50/hand_saw/3-102583-A-49.wav,threat,hand_saw,True,5.0,-29.5,music,Music 0.39; Wood 0.08; Rub 0.06
+esc50/hand_saw/3-102583-C-49.wav,threat,hand_saw,True,5.0,-29.2,music,Music 0.45; Rub 0.16; Wood 0.16
+esc50/hand_saw/3-96606-A-49.wav,threat,hand_saw,True,5.0,-24.8,,Wood 0.74; Sawing 0.72; Rub 0.66
+esc50/hand_saw/3-97909-A-49.wav,threat,hand_saw,True,5.0,-15.0,,Sawing 0.80; Wood 0.75; Rub 0.72
+esc50/hand_saw/4-102844-A-49.wav,threat,hand_saw,True,5.0,-19.4,,Wood 0.93; Sawing 0.92; Rub 0.83
+esc50/hand_saw/4-102844-C-49.wav,threat,hand_saw,True,5.0,-20.6,,Wood 0.87; Sawing 0.85; Rub 0.77
+esc50/hand_saw/4-198360-B-49.wav,threat,hand_saw,True,5.0,-25.8,,Wood 0.72; Rub 0.65; Tools 0.53
+esc50/hand_saw/4-251645-A-49.wav,threat,hand_saw,True,5.0,-28.8,,Wood 0.79; Rub 0.75; Sawing 0.72
+esc50/hand_saw/5-250258-A-49.wav,threat,hand_saw,True,5.0,-21.1,,"Breathing 0.15; Speech 0.14; Inside, small room 0.11"
+esc50/hand_saw/5-253094-B-49.wav,threat,hand_saw,True,5.0,-21.3,,Wood 0.53; Sawing 0.47; Rub 0.45
+esc50/hand_saw/5-253094-D-49.wav,threat,hand_saw,True,5.0,-22.2,,Wood 0.90; Sawing 0.87; Rub 0.87
+esc50/hand_saw/5-253101-B-49.wav,threat,hand_saw,True,5.0,-15.5,,Wood 0.60; Sawing 0.56; Rub 0.51
+esc50/car_horn/1-17124-A-43.wav,threat,car_horn,True,5.0,-26.6,,"Silence 0.80; Vehicle horn, car horn, honking 0.10; Vehicle 0.05"
+esc50/car_horn/1-24074-A-43.wav,threat,car_horn,True,5.0,-18.8,,Vehicle 0.68; Motor vehicle (road) 0.56; Emergency vehicle 0.47
+esc50/car_horn/1-254507-A-43.wav,threat,car_horn,True,5.0,-13.2,,Vehicle 0.70; Motor vehicle (road) 0.28; Car 0.21
+esc50/car_horn/1-26177-A-43.wav,threat,car_horn,True,5.0,-19.0,,"Silence 0.60; Speech 0.03; Inside, public space 0.02"
+esc50/car_horn/2-100648-A-43.wav,threat,car_horn,True,5.0,-11.7,,"Vehicle 0.45; Vehicle horn, car horn, honking 0.15; Motor vehicle (road) 0.10"
+esc50/car_horn/2-128465-A-43.wav,threat,car_horn,True,5.0,-21.2,,"Vehicle 0.63; Traffic noise, roadway noise 0.38; Motor vehicle (road) 0.24"
+esc50/car_horn/2-138465-A-43.wav,threat,car_horn,True,5.0,-21.1,,Vehicle 0.31; Motor vehicle (road) 0.09; Truck 0.07
+esc50/car_horn/2-42101-A-43.wav,threat,car_horn,True,5.0,-16.3,,Vehicle 0.70; Rail transport 0.29; Train 0.28
+esc50/car_horn/3-145577-A-43.wav,threat,car_horn,True,5.0,-19.5,,"Silence 0.80; Vehicle horn, car horn, honking 0.05; Vehicle 0.04"
+esc50/car_horn/3-153057-A-43.wav,threat,car_horn,True,5.0,-22.5,,"Silence 0.80; Vehicle horn, car horn, honking 0.10; Toot 0.07"
+esc50/car_horn/3-155234-A-43.wav,threat,car_horn,True,5.0,-26.4,,"Speech 0.31; Vehicle 0.27; Traffic noise, roadway noise 0.21"
+esc50/car_horn/3-174840-A-43.wav,threat,car_horn,True,5.0,-19.1,,Silence 0.53; Fire alarm 0.13; Alarm 0.11
+esc50/car_horn/4-175845-A-43.wav,threat,car_horn,True,5.0,-13.8,,Vehicle 0.50; Motor vehicle (road) 0.21; Toot 0.18
+esc50/car_horn/4-175855-A-43.wav,threat,car_horn,True,5.0,-24.9,,"Silence 0.46; Vehicle horn, car horn, honking 0.26; Toot 0.18"
+esc50/car_horn/4-176631-A-43.wav,threat,car_horn,True,5.0,-5.9,,Vehicle 0.83; Motor vehicle (road) 0.35; Truck 0.21
+esc50/car_horn/4-178402-A-43.wav,threat,car_horn,True,5.0,-26.6,,"Silence 0.59; Vehicle horn, car horn, honking 0.39; Outside, urban or manmade 0.02"
+esc50/car_horn/5-179860-A-43.wav,threat,car_horn,True,5.0,-29.8,,"Silence 0.61; Vehicle 0.13; Vehicle horn, car horn, honking 0.09"
+esc50/car_horn/5-179865-A-43.wav,threat,car_horn,True,5.0,-28.2,,"Silence 0.41; Vehicle 0.24; Vehicle horn, car horn, honking 0.16"
+esc50/car_horn/5-179868-A-43.wav,threat,car_horn,True,5.0,-26.6,,Speech 0.51; Vehicle 0.11; Bowed string instrument 0.09
+esc50/car_horn/5-180156-B-43.wav,threat,car_horn,True,5.0,-14.3,,"Vehicle 0.45; Traffic noise, roadway noise 0.39; Motor vehicle (road) 0.29"
+esc50/helicopter/1-172649-A-40.wav,threat,helicopter,True,5.0,-15.8,,Vehicle 0.28; Engine 0.27; Idling 0.18
+esc50/helicopter/1-172649-C-40.wav,threat,helicopter,True,5.0,-16.9,,Vehicle 0.49; Engine 0.18; Vibration 0.13
+esc50/helicopter/1-172649-E-40.wav,threat,helicopter,True,5.0,-15.3,,Vehicle 0.78; Helicopter 0.29; Aircraft 0.24
+esc50/helicopter/1-181071-A-40.wav,threat,helicopter,True,5.0,-19.4,,Helicopter 0.65; Aircraft 0.54; Vehicle 0.34
+esc50/helicopter/2-188822-A-40.wav,threat,helicopter,True,5.0,-18.9,,Vehicle 0.81; Rail transport 0.18; Train 0.17
+esc50/helicopter/2-188822-C-40.wav,threat,helicopter,True,5.0,-14.5,,Vehicle 0.65; Helicopter 0.36; Aircraft 0.25
+esc50/helicopter/2-37806-A-40.wav,threat,helicopter,True,5.0,-13.8,,Vehicle 0.77; Aircraft 0.15; Helicopter 0.14
+esc50/helicopter/2-37806-C-40.wav,threat,helicopter,True,5.0,-13.3,,Vehicle 0.87; Aircraft 0.22; Helicopter 0.15
+esc50/helicopter/3-150979-A-40.wav,threat,helicopter,True,5.0,-16.3,,Wind 0.23; Vehicle 0.21; Wind noise (microphone) 0.16
+esc50/helicopter/3-150979-C-40.wav,threat,helicopter,True,5.0,-17.1,,"Vehicle 0.71; Boat, Water vehicle 0.13; Motorboat, speedboat 0.13"
+esc50/helicopter/3-154926-B-40.wav,threat,helicopter,True,5.0,-18.8,,"Vehicle 0.80; Aircraft 0.55; Propeller, airscrew 0.50"
+esc50/helicopter/3-68630-B-40.wav,threat,helicopter,True,5.0,-15.6,,Vehicle 0.62; Aircraft 0.27; Helicopter 0.23
+esc50/helicopter/4-125929-A-40.wav,threat,helicopter,True,5.0,-16.6,,Vehicle 0.49; Engine 0.09; Aircraft 0.09
+esc50/helicopter/4-161579-B-40.wav,threat,helicopter,True,5.0,-18.5,,Vehicle 0.89; Helicopter 0.21; Aircraft 0.21
+esc50/helicopter/4-175000-B-40.wav,threat,helicopter,True,5.0,-14.5,,Vehicle 0.49; Motorcycle 0.38; Motor vehicle (road) 0.23
+esc50/helicopter/4-193480-A-40.wav,threat,helicopter,True,5.0,-17.3,,Vehicle 0.65; Aircraft 0.17; Helicopter 0.17
+esc50/helicopter/5-177957-A-40.wav,threat,helicopter,True,5.0,-11.6,,Vehicle 0.71; Motor vehicle (road) 0.15; Car 0.14
+esc50/helicopter/5-177957-C-40.wav,threat,helicopter,True,5.0,-13.0,,Vehicle 0.82; Helicopter 0.45; Aircraft 0.41
+esc50/helicopter/5-177957-E-40.wav,threat,helicopter,True,5.0,-11.2,,Vehicle 0.86; Car 0.54; Motor vehicle (road) 0.48
+esc50/helicopter/5-205898-A-40.wav,threat,helicopter,True,5.0,-14.8,,Vehicle 0.78; Aircraft 0.41; Helicopter 0.35
+esc50/fireworks/1-115545-A-48.wav,threat,fireworks,True,5.0,-41.7,,"Silence 0.46; Explosion 0.10; Gunshot, gunfire 0.06"
+esc50/fireworks/1-115545-C-48.wav,threat,fireworks,True,5.0,-31.6,,Explosion 0.49; Fireworks 0.37; Silence 0.22
+esc50/fireworks/1-160563-A-48.wav,threat,fireworks,True,5.0,-33.8,,Fireworks 0.63; Explosion 0.57; Firecracker 0.32
+esc50/fireworks/1-25777-A-48.wav,threat,fireworks,True,5.0,-39.3,,Explosion 0.61; Fireworks 0.55; Firecracker 0.33
+esc50/fireworks/2-117615-A-48.wav,threat,fireworks,True,5.0,-24.9,,Explosion 0.89; Fireworks 0.81; Firecracker 0.51
+esc50/fireworks/2-117615-C-48.wav,threat,fireworks,True,5.0,-25.3,,Explosion 0.20; Silence 0.17; Fireworks 0.14
+esc50/fireworks/2-117615-E-48.wav,threat,fireworks,True,5.0,-22.8,,Explosion 0.19; Fireworks 0.17; Rain 0.11
+esc50/fireworks/2-117617-A-48.wav,threat,fireworks,True,5.0,-8.2,,Fireworks 0.95; Explosion 0.92; Firecracker 0.79
+esc50/fireworks/3-119120-A-48.wav,threat,fireworks,True,5.0,-31.9,,Silence 0.33; Fireworks 0.29; Explosion 0.29
+esc50/fireworks/3-119120-C-48.wav,threat,fireworks,True,5.0,-26.2,,Fireworks 0.38; Explosion 0.33; Silence 0.23
+esc50/fireworks/3-119120-E-48.wav,threat,fireworks,True,5.0,-25.9,,Explosion 0.83; Fireworks 0.81; Firecracker 0.36
+esc50/fireworks/3-172922-A-48.wav,threat,fireworks,True,5.0,-33.1,,Explosion 0.89; Fireworks 0.85; Firecracker 0.34
+esc50/fireworks/4-119647-A-48.wav,threat,fireworks,True,5.0,-30.4,,Fireworks 0.44; Explosion 0.43; Silence 0.10
+esc50/fireworks/4-119647-C-48.wav,threat,fireworks,True,5.0,-30.4,,Explosion 0.56; Fireworks 0.53; Firecracker 0.29
+esc50/fireworks/4-119648-A-48.wav,threat,fireworks,True,5.0,-24.4,,Fireworks 0.81; Explosion 0.76; Firecracker 0.40
+esc50/fireworks/4-119648-C-48.wav,threat,fireworks,True,5.0,-29.2,,Fireworks 0.48; Explosion 0.44; Door 0.18
+esc50/fireworks/5-160614-A-48.wav,threat,fireworks,True,5.0,-32.1,,Fireworks 0.65; Explosion 0.59; Firecracker 0.31
+esc50/fireworks/5-160614-C-48.wav,threat,fireworks,True,5.0,-34.5,,Fireworks 0.61; Explosion 0.52; Firecracker 0.18
+esc50/fireworks/5-160614-E-48.wav,threat,fireworks,True,5.0,-32.3,,"Crackle 0.27; Fire 0.23; Crumpling, crinkling 0.18"
+esc50/fireworks/5-160614-G-48.wav,threat,fireworks,True,5.0,-31.5,,Fireworks 0.44; Explosion 0.40; Firecracker 0.21
+esc50/footsteps/1-155858-A-25.wav,human,footsteps,True,5.0,-34.4,,"Walk, footsteps 0.36; Outside, rural or natural 0.22; Fireworks 0.22"
+esc50/footsteps/1-155858-C-25.wav,human,footsteps,True,5.0,-37.2,,"Walk, footsteps 0.42; Crackle 0.14; Fire 0.12"
+esc50/footsteps/1-155858-E-25.wav,human,footsteps,True,5.0,-26.6,,Fireworks 0.40; Explosion 0.37; Firecracker 0.21
+esc50/footsteps/1-223162-A-25.wav,human,footsteps,True,5.0,-31.0,,Silence 0.90; Knock 0.07; Thunk 0.05
+esc50/footsteps/2-209471-A-25.wav,human,footsteps,True,5.0,-26.2,,"Inside, small room 0.33; Door 0.06; Wood 0.05"
+esc50/footsteps/2-209473-A-25.wav,human,footsteps,True,5.0,-26.0,,"Inside, small room 0.33; Door 0.06; Inside, large room or hall 0.06"
+esc50/footsteps/2-209475-A-25.wav,human,footsteps,True,5.0,-25.6,,"Inside, small room 0.37; Wood 0.14; Door 0.10"
+esc50/footsteps/2-209477-A-25.wav,human,footsteps,True,5.0,-28.8,,"Inside, small room 0.45; Wood 0.13; Chop 0.09"
+esc50/footsteps/3-103597-A-25.wav,human,footsteps,True,5.0,-23.4,,Water 0.13; Wind 0.12; Ocean 0.11
+esc50/footsteps/3-103599-A-25.wav,human,footsteps,True,5.0,-25.7,,"Walk, footsteps 0.56; Outside, rural or natural 0.25; Horse 0.07"
+esc50/footsteps/3-249913-A-25.wav,human,footsteps,True,5.0,-35.1,,"Outside, rural or natural 0.23; Walk, footsteps 0.16; Animal 0.10"
+esc50/footsteps/3-94343-A-25.wav,human,footsteps,True,5.0,-19.0,,"Walk, footsteps 0.25; Crackle 0.17; Slosh 0.16"
+esc50/footsteps/4-117627-A-25.wav,human,footsteps,True,5.0,-27.3,,Crackle 0.35; Fire 0.27; Crushing 0.18
+esc50/footsteps/4-194979-A-25.wav,human,footsteps,True,5.0,-37.0,,"Walk, footsteps 0.32; Outside, rural or natural 0.31; Wind 0.11"
+esc50/footsteps/4-198962-A-25.wav,human,footsteps,True,5.0,-38.1,,Knock 0.32; Door 0.25; Thunk 0.19
+esc50/footsteps/4-218304-A-25.wav,human,footsteps,True,5.0,-39.6,,"Walk, footsteps 0.60; Outside, rural or natural 0.15; Crackle 0.06"
+esc50/footsteps/5-234263-A-25.wav,human,footsteps,True,5.0,-28.3,,Silence 0.60; Knock 0.20; Door 0.15
+esc50/footsteps/5-243025-A-25.wav,human,footsteps,True,5.0,-37.7,,"Walk, footsteps 0.32; Crackle 0.26; Crack 0.20"
+esc50/footsteps/5-263490-A-25.wav,human,footsteps,True,5.0,-40.7,,"Sliding door 0.19; Walk, footsteps 0.18; Door 0.15"
+esc50/footsteps/5-263501-A-25.wav,human,footsteps,True,5.0,-35.4,,"Walk, footsteps 0.32; Outside, rural or natural 0.18; Crackle 0.14"
+esc50/laughing/1-1791-A-26.wav,human,laughing,True,5.0,-30.6,,Silence 0.58; Speech 0.14; Laughter 0.06
+esc50/laughing/1-30043-A-26.wav,human,laughing,True,5.0,-19.5,,"Speech 0.58; Silence 0.30; Chuckle, chortle 0.03"
+esc50/laughing/1-36164-A-26.wav,human,laughing,True,5.0,-39.6,,"Silence 0.30; Speech 0.23; Inside, small room 0.07"
+esc50/laughing/1-72695-A-26.wav,human,laughing,True,5.0,-29.5,,Speech 0.27; Silence 0.20; Laughter 0.19
+esc50/laughing/2-109759-A-26.wav,human,laughing,True,5.0,-20.3,,Speech 0.29; Laughter 0.23; Snicker 0.14
+esc50/laughing/2-60791-A-26.wav,human,laughing,True,5.0,-19.8,,"Speech 0.86; Chuckle, chortle 0.13; Laughter 0.12"
+esc50/laughing/2-60795-A-26.wav,human,laughing,True,5.0,-18.0,,"Speech 0.85; Chuckle, chortle 0.06; Laughter 0.06"
+esc50/laughing/2-79769-A-26.wav,human,laughing,True,5.0,-16.2,,"Laughter 0.24; Speech 0.15; Inside, small room 0.11"
+esc50/laughing/3-107123-A-26.wav,human,laughing,True,5.0,-26.4,,Silence 0.30; Laughter 0.22; Giggle 0.12
+esc50/laughing/3-118487-A-26.wav,human,laughing,True,5.0,-17.2,,"Speech 0.16; Laughter 0.14; Inside, small room 0.13"
+esc50/laughing/3-126113-A-26.wav,human,laughing,True,5.0,-24.3,,"Speech 0.29; Didgeridoo 0.10; Narration, monologue 0.05"
+esc50/laughing/3-152912-A-26.wav,human,laughing,True,5.0,-18.7,,"Silence 0.60; Speech 0.23; Baby cry, infant cry 0.02"
+esc50/laughing/4-132803-A-26.wav,human,laughing,True,5.0,-16.2,,Silence 0.39; Speech 0.37; Laughter 0.12
+esc50/laughing/4-132816-A-26.wav,human,laughing,True,5.0,-14.3,,"Laughter 0.29; Giggle 0.13; Inside, small room 0.11"
+esc50/laughing/4-155670-A-26.wav,human,laughing,True,5.0,-26.9,,Speech 0.57; Laughter 0.13; Snicker 0.10
+esc50/laughing/4-167571-A-26.wav,human,laughing,True,5.0,-22.4,,"Silence 0.50; Groan 0.09; Burping, eructation 0.04"
+esc50/laughing/5-171118-A-26.wav,human,laughing,True,5.0,-32.6,,Speech 0.62; Silence 0.21; Laughter 0.04
+esc50/laughing/5-242932-B-26.wav,human,laughing,True,5.0,-19.1,,Laughter 0.64; Belly laugh 0.38; Baby laughter 0.38
+esc50/laughing/5-253534-A-26.wav,human,laughing,True,5.0,-18.1,,Speech 0.36; Laughter 0.24; Animal 0.21
+esc50/laughing/5-263775-A-26.wav,human,laughing,True,5.0,-28.3,,"Cough 0.42; Wail, moan 0.25; Throat clearing 0.25"
+esc50/coughing/1-19111-A-24.wav,human,coughing,True,5.0,-27.2,,Silence 0.80; Cough 0.06; Speech 0.04
+esc50/coughing/1-30830-A-24.wav,human,coughing,True,5.0,-25.7,,"Silence 0.61; Cough 0.07; Burping, eructation 0.06"
+esc50/coughing/1-52323-A-24.wav,human,coughing,True,5.0,-32.1,,Silence 0.40; Cough 0.39; Throat clearing 0.21
+esc50/coughing/1-58792-A-24.wav,human,coughing,True,5.0,-9.8,,Silence 0.31; Speech 0.14; Screaming 0.11
+esc50/coughing/2-108017-A-24.wav,human,coughing,True,5.0,-14.4,,Cough 0.80; Throat clearing 0.67; Silence 0.10
+esc50/coughing/2-85292-A-24.wav,human,coughing,True,5.0,-22.3,,Silence 0.49; Cough 0.11; Speech 0.09
+esc50/coughing/2-87794-A-24.wav,human,coughing,True,5.0,-16.6,,Silence 0.20; Sniff 0.15; Breathing 0.14
+esc50/coughing/2-87799-A-24.wav,human,coughing,True,5.0,-13.1,,"Cough 0.16; Hiccup 0.12; Burping, eructation 0.11"
+esc50/coughing/3-125418-A-24.wav,human,coughing,True,5.0,-33.7,,Silence 0.40; Cough 0.19; Laughter 0.11
+esc50/coughing/3-142604-A-24.wav,human,coughing,True,5.0,-28.1,,Cough 0.58; Throat clearing 0.21; Silence 0.20
+esc50/coughing/3-146873-A-24.wav,human,coughing,True,5.0,-28.3,,Silence 0.70; Cough 0.29; Throat clearing 0.11
+esc50/coughing/3-151212-A-24.wav,human,coughing,True,5.0,-32.7,,Silence 0.70; Cough 0.22; Throat clearing 0.10
+esc50/coughing/4-152995-A-24.wav,human,coughing,True,5.0,-26.4,,Silence 0.60; Cough 0.38; Throat clearing 0.08
+esc50/coughing/4-155650-A-24.wav,human,coughing,True,5.0,-24.3,,Cough 0.82; Throat clearing 0.53; Sneeze 0.06
+esc50/coughing/4-157296-A-24.wav,human,coughing,True,5.0,-25.4,,Cough 0.31; Throat clearing 0.19; Speech 0.17
+esc50/coughing/4-171396-A-24.wav,human,coughing,True,5.0,-25.8,,Silence 0.30; Cough 0.30; Speech 0.17
+esc50/coughing/5-178997-A-24.wav,human,coughing,True,5.0,-24.7,,Cough 0.21; Speech 0.17; Throat clearing 0.11
+esc50/coughing/5-204604-A-24.wav,human,coughing,True,5.0,-16.9,,Silence 0.71; Cough 0.17; Throat clearing 0.10
+esc50/coughing/5-208761-A-24.wav,human,coughing,True,5.0,-35.6,,Cough 0.45; Throat clearing 0.30; Speech 0.26
+esc50/coughing/5-211197-A-24.wav,human,coughing,True,5.0,-30.7,,Cough 0.44; Silence 0.30; Throat clearing 0.25
+esc50/sneezing/1-26143-A-21.wav,human,sneezing,True,5.0,-27.9,,Silence 0.75; Cough 0.10; Sneeze 0.04
+esc50/sneezing/1-31748-A-21.wav,human,sneezing,True,5.0,-34.0,,Silence 0.80; Sneeze 0.06; Arrow 0.03
+esc50/sneezing/1-47274-A-21.wav,human,sneezing,True,5.0,-23.2,,Silence 0.51; Sneeze 0.14; Speech 0.09
+esc50/sneezing/1-59324-A-21.wav,human,sneezing,True,5.0,-26.1,,Silence 0.80; Grunt 0.12; Groan 0.09
+esc50/sneezing/2-109505-A-21.wav,human,sneezing,True,5.0,-20.0,,Silence 0.87; Sneeze 0.01; Speech 0.01
+esc50/sneezing/2-119102-A-21.wav,human,sneezing,True,5.0,-27.6,,Silence 0.80; Sneeze 0.19; Cough 0.05
+esc50/sneezing/2-130978-A-21.wav,human,sneezing,True,5.0,-25.0,,Silence 0.72; Sigh 0.09; Speech 0.08
+esc50/sneezing/2-82538-A-21.wav,human,sneezing,True,5.0,-19.3,,Silence 0.70; Sneeze 0.09; Speech 0.06
+esc50/sneezing/3-141684-A-21.wav,human,sneezing,True,5.0,-26.1,,Silence 0.40; Cough 0.19; Sneeze 0.14
+esc50/sneezing/3-142605-A-21.wav,human,sneezing,True,5.0,-31.9,,Silence 0.72; Sneeze 0.18; Cough 0.11
+esc50/sneezing/3-144692-A-21.wav,human,sneezing,True,5.0,-16.1,,Speech 0.28; Sneeze 0.27; Sigh 0.18
+esc50/sneezing/3-150231-A-21.wav,human,sneezing,True,5.0,-23.8,,"Silence 0.80; Sneeze 0.20; Inside, small room 0.00"
+esc50/sneezing/4-156843-A-21.wav,human,sneezing,True,5.0,-30.2,,Silence 0.80; Sneeze 0.06; Cough 0.05
+esc50/sneezing/4-157297-A-21.wav,human,sneezing,True,5.0,-23.1,,Speech 0.29; Silence 0.29; Sneeze 0.18
+esc50/sneezing/4-171519-A-21.wav,human,sneezing,True,5.0,-21.7,,Silence 0.63; Cough 0.15; Throat clearing 0.03
+esc50/sneezing/4-185415-A-21.wav,human,sneezing,True,5.0,-24.6,,"Silence 0.90; Whack, thwack 0.07; Slap, smack 0.02"
+esc50/sneezing/5-187979-A-21.wav,human,sneezing,True,5.0,-27.3,,Silence 0.70; Cough 0.12; Sneeze 0.07
+esc50/sneezing/5-201274-A-21.wav,human,sneezing,True,5.0,-24.1,,Silence 0.58; Sneeze 0.07; Speech 0.06
+esc50/sneezing/5-220026-A-21.wav,human,sneezing,True,5.0,-24.7,,Silence 0.70; Plop 0.06; Sneeze 0.06
+esc50/sneezing/5-221518-A-21.wav,human,sneezing,True,5.0,-22.2,,Sneeze 0.47; Cough 0.21; Hiccup 0.18
+esc50/clapping/1-104089-A-22.wav,human,clapping,True,5.0,-21.6,,Clapping 0.75; Hands 0.72; Applause 0.07
+esc50/clapping/1-105224-A-22.wav,human,clapping,True,5.0,-13.9,,Applause 0.78; Clapping 0.06; Hands 0.05
+esc50/clapping/1-115920-A-22.wav,human,clapping,True,5.0,-30.3,,Clapping 0.88; Hands 0.85; Applause 0.08
+esc50/clapping/1-115921-A-22.wav,human,clapping,True,5.0,-34.2,,Clapping 0.59; Hands 0.48; Applause 0.25
+esc50/clapping/2-25292-A-22.wav,human,clapping,True,5.0,-10.4,,Cheering 0.25; Crowd 0.17; Applause 0.14
+esc50/clapping/2-57733-A-22.wav,human,clapping,True,5.0,-18.0,,Silence 0.31; Fart 0.13; Zipper (clothing) 0.12
+esc50/clapping/2-76408-A-22.wav,human,clapping,True,5.0,-22.6,,Tap 0.34; Clapping 0.33; Hands 0.32
+esc50/clapping/2-76408-C-22.wav,human,clapping,True,5.0,-18.8,,Hands 0.47; Clapping 0.41; Explosion 0.21
+esc50/clapping/3-130330-A-22.wav,human,clapping,True,5.0,-11.3,,"Hands 0.40; Slap, smack 0.32; Clapping 0.31"
+esc50/clapping/3-149465-A-22.wav,human,clapping,True,5.0,-21.1,,Speech 0.10; Applause 0.10; Clapping 0.07
+esc50/clapping/3-177083-A-22.wav,human,clapping,True,5.0,-23.7,,Applause 0.34; Silence 0.10; Clapping 0.08
+esc50/clapping/3-197435-A-22.wav,human,clapping,True,5.0,-28.6,,"Hands 0.43; Slap, smack 0.34; Whip 0.13"
+esc50/clapping/4-189828-A-22.wav,human,clapping,True,5.0,-19.1,,"Applause 0.97; Narration, monologue 0.02; Crowd 0.01"
+esc50/clapping/4-189832-A-22.wav,human,clapping,True,5.0,-18.6,,Applause 0.94; Clapping 0.04; Hands 0.02
+esc50/clapping/4-189833-A-22.wav,human,clapping,True,5.0,-18.4,,"Applause 1.00; Narration, monologue 0.01; Crowd 0.01"
+esc50/clapping/4-189838-A-22.wav,human,clapping,True,5.0,-24.1,,"Applause 0.95; Narration, monologue 0.04; Crowd 0.02"
+esc50/clapping/5-209989-A-22.wav,human,clapping,True,5.0,-45.9,,"Crunch 0.30; Inside, small room 0.22; Crumpling, crinkling 0.22"
+esc50/clapping/5-221567-A-22.wav,human,clapping,True,5.0,-18.6,,Speech 0.23; Applause 0.11; Run 0.10
+esc50/clapping/5-221950-A-22.wav,human,clapping,True,5.0,-35.1,,Speech 0.28; Hands 0.08; Clapping 0.07
+esc50/clapping/5-254160-A-22.wav,human,clapping,True,5.0,-21.0,,"Applause 0.40; Speech 0.09; Narration, monologue 0.06"
+esc50/breathing/1-18631-A-23.wav,human,breathing,True,5.0,-24.4,,Gasp 0.30; Breathing 0.27; Sigh 0.24
+esc50/breathing/1-30709-B-23.wav,human,breathing,True,5.0,-18.4,,Snort 0.53; Breathing 0.51; Gasp 0.42
+esc50/breathing/1-36393-A-23.wav,human,breathing,True,5.0,-39.0,,Silence 0.70; Speech 0.08; Roar 0.05
+esc50/breathing/1-36400-A-23.wav,human,breathing,True,5.0,-42.0,,Silence 0.80; Breathing 0.13; Sigh 0.12
+esc50/breathing/2-50774-A-23.wav,human,breathing,True,5.0,-28.8,,Silence 0.60; Gasp 0.15; Breathing 0.14
+esc50/breathing/2-54962-A-23.wav,human,breathing,True,5.0,-20.2,,Silence 0.40; Sound effect 0.13; Animal 0.09
+esc50/breathing/2-82455-A-23.wav,human,breathing,True,5.0,-24.3,,Breathing 0.28; Snort 0.20; Gasp 0.14
+esc50/breathing/2-95567-A-23.wav,human,breathing,True,5.0,-39.5,,Snort 0.32; Gasp 0.31; Breathing 0.31
+esc50/breathing/3-108160-A-23.wav,human,breathing,True,5.0,-34.4,,Snort 0.68; Breathing 0.67; Gasp 0.63
+esc50/breathing/3-112557-B-23.wav,human,breathing,True,5.0,-44.4,,Silence 0.60; Gasp 0.37; Breathing 0.28
+esc50/breathing/3-144128-B-23.wav,human,breathing,True,5.0,-26.8,,Breathing 0.41; Snort 0.34; Sneeze 0.30
+esc50/breathing/3-166125-A-23.wav,human,breathing,True,5.0,-43.9,,Breathing 0.49; Snort 0.43; Gasp 0.38
+esc50/breathing/4-171706-A-23.wav,human,breathing,True,5.0,-14.4,,Gasp 0.53; Sigh 0.42; Groan 0.41
+esc50/breathing/4-198025-A-23.wav,human,breathing,True,5.0,-28.9,,Snort 0.39; Breathing 0.38; Sneeze 0.25
+esc50/breathing/4-205526-B-23.wav,human,breathing,True,5.0,-24.3,,Breathing 0.45; Snort 0.41; Snoring 0.29
+esc50/breathing/4-210000-A-23.wav,human,breathing,True,5.0,-44.8,,Sigh 0.61; Gasp 0.49; Breathing 0.45
+esc50/breathing/5-213293-A-23.wav,human,breathing,True,5.0,-42.0,,Gasp 0.60; Breathing 0.51; Snort 0.48
+esc50/breathing/5-233260-A-23.wav,human,breathing,True,5.0,-28.0,,Snort 0.42; Breathing 0.33; Gasp 0.17
+esc50/breathing/5-235593-A-23.wav,human,breathing,True,5.0,-39.6,,Gasp 0.50; Breathing 0.48; Snort 0.30
+esc50/breathing/5-260164-A-23.wav,human,breathing,True,5.0,-13.6,,Sound effect 0.15; Sigh 0.14; Arrow 0.11
+esc50/dog/1-100032-A-0.wav,confuser,dog,True,5.0,-27.6,,"Silence 0.70; Dog 0.11; Domestic animals, pets 0.11"
+esc50/dog/1-30226-A-0.wav,confuser,dog,True,5.0,-28.7,,"Animal 0.62; Domestic animals, pets 0.58; Dog 0.57"
+esc50/dog/1-32318-A-0.wav,confuser,dog,True,5.0,-17.6,,"Dog 0.75; Domestic animals, pets 0.74; Animal 0.73"
+esc50/dog/1-85362-A-0.wav,confuser,dog,True,5.0,-22.3,,"Domestic animals, pets 0.86; Animal 0.86; Dog 0.85"
+esc50/dog/2-114280-A-0.wav,confuser,dog,True,5.0,-17.1,,"Animal 0.97; Domestic animals, pets 0.95; Dog 0.94"
+esc50/dog/2-116400-A-0.wav,confuser,dog,True,5.0,-21.4,,"Animal 0.67; Domestic animals, pets 0.65; Dog 0.64"
+esc50/dog/2-118072-A-0.wav,confuser,dog,True,5.0,-21.9,,"Silence 0.79; Animal 0.14; Domestic animals, pets 0.14"
+esc50/dog/2-122104-A-0.wav,confuser,dog,True,5.0,-22.7,,"Animal 0.83; Domestic animals, pets 0.80; Dog 0.79"
+esc50/dog/3-136288-A-0.wav,confuser,dog,True,5.0,-25.4,,"Domestic animals, pets 0.35; Dog 0.35; Animal 0.35"
+esc50/dog/3-155312-A-0.wav,confuser,dog,True,5.0,-15.2,,"Animal 0.90; Domestic animals, pets 0.89; Dog 0.88"
+esc50/dog/3-163459-A-0.wav,confuser,dog,True,5.0,-26.7,,"Silence 0.69; Animal 0.27; Domestic animals, pets 0.23"
+esc50/dog/3-180256-A-0.wav,confuser,dog,True,5.0,-19.1,,"Animal 0.48; Dog 0.39; Domestic animals, pets 0.39"
+esc50/dog/4-182395-A-0.wav,confuser,dog,True,5.0,-28.7,,"Silence 0.70; Animal 0.22; Domestic animals, pets 0.20"
+esc50/dog/4-184575-A-0.wav,confuser,dog,True,5.0,-22.6,,"Animal 0.94; Domestic animals, pets 0.89; Dog 0.88"
+esc50/dog/4-192236-A-0.wav,confuser,dog,True,5.0,-21.5,,"Domestic animals, pets 0.86; Dog 0.84; Animal 0.84"
+esc50/dog/4-199261-A-0.wav,confuser,dog,True,5.0,-19.8,,"Animal 0.69; Domestic animals, pets 0.68; Dog 0.67"
+esc50/dog/5-203128-A-0.wav,confuser,dog,True,5.0,-17.5,,"Animal 0.95; Domestic animals, pets 0.93; Dog 0.93"
+esc50/dog/5-208030-A-0.wav,confuser,dog,True,5.0,-10.4,,"Domestic animals, pets 0.97; Dog 0.96; Animal 0.95"
+esc50/dog/5-213855-A-0.wav,confuser,dog,True,5.0,-19.3,,"Animal 0.93; Domestic animals, pets 0.87; Dog 0.86"
+esc50/dog/5-231762-A-0.wav,confuser,dog,True,5.0,-20.3,,"Silence 0.70; Animal 0.29; Domestic animals, pets 0.29"
+esc50/pig/1-208757-A-2.wav,confuser,pig,True,5.0,-10.7,,Speech 0.23; Animal 0.13; Pig 0.10
+esc50/pig/1-208757-C-2.wav,confuser,pig,True,5.0,-17.3,,Animal 0.57; Pig 0.41; Oink 0.35
+esc50/pig/1-208757-E-2.wav,confuser,pig,True,5.0,-20.5,,"Animal 0.84; Pig 0.67; Livestock, farm animals, working animals 0.64"
+esc50/pig/1-260640-B-2.wav,confuser,pig,True,5.0,-14.9,,"Animal 0.89; Pig 0.88; Livestock, farm animals, working animals 0.80"
+esc50/pig/2-158746-A-2.wav,confuser,pig,True,5.0,-7.9,,"Animal 0.77; Roaring cats (lions, tigers) 0.63; Roar 0.55"
+esc50/pig/2-158746-C-2.wav,confuser,pig,True,5.0,-13.9,,"Animal 0.47; Roaring cats (lions, tigers) 0.34; Roar 0.29"
+esc50/pig/2-166644-A-2.wav,confuser,pig,True,5.0,-15.0,,"Animal 0.98; Domestic animals, pets 0.52; Dog 0.48"
+esc50/pig/2-166644-C-2.wav,confuser,pig,True,5.0,-20.0,,Animal 0.44; Pig 0.36; Oink 0.22
+esc50/pig/3-233151-A-2.wav,confuser,pig,True,5.0,-27.1,,Silence 0.60; Pig 0.12; Grunt 0.11
+esc50/pig/3-253084-A-2.wav,confuser,pig,True,5.0,-17.7,,"Pig 0.73; Oink 0.61; Livestock, farm animals, working animals 0.59"
+esc50/pig/3-253084-C-2.wav,confuser,pig,True,5.0,-23.2,,"Animal 0.70; Pig 0.68; Livestock, farm animals, working animals 0.51"
+esc50/pig/3-253084-E-2.wav,confuser,pig,True,5.0,-17.6,,Pig 0.86; Oink 0.76; Animal 0.66
+esc50/pig/4-132383-A-2.wav,confuser,pig,True,5.0,-30.1,,"Animal 0.93; Pig 0.79; Livestock, farm animals, working animals 0.69"
+esc50/pig/4-147240-A-2.wav,confuser,pig,True,5.0,-31.5,,"Pig 0.57; Livestock, farm animals, working animals 0.53; Animal 0.52"
+esc50/pig/4-234644-A-2.wav,confuser,pig,True,5.0,-22.1,,Animal 0.78; Pig 0.78; Oink 0.65
+esc50/pig/4-250869-B-2.wav,confuser,pig,True,5.0,-12.3,,Pig 0.61; Oink 0.47; Animal 0.33
+esc50/pig/5-103415-A-2.wav,confuser,pig,True,5.0,-15.0,,"Animal 0.38; Roar 0.17; Roaring cats (lions, tigers) 0.16"
+esc50/pig/5-103418-A-2.wav,confuser,pig,True,5.0,-18.9,,Silence 0.50; Animal 0.29; Dog 0.14
+esc50/pig/5-103421-A-2.wav,confuser,pig,True,5.0,-12.8,,"Livestock, farm animals, working animals 0.70; Animal 0.66; Pig 0.60"
+esc50/pig/5-117250-A-2.wav,confuser,pig,True,5.0,-16.8,,Silence 0.80; Animal 0.14; Grunt 0.10
+esc50/cow/1-16568-A-3.wav,confuser,cow,True,5.0,-12.3,,"Silence 0.60; Cattle, bovinae 0.16; Moo 0.16"
+esc50/cow/1-58277-A-3.wav,confuser,cow,True,5.0,-14.1,,Silence 0.50; Speech 0.10; Brass instrument 0.10
+esc50/cow/1-69641-A-3.wav,confuser,cow,True,5.0,-20.2,,"Speech 0.21; Cattle, bovinae 0.08; Moo 0.07"
+esc50/cow/1-77241-A-3.wav,confuser,cow,True,5.0,-7.7,,"Cattle, bovinae 0.20; Silence 0.20; Moo 0.18"
+esc50/cow/2-103423-A-3.wav,confuser,cow,True,5.0,-12.9,,"Silence 0.60; Animal 0.15; Cattle, bovinae 0.10"
+esc50/cow/2-103426-A-3.wav,confuser,cow,True,5.0,-8.4,,"Silence 0.60; Cattle, bovinae 0.12; Moo 0.11"
+esc50/cow/2-103428-A-3.wav,confuser,cow,True,5.0,-11.5,,"Silence 0.50; Cattle, bovinae 0.11; Moo 0.10"
+esc50/cow/2-117795-A-3.wav,confuser,cow,True,5.0,-22.8,,"Cattle, bovinae 0.64; Moo 0.62; Animal 0.43"
+esc50/cow/3-124376-A-3.wav,confuser,cow,True,5.0,-22.8,,"Cattle, bovinae 0.26; Moo 0.25; Rail transport 0.17"
+esc50/cow/3-126358-A-3.wav,confuser,cow,True,5.0,-15.9,,"Cattle, bovinae 0.41; Moo 0.39; Livestock, farm animals, working animals 0.29"
+esc50/cow/3-152039-A-3.wav,confuser,cow,True,5.0,-12.3,,Speech 0.51; Music 0.14; Siren 0.06
+esc50/cow/3-160993-A-3.wav,confuser,cow,True,5.0,-13.6,,Alarm 0.37; Siren 0.37; Civil defense siren 0.31
+esc50/cow/4-174860-A-3.wav,confuser,cow,True,5.0,-19.9,,"Speech 0.15; Animal 0.06; Cattle, bovinae 0.06"
+esc50/cow/4-181955-A-3.wav,confuser,cow,True,5.0,-18.7,music,"Music 0.42; Cattle, bovinae 0.17; Moo 0.16"
+esc50/cow/4-181955-C-3.wav,confuser,cow,True,5.0,-22.3,,"Cattle, bovinae 0.88; Moo 0.87; Animal 0.69"
+esc50/cow/4-213915-B-3.wav,confuser,cow,True,5.0,-15.0,music,"Music 0.29; Cattle, bovinae 0.14; Moo 0.13"
+esc50/cow/5-194899-A-3.wav,confuser,cow,True,5.0,-19.6,,"Livestock, farm animals, working animals 0.37; Animal 0.34; Cattle, bovinae 0.32"
+esc50/cow/5-194899-C-3.wav,confuser,cow,True,5.0,-21.0,,"Silence 0.39; Fart 0.13; Cattle, bovinae 0.10"
+esc50/cow/5-202795-A-3.wav,confuser,cow,True,5.0,-18.0,,"Animal 0.52; Roaring cats (lions, tigers) 0.39; Roar 0.32"
+esc50/cow/5-253085-A-3.wav,confuser,cow,True,5.0,-22.5,,"Animal 0.24; Cattle, bovinae 0.20; Moo 0.19"
+esc50/sheep/1-121951-A-8.wav,confuser,sheep,True,5.0,-39.1,,"Livestock, farm animals, working animals 0.41; Sheep 0.36; Silence 0.35"
+esc50/sheep/1-196660-B-8.wav,confuser,sheep,True,5.0,-27.8,,"Livestock, farm animals, working animals 0.57; Animal 0.53; Sheep 0.51"
+esc50/sheep/1-49409-B-8.wav,confuser,sheep,True,5.0,-31.8,,"Animal 0.74; Livestock, farm animals, working animals 0.67; Sheep 0.64"
+esc50/sheep/1-75190-A-8.wav,confuser,sheep,True,5.0,-20.0,,"Sheep 0.73; Livestock, farm animals, working animals 0.67; Animal 0.66"
+esc50/sheep/2-110614-A-8.wav,confuser,sheep,True,5.0,-16.9,,"Sheep 0.76; Livestock, farm animals, working animals 0.72; Bleat 0.66"
+esc50/sheep/2-119161-A-8.wav,confuser,sheep,True,5.0,-19.6,,"Animal 0.63; Livestock, farm animals, working animals 0.55; Sheep 0.51"
+esc50/sheep/2-119161-C-8.wav,confuser,sheep,True,5.0,-21.2,,"Silence 0.40; Animal 0.34; Livestock, farm animals, working animals 0.24"
+esc50/sheep/2-182508-B-8.wav,confuser,sheep,True,5.0,-27.8,,"Animal 0.20; Crying, sobbing 0.17; Sheep 0.16"
+esc50/sheep/3-140199-A-8.wav,confuser,sheep,True,5.0,-26.6,,"Sheep 0.94; Livestock, farm animals, working animals 0.94; Animal 0.89"
+esc50/sheep/3-140199-C-8.wav,confuser,sheep,True,5.0,-22.9,,"Sheep 0.71; Livestock, farm animals, working animals 0.63; Bleat 0.61"
+esc50/sheep/3-197408-A-8.wav,confuser,sheep,True,5.0,-12.3,,"Sheep 0.81; Livestock, farm animals, working animals 0.76; Bleat 0.72"
+esc50/sheep/3-197408-C-8.wav,confuser,sheep,True,5.0,-22.1,,"Sheep 0.43; Livestock, farm animals, working animals 0.41; Bleat 0.39"
+esc50/sheep/4-188703-A-8.wav,confuser,sheep,True,5.0,-19.9,,Speech 0.25; Sheep 0.25; Animal 0.24
+esc50/sheep/4-188703-C-8.wav,confuser,sheep,True,5.0,-19.2,,Speech 0.29; Vehicle 0.12; Sheep 0.08
+esc50/sheep/4-196671-A-8.wav,confuser,sheep,True,5.0,-26.2,,"Animal 0.84; Livestock, farm animals, working animals 0.79; Sheep 0.72"
+esc50/sheep/4-196672-A-8.wav,confuser,sheep,True,5.0,-28.8,,"Sheep 0.37; Livestock, farm animals, working animals 0.31; Animal 0.31"
+esc50/sheep/5-198891-A-8.wav,confuser,sheep,True,5.0,-24.8,,"Animal 0.53; Livestock, farm animals, working animals 0.29; Sheep 0.20"
+esc50/sheep/5-198891-C-8.wav,confuser,sheep,True,5.0,-27.6,,"Animal 0.76; Livestock, farm animals, working animals 0.74; Sheep 0.49"
+esc50/sheep/5-200329-A-8.wav,confuser,sheep,True,5.0,-39.2,,"Livestock, farm animals, working animals 0.56; Animal 0.52; Sheep 0.46"
+esc50/sheep/5-200329-C-8.wav,confuser,sheep,True,5.0,-44.5,,"Livestock, farm animals, working animals 0.80; Sheep 0.79; Animal 0.70"
+esc50/cat/1-34094-A-5.wav,confuser,cat,True,5.0,-20.2,,"Cat 0.71; Domestic animals, pets 0.66; Animal 0.62"
+esc50/cat/1-47819-A-5.wav,confuser,cat,True,5.0,-41.6,,"Domestic animals, pets 0.31; Animal 0.30; Cat 0.29"
+esc50/cat/1-47819-C-5.wav,confuser,cat,True,5.0,-49.0,,"Cat 0.42; Domestic animals, pets 0.40; Animal 0.39"
+esc50/cat/1-56380-B-5.wav,confuser,cat,True,5.0,-29.0,,Cat 0.54; Animal 0.45; Meow 0.42
+esc50/cat/2-110010-A-5.wav,confuser,cat,True,5.0,-26.8,,Silence 0.80; Cat 0.09; Meow 0.09
+esc50/cat/2-69131-A-5.wav,confuser,cat,True,5.0,-19.3,,"Cat 0.26; Domestic animals, pets 0.25; Animal 0.23"
+esc50/cat/2-82274-A-5.wav,confuser,cat,True,5.0,-29.4,,"Animal 0.51; Domestic animals, pets 0.51; Cat 0.50"
+esc50/cat/2-83934-A-5.wav,confuser,cat,True,5.0,-23.6,,"Animal 0.28; Domestic animals, pets 0.16; Livestock, farm animals, working animals 0.14"
+esc50/cat/3-146964-A-5.wav,confuser,cat,True,5.0,-36.4,,Gong 0.18; Music 0.17; Musical instrument 0.07
+esc50/cat/3-146972-A-5.wav,confuser,cat,True,5.0,-26.1,,"Domestic animals, pets 0.23; Animal 0.18; Cat 0.17"
+esc50/cat/3-95695-A-5.wav,confuser,cat,True,5.0,-22.9,,"Animal 0.53; Fowl 0.38; Livestock, farm animals, working animals 0.38"
+esc50/cat/3-95697-A-5.wav,confuser,cat,True,5.0,-33.1,,"Silence 0.61; Cat 0.20; Domestic animals, pets 0.19"
+esc50/cat/4-120160-A-5.wav,confuser,cat,True,5.0,-12.7,,"Silence 0.50; Animal 0.15; Livestock, farm animals, working animals 0.13"
+esc50/cat/4-133047-B-5.wav,confuser,cat,True,5.0,-22.5,,"Domestic animals, pets 0.22; Animal 0.19; Crying, sobbing 0.14"
+esc50/cat/4-149940-A-5.wav,confuser,cat,True,5.0,-20.8,,"Domestic animals, pets 0.27; Animal 0.26; Cat 0.26"
+esc50/cat/4-161303-A-5.wav,confuser,cat,True,5.0,-16.5,,"Domestic animals, pets 0.39; Cat 0.38; Animal 0.35"
+esc50/cat/5-169983-A-5.wav,confuser,cat,True,5.0,-27.6,,"Animal 0.54; Domestic animals, pets 0.46; Cat 0.27"
+esc50/cat/5-172639-A-5.wav,confuser,cat,True,5.0,-18.5,,Speech 0.52; Music for children 0.10; Meow 0.07
+esc50/cat/5-214759-A-5.wav,confuser,cat,True,5.0,-21.6,,Silence 0.50; Animal 0.38; Cat 0.37
+esc50/cat/5-256452-A-5.wav,confuser,cat,True,5.0,-19.1,,"Silence 0.71; Cat 0.20; Domestic animals, pets 0.18"
+esc50/rooster/1-26806-A-1.wav,confuser,rooster,True,5.0,-15.9,,Silence 0.41; Animal 0.20; Fowl 0.17
+esc50/rooster/1-34119-A-1.wav,confuser,rooster,True,5.0,-34.1,,"Silence 0.60; Animal 0.34; Livestock, farm animals, working animals 0.30"
+esc50/rooster/1-39923-A-1.wav,confuser,rooster,True,5.0,-17.7,,"Animal 0.50; Livestock, farm animals, working animals 0.50; Fowl 0.49"
+esc50/rooster/1-43382-A-1.wav,confuser,rooster,True,5.0,-15.1,,"Animal 0.49; Livestock, farm animals, working animals 0.49; Fowl 0.49"
+esc50/rooster/2-100786-A-1.wav,confuser,rooster,True,5.0,-16.8,,Silence 0.50; Animal 0.35; Fowl 0.34
+esc50/rooster/2-71162-A-1.wav,confuser,rooster,True,5.0,-24.4,,Animal 0.46; Silence 0.40; Fowl 0.40
+esc50/rooster/2-95035-A-1.wav,confuser,rooster,True,5.0,-29.1,,"Silence 0.50; Animal 0.39; Livestock, farm animals, working animals 0.37"
+esc50/rooster/2-95258-B-1.wav,confuser,rooster,True,5.0,-19.4,,"Animal 0.70; Livestock, farm animals, working animals 0.55; Fowl 0.52"
+esc50/rooster/3-107219-A-1.wav,confuser,rooster,True,5.0,-24.9,,"Silence 0.60; Crying, sobbing 0.07; Animal 0.05"
+esc50/rooster/3-134049-A-1.wav,confuser,rooster,True,5.0,-17.7,,"Animal 0.57; Livestock, farm animals, working animals 0.56; Fowl 0.56"
+esc50/rooster/3-145382-A-1.wav,confuser,rooster,True,5.0,-18.5,,"Silence 0.50; Livestock, farm animals, working animals 0.44; Fowl 0.44"
+esc50/rooster/3-154957-A-1.wav,confuser,rooster,True,5.0,-8.4,,"Animal 0.60; Livestock, farm animals, working animals 0.59; Fowl 0.59"
+esc50/rooster/4-164021-A-1.wav,confuser,rooster,True,5.0,-20.4,,"Animal 0.79; Livestock, farm animals, working animals 0.76; Fowl 0.75"
+esc50/rooster/4-164064-B-1.wav,confuser,rooster,True,5.0,-22.0,,"Silence 0.60; Animal 0.40; Livestock, farm animals, working animals 0.39"
+esc50/rooster/4-164859-A-1.wav,confuser,rooster,True,5.0,-13.8,,Animal 0.54; Silence 0.40; Fowl 0.35
+esc50/rooster/4-183487-A-1.wav,confuser,rooster,True,5.0,-22.7,,"Silence 0.50; Animal 0.41; Livestock, farm animals, working animals 0.40"
+esc50/rooster/5-194930-A-1.wav,confuser,rooster,True,5.0,-17.9,,Animal 0.55; Silence 0.40; Fowl 0.38
+esc50/rooster/5-200334-A-1.wav,confuser,rooster,True,5.0,-15.2,,"Animal 0.60; Livestock, farm animals, working animals 0.59; Fowl 0.58"
+esc50/rooster/5-200339-A-1.wav,confuser,rooster,True,5.0,-14.7,,"Animal 0.58; Fowl 0.53; Livestock, farm animals, working animals 0.52"
+esc50/rooster/5-234879-A-1.wav,confuser,rooster,True,5.0,-23.1,,"Silence 0.50; Animal 0.42; Livestock, farm animals, working animals 0.39"
+esc50/hen/1-18074-A-6.wav,confuser,hen,True,5.0,-25.6,,"Animal 0.90; Livestock, farm animals, working animals 0.86; Fowl 0.84"
+esc50/hen/1-31251-A-6.wav,confuser,hen,True,5.0,-20.2,,"Animal 0.51; Livestock, farm animals, working animals 0.28; Chicken, rooster 0.24"
+esc50/hen/1-5996-A-6.wav,confuser,hen,True,5.0,-13.3,,"Animal 0.85; Livestock, farm animals, working animals 0.83; Fowl 0.80"
+esc50/hen/1-72229-A-6.wav,confuser,hen,True,5.0,-19.6,,"Animal 0.35; Livestock, farm animals, working animals 0.21; Chicken, rooster 0.19"
+esc50/hen/2-120586-A-6.wav,confuser,hen,True,5.0,-19.0,,"Animal 0.65; Livestock, farm animals, working animals 0.65; Fowl 0.62"
+esc50/hen/2-127109-A-6.wav,confuser,hen,True,5.0,-22.7,,"Animal 0.94; Livestock, farm animals, working animals 0.89; Fowl 0.86"
+esc50/hen/2-157488-A-6.wav,confuser,hen,True,5.0,-30.2,,"Animal 0.99; Livestock, farm animals, working animals 0.92; Fowl 0.87"
+esc50/hen/2-75726-A-6.wav,confuser,hen,True,5.0,-17.6,,"Silence 0.68; Animal 0.21; Livestock, farm animals, working animals 0.16"
+esc50/hen/3-164216-A-6.wav,confuser,hen,True,5.0,-16.8,,"Animal 0.80; Livestock, farm animals, working animals 0.75; Fowl 0.73"
+esc50/hen/3-164216-C-6.wav,confuser,hen,True,5.0,-15.7,,"Animal 0.92; Livestock, farm animals, working animals 0.90; Fowl 0.88"
+esc50/hen/3-178096-A-6.wav,confuser,hen,True,5.0,-13.0,,"Animal 0.87; Livestock, farm animals, working animals 0.77; Fowl 0.77"
+esc50/hen/3-187549-B-6.wav,confuser,hen,True,5.0,-13.6,,"Animal 0.60; Livestock, farm animals, working animals 0.54; Fowl 0.54"
+esc50/hen/4-197103-A-6.wav,confuser,hen,True,5.0,-17.5,,"Animal 0.70; Livestock, farm animals, working animals 0.64; Chicken, rooster 0.63"
+esc50/hen/4-200330-B-6.wav,confuser,hen,True,5.0,-35.7,,"Animal 0.66; Livestock, farm animals, working animals 0.61; Fowl 0.57"
+esc50/hen/4-232495-A-6.wav,confuser,hen,True,5.0,-15.5,,"Chicken, rooster 0.60; Livestock, farm animals, working animals 0.60; Fowl 0.57"
+esc50/hen/4-244318-A-6.wav,confuser,hen,True,5.0,-21.7,,"Animal 0.99; Livestock, farm animals, working animals 0.97; Fowl 0.94"
+esc50/hen/5-244315-A-6.wav,confuser,hen,True,5.0,-21.3,,"Animal 0.85; Livestock, farm animals, working animals 0.79; Fowl 0.75"
+esc50/hen/5-244315-C-6.wav,confuser,hen,True,5.0,-21.0,,"Animal 0.59; Livestock, farm animals, working animals 0.52; Fowl 0.49"
+esc50/hen/5-248341-B-6.wav,confuser,hen,True,5.0,-22.2,,"Animal 0.45; Livestock, farm animals, working animals 0.30; Fowl 0.22"
+esc50/hen/5-263831-A-6.wav,confuser,hen,True,5.0,-17.3,,"Animal 0.62; Livestock, farm animals, working animals 0.60; Fowl 0.59"
+esc50/crow/1-103298-A-9.wav,confuser,crow,True,5.0,-17.3,,Animal 0.54; Crow 0.47; Caw 0.41
+esc50/crow/1-39835-B-9.wav,confuser,crow,True,5.0,-15.0,,Animal 0.90; Crow 0.90; Bird 0.88
+esc50/crow/1-56234-A-9.wav,confuser,crow,True,5.0,-27.8,,Animal 0.63; Wild animals 0.62; Crow 0.60
+esc50/crow/1-96950-A-9.wav,confuser,crow,True,5.0,-25.8,,Silence 0.52; Crow 0.30; Caw 0.27
+esc50/crow/2-108763-A-9.wav,confuser,crow,True,5.0,-20.5,,Animal 0.25; Crow 0.24; Caw 0.19
+esc50/crow/2-108767-A-9.wav,confuser,crow,True,5.0,-34.1,,Animal 0.58; Crow 0.46; Wild animals 0.45
+esc50/crow/2-108767-C-9.wav,confuser,crow,True,5.0,-32.3,,Crow 0.66; Animal 0.60; Caw 0.53
+esc50/crow/2-109231-B-9.wav,confuser,crow,True,5.0,-22.0,,Animal 0.39; Crow 0.35; Caw 0.32
+esc50/crow/3-112397-A-9.wav,confuser,crow,True,5.0,-22.9,,Animal 0.90; Crow 0.75; Bird 0.72
+esc50/crow/3-121348-A-9.wav,confuser,crow,True,5.0,-39.1,,Silence 0.60; Crow 0.30; Animal 0.30
+esc50/crow/3-127890-A-9.wav,confuser,crow,True,5.0,-16.0,,Crow 0.86; Animal 0.85; Bird 0.83
+esc50/crow/3-127890-C-9.wav,confuser,crow,True,5.0,-20.4,,Crow 0.84; Bird 0.77; Wild animals 0.76
+esc50/crow/4-136381-A-9.wav,confuser,crow,True,5.0,-18.2,,Silence 0.50; Crow 0.30; Caw 0.29
+esc50/crow/4-145081-A-9.wav,confuser,crow,True,5.0,-10.4,,Crow 0.93; Caw 0.87; Animal 0.86
+esc50/crow/4-159426-A-9.wav,confuser,crow,True,5.0,-19.3,,Silence 0.42; Crow 0.39; Animal 0.37
+esc50/crow/4-173865-B-9.wav,confuser,crow,True,5.0,-24.8,,Animal 0.73; Bird 0.71; Wild animals 0.69
+esc50/crow/5-213836-A-9.wav,confuser,crow,True,5.0,-21.7,,Animal 0.70; Crow 0.68; Wild animals 0.65
+esc50/crow/5-213836-C-9.wav,confuser,crow,True,5.0,-22.3,,Crow 0.70; Animal 0.61; Caw 0.60
+esc50/crow/5-214869-A-9.wav,confuser,crow,True,5.0,-34.2,,Crow 1.00; Animal 0.99; Bird 0.99
+esc50/crow/5-242711-A-9.wav,confuser,crow,True,5.0,-40.8,,Crow 0.88; Animal 0.85; Caw 0.76
+esc50/frog/1-15689-A-4.wav,confuser,frog,True,5.0,-21.3,,Frog 0.73; Animal 0.69; Wild animals 0.68
+esc50/frog/1-17970-A-4.wav,confuser,frog,True,5.0,-16.6,,Frog 0.69; Animal 0.68; Wild animals 0.52
+esc50/frog/1-18755-B-4.wav,confuser,frog,True,5.0,-21.1,,Frog 0.36; Animal 0.35; Wild animals 0.26
+esc50/frog/1-31836-A-4.wav,confuser,frog,True,5.0,-27.3,,Frog 0.74; Animal 0.72; Wild animals 0.50
+esc50/frog/2-32515-A-4.wav,confuser,frog,True,5.0,-13.8,,Frog 0.99; Wild animals 0.97; Animal 0.96
+esc50/frog/2-32515-C-4.wav,confuser,frog,True,5.0,-12.7,,Frog 1.00; Animal 1.00; Wild animals 1.00
+esc50/frog/2-32834-A-4.wav,confuser,frog,True,5.0,-12.5,,Frog 1.00; Animal 1.00; Wild animals 1.00
+esc50/frog/2-52085-B-4.wav,confuser,frog,True,5.0,-20.4,,Frog 1.00; Animal 1.00; Wild animals 1.00
+esc50/frog/3-102908-A-4.wav,confuser,frog,True,5.0,-20.4,,Animal 0.65; Frog 0.61; Wild animals 0.51
+esc50/frog/3-70962-B-4.wav,confuser,frog,True,5.0,-32.9,,Speech 0.30; Animal 0.13; Pig 0.07
+esc50/frog/3-71964-A-4.wav,confuser,frog,True,5.0,-23.5,,Frog 1.00; Animal 1.00; Wild animals 0.99
+esc50/frog/3-71964-C-4.wav,confuser,frog,True,5.0,-17.5,,Frog 1.00; Wild animals 1.00; Animal 1.00
+esc50/frog/4-130584-A-4.wav,confuser,frog,True,5.0,-16.2,,Speech 0.30; Silence 0.10; Telephone 0.09
+esc50/frog/4-99193-A-4.wav,confuser,frog,True,5.0,-20.0,,Animal 0.77; Frog 0.77; Wild animals 0.52
+esc50/frog/4-99644-A-4.wav,confuser,frog,True,5.0,-31.4,,Frog 0.67; Animal 0.58; Wild animals 0.57
+esc50/frog/4-99644-C-4.wav,confuser,frog,True,5.0,-18.3,,Frog 1.00; Wild animals 1.00; Animal 1.00
+esc50/frog/5-156026-A-4.wav,confuser,frog,True,5.0,-26.7,,Frog 0.38; Animal 0.38; Wild animals 0.35
+esc50/frog/5-156026-C-4.wav,confuser,frog,True,5.0,-33.2,,"Silence 0.20; Animal 0.10; Domestic animals, pets 0.07"
+esc50/frog/5-187201-A-4.wav,confuser,frog,True,5.0,-23.3,,Animal 0.97; Wild animals 0.95; Frog 0.88
+esc50/frog/5-189795-A-4.wav,confuser,frog,True,5.0,-12.1,,Frog 1.00; Wild animals 0.96; Animal 0.95
+esc50/wind/1-137296-A-16.wav,background,wind,True,5.0,-16.0,,Thunderstorm 0.50; Thunder 0.47; White noise 0.23
+esc50/wind/1-47709-A-16.wav,background,wind,True,5.0,-4.9,,Wind 0.35; Wind noise (microphone) 0.32; Thunderstorm 0.26
+esc50/wind/1-51035-A-16.wav,background,wind,True,5.0,-32.7,,"Wind 0.42; Ocean 0.33; Waves, surf 0.29"
+esc50/wind/1-51037-A-16.wav,background,wind,True,5.0,-19.8,,"Water 0.87; Ocean 0.85; Waves, surf 0.83"
+esc50/wind/2-104952-A-16.wav,background,wind,True,5.0,-32.3,,White noise 0.41; Rustle 0.27; Mechanical fan 0.19
+esc50/wind/2-109371-A-16.wav,background,wind,True,5.0,-16.4,,"Vehicle 0.67; Bus 0.13; Subway, metro, underground 0.13"
+esc50/wind/2-109371-C-16.wav,background,wind,True,5.0,-18.6,,Vehicle 0.66; Bus 0.18; Rail transport 0.10
+esc50/wind/2-109374-A-16.wav,background,wind,True,5.0,-23.8,,Vehicle 0.26; Motor vehicle (road) 0.13; Car 0.13
+esc50/wind/3-117504-A-16.wav,background,wind,True,5.0,-26.1,,Vehicle 0.22; White noise 0.11; Air conditioning 0.10
+esc50/wind/3-134699-A-16.wav,background,wind,True,5.0,-21.5,,"Outside, rural or natural 0.14; Wind 0.10; Animal 0.09"
+esc50/wind/3-134699-C-16.wav,background,wind,True,5.0,-13.3,,"Outside, rural or natural 0.19; Wild animals 0.13; Animal 0.11"
+esc50/wind/3-246513-A-16.wav,background,wind,True,5.0,-8.2,,Vehicle 0.37; Rail transport 0.17; Wind 0.16
+esc50/wind/4-144083-A-16.wav,background,wind,True,5.0,-20.3,,"Vehicle 0.38; Traffic noise, roadway noise 0.17; Motor vehicle (road) 0.14"
+esc50/wind/4-144083-C-16.wav,background,wind,True,5.0,-21.0,,Vehicle 0.45; Rail transport 0.23; Siren 0.21
+esc50/wind/4-163606-A-16.wav,background,wind,True,5.0,-20.0,,Whale vocalization 0.40; Alarm 0.31; Siren 0.28
+esc50/wind/4-163609-A-16.wav,background,wind,True,5.0,-23.3,,"Vehicle 0.46; Aircraft 0.14; Fixed-wing aircraft, airplane 0.11"
+esc50/wind/5-117773-A-16.wav,background,wind,True,5.0,-18.8,,Vehicle 0.31; White noise 0.15; Wind 0.11
+esc50/wind/5-157204-B-16.wav,background,wind,True,5.0,-21.5,,Vehicle 0.50; Rail transport 0.35; Train 0.33
+esc50/wind/5-179496-B-16.wav,background,wind,True,5.0,-10.1,,Vehicle 0.22; Rail transport 0.18; Train 0.17
+esc50/wind/5-217186-B-16.wav,background,wind,True,5.0,-21.7,,Vehicle 0.40; Rail transport 0.27; Train 0.24
+esc50/rain/1-17367-A-10.wav,background,rain,True,5.0,-21.2,,Water 0.78; Rain 0.63; Rain on surface 0.44
+esc50/rain/1-26222-A-10.wav,background,rain,True,5.0,-26.3,,Water 0.69; Rain 0.60; Rain on surface 0.37
+esc50/rain/1-50060-A-10.wav,background,rain,True,5.0,-20.7,,Water 0.86; Rain 0.69; Rain on surface 0.48
+esc50/rain/1-56311-A-10.wav,background,rain,True,5.0,-19.8,,Rain 0.61; Water 0.59; Rain on surface 0.50
+esc50/rain/2-101676-A-10.wav,background,rain,True,5.0,-27.4,,Water 0.58; Gush 0.34; Liquid 0.29
+esc50/rain/2-72970-A-10.wav,background,rain,True,5.0,-23.5,,Water 0.29; Rain 0.20; Fire 0.15
+esc50/rain/2-73260-A-10.wav,background,rain,True,5.0,-28.9,,Wild animals 0.51; Animal 0.48; Bird 0.46
+esc50/rain/2-82367-A-10.wav,background,rain,True,5.0,-30.6,,Rain 0.70; Water 0.60; Rain on surface 0.52
+esc50/rain/3-132852-A-10.wav,background,rain,True,5.0,-14.6,,Vehicle 0.24; Fireworks 0.17; Explosion 0.14
+esc50/rain/3-142005-A-10.wav,background,rain,True,5.0,-20.0,,Water 0.81; Rain 0.37; Waterfall 0.34
+esc50/rain/3-143929-A-10.wav,background,rain,True,5.0,-14.5,,Rain 0.59; Rain on surface 0.51; Water 0.41
+esc50/rain/3-157487-A-10.wav,background,rain,True,5.0,-23.0,,Rain 0.59; Water 0.48; Rain on surface 0.42
+esc50/rain/4-160999-A-10.wav,background,rain,True,5.0,-19.2,,Vehicle 0.29; Water 0.26; Rain 0.17
+esc50/rain/4-163264-A-10.wav,background,rain,True,5.0,-21.0,,Water 0.81; Waterfall 0.63; Stream 0.59
+esc50/rain/4-166661-A-10.wav,background,rain,True,5.0,-17.3,,Water 0.74; Stream 0.43; Rain 0.36
+esc50/rain/4-180380-A-10.wav,background,rain,True,5.0,-23.9,,Water 0.74; Rain 0.65; Rain on surface 0.51
+esc50/rain/5-181766-A-10.wav,background,rain,True,5.0,-26.1,,Water 0.45; Rain 0.44; Rain on surface 0.27
+esc50/rain/5-193339-A-10.wav,background,rain,True,5.0,-23.6,,Water 0.86; Rain 0.85; Raindrop 0.81
+esc50/rain/5-195710-A-10.wav,background,rain,True,5.0,-28.3,,Water 0.43; Pink noise 0.27; Rain 0.25
+esc50/rain/5-202898-A-10.wav,background,rain,True,5.0,-21.5,,Water 0.65; Liquid 0.47; Pour 0.39
+esc50/thunderstorm/1-101296-A-19.wav,background,thunderstorm,True,5.0,-39.2,,Thunderstorm 0.23; Thunder 0.19; Rustle 0.12
+esc50/thunderstorm/1-115521-A-19.wav,background,thunderstorm,True,5.0,-23.9,,Thunderstorm 0.49; Thunder 0.44; Explosion 0.24
+esc50/thunderstorm/1-23222-B-19.wav,background,thunderstorm,True,5.0,-15.7,,Wind 0.17; Thunderstorm 0.16; Vehicle 0.15
+esc50/thunderstorm/1-24524-B-19.wav,background,thunderstorm,True,5.0,-19.6,,Thunderstorm 0.30; Thunder 0.29; Explosion 0.23
+esc50/thunderstorm/2-104105-A-19.wav,background,thunderstorm,True,5.0,-19.0,,Thunderstorm 0.99; Thunder 0.97; Rain 0.59
+esc50/thunderstorm/2-39441-A-19.wav,background,thunderstorm,True,5.0,-30.7,,Thunderstorm 0.47; Thunder 0.43; Rain 0.40
+esc50/thunderstorm/2-39443-B-19.wav,background,thunderstorm,True,5.0,-14.9,,Thunderstorm 0.35; Thunder 0.30; Explosion 0.18
+esc50/thunderstorm/2-39945-B-19.wav,background,thunderstorm,True,5.0,-22.4,,Thunderstorm 0.54; Thunder 0.50; Explosion 0.32
+esc50/thunderstorm/3-103050-A-19.wav,background,thunderstorm,True,5.0,-27.1,,"Heart sounds, heartbeat 0.31; Thunderstorm 0.21; Heart murmur 0.19"
+esc50/thunderstorm/3-103051-B-19.wav,background,thunderstorm,True,5.0,-30.4,,Silence 0.50; Thunderstorm 0.27; Thunder 0.26
+esc50/thunderstorm/3-123224-A-19.wav,background,thunderstorm,True,5.0,-21.1,,Thunderstorm 0.95; Thunder 0.92; Rain 0.66
+esc50/thunderstorm/3-144891-A-19.wav,background,thunderstorm,True,5.0,-21.3,,Thunderstorm 0.73; Thunder 0.65; Rain 0.35
+esc50/thunderstorm/4-125070-A-19.wav,background,thunderstorm,True,5.0,-28.6,,Thunderstorm 0.20; Thunder 0.17; Explosion 0.13
+esc50/thunderstorm/4-125072-A-19.wav,background,thunderstorm,True,5.0,-27.2,,Thunderstorm 0.40; Thunder 0.36; Explosion 0.18
+esc50/thunderstorm/4-156993-A-19.wav,background,thunderstorm,True,5.0,-20.0,,Thunderstorm 0.46; Thunder 0.42; Rain 0.28
+esc50/thunderstorm/4-165813-A-19.wav,background,thunderstorm,True,5.0,-15.2,,Thunderstorm 0.25; Explosion 0.22; Thunder 0.21
+esc50/thunderstorm/5-156999-A-19.wav,background,thunderstorm,True,5.0,-14.6,,Thunderstorm 0.60; Thunder 0.57; Rain 0.22
+esc50/thunderstorm/5-156999-C-19.wav,background,thunderstorm,True,5.0,-6.3,,Thunderstorm 0.58; Thunder 0.55; Explosion 0.27
+esc50/thunderstorm/5-156999-E-19.wav,background,thunderstorm,True,5.0,-7.3,,Thunderstorm 0.31; Thunder 0.29; Explosion 0.23
+esc50/thunderstorm/5-192191-A-19.wav,background,thunderstorm,True,5.0,-18.8,,Thunderstorm 0.82; Thunder 0.78; Rain 0.33
+esc50/crickets/1-57316-A-13.wav,background,crickets,True,5.0,-45.6,,Rattle (instrument) 0.62; Rattle 0.52; Snake 0.38
+esc50/crickets/1-59102-A-13.wav,background,crickets,True,5.0,-28.9,,Insect 0.65; Animal 0.61; Wild animals 0.58
+esc50/crickets/1-7456-A-13.wav,background,crickets,True,5.0,-27.9,,"Vehicle 0.16; Outside, rural or natural 0.11; Wind 0.10"
+esc50/crickets/1-80841-A-13.wav,background,crickets,True,5.0,-50.3,,"Outside, rural or natural 0.31; Environmental noise 0.18; Noise 0.16"
+esc50/crickets/2-106019-A-13.wav,background,crickets,True,5.0,-26.2,,Wild animals 0.74; Animal 0.67; Cricket 0.64
+esc50/crickets/2-125821-A-13.wav,background,crickets,True,5.0,-44.6,,Animal 0.28; Stream 0.22; Insect 0.21
+esc50/crickets/2-80844-A-13.wav,background,crickets,True,5.0,-42.4,,Environmental noise 0.32; Animal 0.31; Cricket 0.30
+esc50/crickets/2-85139-A-13.wav,background,crickets,True,5.0,-27.4,,"Outside, rural or natural 0.31; Insect 0.20; Cricket 0.19"
+esc50/crickets/3-129338-A-13.wav,background,crickets,True,5.0,-40.5,,Wild animals 0.70; Insect 0.68; Animal 0.59
+esc50/crickets/3-134802-A-13.wav,background,crickets,True,5.0,-30.2,,Animal 0.46; Wild animals 0.43; Cricket 0.42
+esc50/crickets/3-155766-A-13.wav,background,crickets,True,5.0,-39.9,,Chirp tone 0.44; Wild animals 0.29; Sine wave 0.25
+esc50/crickets/3-163607-A-13.wav,background,crickets,True,5.0,-34.3,,Wind 0.16; Rustle 0.09; Mechanical fan 0.09
+esc50/crickets/4-163697-A-13.wav,background,crickets,True,5.0,-32.4,,Wild animals 0.49; Animal 0.47; Toothbrush 0.36
+esc50/crickets/4-172143-A-13.wav,background,crickets,True,5.0,-38.8,,Animal 0.66; Wild animals 0.62; Bird 0.55
+esc50/crickets/4-194246-A-13.wav,background,crickets,True,5.0,-29.0,,"Animal 0.19; Bicycle 0.14; Outside, rural or natural 0.14"
+esc50/crickets/4-195805-A-13.wav,background,crickets,True,5.0,-24.3,,Rattle 0.17; Vehicle 0.17; Snake 0.14
+esc50/crickets/5-204352-A-13.wav,background,crickets,True,5.0,-20.0,,Alarm 0.90; Buzzer 0.84; Fire alarm 0.71
+esc50/crickets/5-210540-A-13.wav,background,crickets,True,5.0,-17.7,,Animal 0.14; Wild animals 0.13; Cricket 0.13
+esc50/crickets/5-215179-A-13.wav,background,crickets,True,5.0,-35.4,,"Outside, rural or natural 0.35; Insect 0.21; Cricket 0.12"
+esc50/crickets/5-216214-A-13.wav,background,crickets,True,5.0,-35.4,,Environmental noise 0.75; Noise 0.40; Animal 0.33
+esc50/insects/1-17585-A-7.wav,background,insects,True,5.0,-25.1,,Wild animals 0.61; Animal 0.60; Insect 0.52
+esc50/insects/1-46938-A-7.wav,background,insects,True,5.0,-33.1,,Insect 0.99; Animal 0.99; Wild animals 0.98
+esc50/insects/1-73585-A-7.wav,background,insects,True,5.0,-17.3,,"Insect 0.80; Bee, wasp, etc. 0.79; Wild animals 0.78"
+esc50/insects/1-7973-A-7.wav,background,insects,True,5.0,-25.4,,Animal 0.50; Wild animals 0.50; Insect 0.50
+esc50/insects/2-160128-A-7.wav,background,insects,True,5.0,-29.6,,Speech 0.12; Insect 0.11; Music 0.09
+esc50/insects/2-81970-B-7.wav,background,insects,True,5.0,-27.2,,"Insect 0.89; Wild animals 0.83; Fly, housefly 0.80"
+esc50/insects/2-82077-A-7.wav,background,insects,True,5.0,-15.0,music,Music 0.70; Musical instrument 0.31; Saxophone 0.26
+esc50/insects/2-99955-B-7.wav,background,insects,True,5.0,-33.0,,Silence 0.50; Didgeridoo 0.13; Music 0.09
+esc50/insects/3-104761-A-7.wav,background,insects,True,5.0,-22.6,,Insect 0.56; Wild animals 0.54; Animal 0.45
+esc50/insects/3-105235-A-7.wav,background,insects,True,5.0,-29.3,,Wild animals 0.33; Animal 0.32; Music 0.23
+esc50/insects/3-110913-A-7.wav,background,insects,True,5.0,-24.4,,"Insect 0.59; Wild animals 0.51; Fly, housefly 0.50"
+esc50/insects/3-110913-C-7.wav,background,insects,True,5.0,-24.7,,"Insect 0.46; Wild animals 0.39; Bee, wasp, etc. 0.38"
+esc50/insects/4-130891-A-7.wav,background,insects,True,5.0,-27.1,,Insect 0.52; Animal 0.51; Wild animals 0.46
+esc50/insects/4-143118-A-7.wav,background,insects,True,5.0,-25.7,,Speech 0.09; Foghorn 0.07; Vehicle 0.07
+esc50/insects/4-182314-A-7.wav,background,insects,True,5.0,-34.4,,Animal 0.49; Insect 0.48; Wild animals 0.46
+esc50/insects/4-191246-A-7.wav,background,insects,True,5.0,-27.2,,Animal 0.43; Insect 0.37; Wild animals 0.33
+esc50/insects/5-194932-A-7.wav,background,insects,True,5.0,-24.3,,Animal 0.28; Wild animals 0.24; Insect 0.21
+esc50/insects/5-195518-A-7.wav,background,insects,True,5.0,-18.5,,"Animal 0.15; Music 0.11; Domestic animals, pets 0.09"
+esc50/insects/5-198278-A-7.wav,background,insects,True,5.0,-20.9,,"Insect 0.48; Bee, wasp, etc. 0.41; Wild animals 0.40"
+esc50/insects/5-198278-C-7.wav,background,insects,True,5.0,-22.3,,"Insect 0.56; Bee, wasp, etc. 0.50; Wild animals 0.50"
+esc50/chirping_birds/1-100038-A-14.wav,background,chirping_birds,True,5.0,-24.3,,Animal 0.40; Wild animals 0.31; Bird 0.29
+esc50/chirping_birds/1-34497-A-14.wav,background,chirping_birds,True,5.0,-32.4,,Wild animals 0.53; Animal 0.52; Bird 0.41
+esc50/chirping_birds/1-38560-A-14.wav,background,chirping_birds,True,5.0,-42.2,,Silence 0.47; Wild animals 0.32; Bird 0.32
+esc50/chirping_birds/1-54918-A-14.wav,background,chirping_birds,True,5.0,-27.7,,Wild animals 0.91; Animal 0.89; Bird 0.85
+esc50/chirping_birds/2-108760-A-14.wav,background,chirping_birds,True,5.0,-27.7,,Animal 0.40; Bird 0.37; Wild animals 0.35
+esc50/chirping_birds/2-108761-A-14.wav,background,chirping_birds,True,5.0,-34.9,,Animal 0.47; Wild animals 0.42; Bird 0.37
+esc50/chirping_birds/2-72547-A-14.wav,background,chirping_birds,True,5.0,-21.6,,Animal 0.92; Bird 0.91; Wild animals 0.90
+esc50/chirping_birds/2-72547-C-14.wav,background,chirping_birds,True,5.0,-40.1,,Bird 0.55; Wild animals 0.54; Animal 0.52
+esc50/chirping_birds/3-155577-A-14.wav,background,chirping_birds,True,5.0,-20.7,,Animal 0.69; Wild animals 0.69; Bird 0.66
+esc50/chirping_birds/3-155579-A-14.wav,background,chirping_birds,True,5.0,-16.5,,Animal 0.98; Bird 0.97; Wild animals 0.97
+esc50/chirping_birds/3-155584-A-14.wav,background,chirping_birds,True,5.0,-32.8,,Animal 0.52; Bird 0.33; Wild animals 0.30
+esc50/chirping_birds/3-156581-B-14.wav,background,chirping_birds,True,5.0,-23.9,,Animal 0.79; Wild animals 0.77; Bird 0.66
+esc50/chirping_birds/4-159609-A-14.wav,background,chirping_birds,True,5.0,-18.7,,Animal 0.56; Bird 0.46; Wild animals 0.45
+esc50/chirping_birds/4-182795-A-14.wav,background,chirping_birds,True,5.0,-40.0,,Animal 0.51; Wild animals 0.30; Bird 0.27
+esc50/chirping_birds/4-187769-B-14.wav,background,chirping_birds,True,5.0,-25.5,,Animal 0.99; Wild animals 0.99; Bird 0.99
+esc50/chirping_birds/4-223125-A-14.wav,background,chirping_birds,True,5.0,-34.2,,"Animal 0.27; Wild animals 0.20; Outside, rural or natural 0.17"
+esc50/chirping_birds/5-242490-A-14.wav,background,chirping_birds,True,5.0,-39.2,,Bird 0.58; Wild animals 0.55; Animal 0.54
+esc50/chirping_birds/5-243448-A-14.wav,background,chirping_birds,True,5.0,-39.3,,Environmental noise 0.55; Animal 0.33; Bird 0.27
+esc50/chirping_birds/5-243450-A-14.wav,background,chirping_birds,True,5.0,-29.6,,"Animal 0.55; Bird vocalization, bird call, bird song 0.54; Wild animals 0.52"
+esc50/chirping_birds/5-243459-B-14.wav,background,chirping_birds,True,5.0,-27.5,,Bird 0.77; Wild animals 0.76; Animal 0.75
+esc50/crackling_fire/1-17150-A-12.wav,background,crackling_fire,True,5.0,-31.3,,"Fire 0.19; Outside, rural or natural 0.16; Bicycle 0.15"
+esc50/crackling_fire/1-17742-A-12.wav,background,crackling_fire,True,5.0,-43.2,,"Keys jangling 0.20; Fire 0.13; Outside, rural or natural 0.12"
+esc50/crackling_fire/1-17808-B-12.wav,background,crackling_fire,True,5.0,-30.5,,"Patter 0.23; Rodents, rats, mice 0.18; Inside, small room 0.12"
+esc50/crackling_fire/1-46272-A-12.wav,background,crackling_fire,True,5.0,-22.6,,Fire 0.22; Bicycle 0.18; Crackle 0.15
+esc50/crackling_fire/2-18766-A-12.wav,background,crackling_fire,True,5.0,-40.2,,"Tearing 0.39; Crumpling, crinkling 0.26; Inside, small room 0.18"
+esc50/crackling_fire/2-28314-A-12.wav,background,crackling_fire,True,5.0,-37.5,,"Patter 0.24; Rodents, rats, mice 0.21; Fire 0.19"
+esc50/crackling_fire/2-30322-A-12.wav,background,crackling_fire,True,5.0,-34.4,,"Patter 0.23; Fire 0.20; Rodents, rats, mice 0.18"
+esc50/crackling_fire/2-61311-A-12.wav,background,crackling_fire,True,5.0,-29.8,,Crack 0.19; Breaking 0.17; Coin (dropping) 0.16
+esc50/crackling_fire/3-104632-A-12.wav,background,crackling_fire,True,5.0,-45.8,,Speech 0.65; Honk 0.02; Goose 0.01
+esc50/crackling_fire/3-120644-A-12.wav,background,crackling_fire,True,5.0,-33.2,,Clip-clop 0.26; Animal 0.24; Horse 0.24
+esc50/crackling_fire/3-147965-A-12.wav,background,crackling_fire,True,5.0,-32.6,,Boiling 0.41; Frying (food) 0.21; Sizzle 0.16
+esc50/crackling_fire/3-158476-A-12.wav,background,crackling_fire,True,5.0,-37.4,,"Animal 0.17; Outside, rural or natural 0.15; Livestock, farm animals, working animals 0.12"
+esc50/crackling_fire/4-164661-A-12.wav,background,crackling_fire,True,5.0,-16.4,,Vehicle 0.25; Car 0.18; Motor vehicle (road) 0.12
+esc50/crackling_fire/4-170247-A-12.wav,background,crackling_fire,True,5.0,-23.0,,Crunch 0.30; Scrape 0.29; Crack 0.27
+esc50/crackling_fire/4-171207-A-12.wav,background,crackling_fire,True,5.0,-16.6,,Vehicle 0.50; Car 0.19; Motor vehicle (road) 0.18
+esc50/crackling_fire/4-182368-A-12.wav,background,crackling_fire,True,5.0,-41.0,,Fire 0.20; Crackle 0.17; Patter 0.13
+esc50/crackling_fire/5-186924-A-12.wav,background,crackling_fire,True,5.0,-5.6,,Vehicle 0.32; Rain 0.16; Rain on surface 0.14
+esc50/crackling_fire/5-189237-A-12.wav,background,crackling_fire,True,5.0,-47.9,,"Inside, small room 0.31; Chewing, mastication 0.23; Crunch 0.16"
+esc50/crackling_fire/5-193473-B-12.wav,background,crackling_fire,True,5.0,-47.1,,"Tearing 0.62; Crumpling, crinkling 0.60; Crunch 0.44"
+esc50/crackling_fire/5-215658-A-12.wav,background,crackling_fire,True,5.0,-27.4,,Bicycle 0.25; Clip-clop 0.23; Horse 0.17
+esc50/water_drops/1-12653-A-15.wav,background,water_drops,True,5.0,-30.1,,Drip 0.36; Liquid 0.27; Water 0.18
+esc50/water_drops/1-12654-B-15.wav,background,water_drops,True,5.0,-42.0,,"Silence 0.54; Inside, small room 0.11; Drip 0.05"
+esc50/water_drops/1-23094-A-15.wav,background,water_drops,True,5.0,-38.2,,"Telephone 0.10; Music 0.10; Inside, small room 0.09"
+esc50/water_drops/1-50623-A-15.wav,background,water_drops,True,5.0,-45.0,,"Silence 0.44; Inside, small room 0.16; Chewing, mastication 0.04"
+esc50/water_drops/2-124564-A-15.wav,background,water_drops,True,5.0,-31.7,music,"Music 0.11; Inside, small room 0.10; Speech 0.09"
+esc50/water_drops/2-139748-B-15.wav,background,water_drops,True,5.0,-40.8,music,Music 0.25; Wood block 0.24; Musical instrument 0.16
+esc50/water_drops/2-64962-A-15.wav,background,water_drops,True,5.0,-38.4,music,"Music 0.33; Jingle, tinkle 0.09; Percussion 0.08"
+esc50/water_drops/2-68595-A-15.wav,background,water_drops,True,5.0,-38.0,,"Tick 0.19; Clock 0.17; Inside, small room 0.16"
+esc50/water_drops/3-156907-A-15.wav,background,water_drops,True,5.0,-34.9,,Silence 0.54; Plop 0.27; Sound effect 0.05
+esc50/water_drops/3-164592-A-15.wav,background,water_drops,True,5.0,-43.0,,Silence 0.91; Drip 0.01; Liquid 0.01
+esc50/water_drops/3-164594-A-15.wav,background,water_drops,True,5.0,-37.7,,Silence 0.81; Camera 0.08; Single-lens reflex camera 0.07
+esc50/water_drops/3-166324-A-15.wav,background,water_drops,True,5.0,-42.1,,Silence 0.39; Music 0.18; Cowbell 0.09
+esc50/water_drops/4-168155-A-15.wav,background,water_drops,True,5.0,-26.7,,Drip 0.24; Sound effect 0.18; Plop 0.15
+esc50/water_drops/4-188293-A-15.wav,background,water_drops,True,5.0,-41.6,,Tick 0.25; Plop 0.18; Clock 0.12
+esc50/water_drops/4-197871-A-15.wav,background,water_drops,True,5.0,-46.7,,"Silence 0.63; Glass 0.10; Chink, clink 0.09"
+esc50/water_drops/4-212604-B-15.wav,background,water_drops,True,5.0,-21.8,,Drip 0.55; Liquid 0.34; Gurgling 0.27
+esc50/water_drops/5-241846-A-15.wav,background,water_drops,True,5.0,-37.0,,Drip 0.56; Water 0.34; Liquid 0.28
+esc50/water_drops/5-254832-B-15.wav,background,water_drops,True,5.0,-45.4,,"Inside, small room 0.34; Tick 0.10; Clicking 0.06"
+esc50/water_drops/5-259180-A-15.wav,background,water_drops,True,5.0,-28.7,,Silence 0.63; Plop 0.32; Sound effect 0.04
+esc50/water_drops/5-261439-A-15.wav,background,water_drops,True,5.0,-35.5,,"Outside, rural or natural 0.09; Animal 0.09; Outside, urban or manmade 0.07"
