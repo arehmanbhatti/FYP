@@ -499,6 +499,27 @@ Same detections (species_v2, conf 0.25, every 3rd frame) scored both ways on the
   peafowl_running (people talking), boar_berlin and nilgai_zoo carry natural sound. The fusion
   layer must ignore music and silence instead of trusting them.
 
+## Week 2 Day 3 (in progress): pretrained YAMNet audio branch
+
+`scripts/week2_day3_yamnet.py` -> `data/results/week2_day3_yamnet.md`. YAMNet's classes are
+mapped to threat / human / animal / background; a file's score per category is its peak over
+0.96 s frames. Scores and embeddings are cached in `data/audio/cache/` for Day 4.
+
+First results at threshold 0.3 (share of files where the category fires):
+
+| test group | threat | human | animal | background |
+|---|---|---|---|---|
+| threat (120) | **98%** | 5% | 6% | 4% |
+| human (120) | 9% | **86%** | 22% | 8% |
+| confuser animals (180) | 6% | 26% | **98%** | 4% |
+| target species (202) | 16% | 38% | **88%** | 32% |
+| background (160) | 31% | 8% | 37% | **51%** |
+
+- Threats (chainsaw, engines, saws, fireworks) are found almost always (98%).
+- Main problem: **false threat alarms on background sound**, 31% overall and **15 of 20 wind
+  clips** (wind is heard as a vehicle). Still to do: threshold choice, gating (wind, music,
+  silence) and README findings.
+
 ## Setup on a new machine
 
 Large files are not in git (venv, photos, videos, weights). Rebuild them:
