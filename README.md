@@ -568,6 +568,47 @@ frame where Thunder / Thunderstorm is >= 0.05**; and the alarm needs **2 consecu
   the numbers are optimistic. Day 7 checks it on the test videos' audio, and Day 5 fusion can
   ask the video branch to confirm a vehicle.
 
+## Week 2 Day 4: species from calls (YAMNet embeddings)
+
+`scripts/week2_day4_species.py` -> `data/results/week2_day4_species.md`. A logistic regression
+on the cached YAMNet embeddings (max-pooled over non-silent frames) names the target species
+from its call: peafowl (80 recordings), golden jackal (79), wild boar (40). Leopard has only 3
+recordings and is left out. 5-fold cross-validation **grouped by recordist** (one jackal
+recordist has 18 files), so no recordist is in both train and test.
+
+**No "other" class, on purpose:** all species recordings are from iNaturalist and all other
+sounds from ESC-50, and the embeddings tell the two sources apart with 92% accuracy. A
+species-vs-other classifier would learn the source, not the animal. So the classifier is trained
+on the three species only, and confusers are tested as open-set rejection.
+
+| method (3 species) | peafowl | jackal | boar | balanced accuracy |
+|---|---|---|---|---|
+| pretrained YAMNet mapping (Fowl/Bird, Canidae/Howl, Pig/Oink) | 91% | 23% | 28% | 47% |
+| **classifier on embeddings** (max pooling) | 75% | 75% | 65% | **72%** |
+
+- The classifier is much better than the pretrained mapping, mostly on jackal (23% -> 75%):
+  YAMNet hears jackal calls as "Fowl" / "Goose", and wild boar rarely as "Pig".
+- **But alone it cannot say "none of these"**: trained without negatives, it is confident on
+  everything. At probability >= 0.7 it claims a species on 78% of confuser animals, 98% of human
+  sounds (mostly "boar") and 74% of threats.
+
+Rejection, share of clips that would get a species claim:
+
+| rule | species kept and correct | confuser | human | background | threat |
+|---|---|---|---|---|---|
+| classifier alone | 73% | 100% | 100% | 100% | 100% |
+| **Day 3 gate: animal >= 0.3 and above human and threat** | **61%** | 95% | **11%** | 36% | **2%** |
+| embedding distance (80th percentile of species) | 59% | 28% | 38% | 44% | 12% |
+
+- The Day 3 category gate removes most human and threat claims. The background claims left are
+  real animals (chirping birds 100%, insects 85%, crickets 70%); wind / rain / thunder are 0-5%.
+- Nothing on audio alone separates the target species from similar animals (dog, pig,
+  rooster ...): 95% of confuser clips still get a claim. Pig -> boar is expected (same
+  species, Sus scrofa).
+- So in the fusion layer (Day 5), the audio species name is **supporting evidence**: it confirms
+  or names a species when the video branch sees an animal, and it raises an audio-only alert only
+  for threats, not for species.
+
 ## Setup on a new machine
 
 Large files are not in git (venv, photos, videos, weights). Rebuild them:
@@ -606,6 +647,7 @@ venv\Scripts\python.exe scripts\check_audio.py      (Week 2 Day 2: audio quality
 venv\Scripts\python.exe scripts\week2_day3_yamnet.py   (Week 2 Day 3: YAMNet categories, fills the score cache)
 venv\Scripts\python.exe scripts\week2_day3_gating.py   (Week 2 Day 3: first gating test, cached scores)
 venv\Scripts\python.exe scripts\week2_day3_rules.py    (Week 2 Day 3: final threat alarm rule, cached scores)
+venv\Scripts\python.exe scripts\week2_day4_species.py  (Week 2 Day 4: species classifier on cached embeddings)
 ```
 
 On 8 GB RAM, close Chrome and other heavy apps while training; `--workers 1` uses less RAM.
@@ -644,6 +686,7 @@ FYP/
     audio_utils.py          Week 2: audio decoding (PyAV) and YAMNet
     download_audio.py, check_audio.py   Week 2 Day 2: audio test set and quality check
     week2_day3_yamnet.py, week2_day3_gating.py, week2_day3_rules.py   Week 2 Day 3: YAMNet categories and threat alarm rule
+    week2_day4_species.py   Week 2 Day 4: species from calls, classifier on YAMNet embeddings
     make_report.py, make_week1_report.py   PDF reports
   requirements.txt
 ```
