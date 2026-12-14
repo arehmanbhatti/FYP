@@ -44,3 +44,6 @@ data/audio/esc50/
 
 # TF Hub model cache (YAMNet, auto-downloaded by scripts/audio_utils.py)
 weights/tfhub/
+
+# YAMNet score / embedding cache (rebuild with scripts/week2_day3_yamnet.py)
+data/audio/cache/
