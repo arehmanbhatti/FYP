@@ -10,3 +10,8 @@ tensorflow         # YAMNet audio branch (Week 2)
 tensorflow-hub
 av                 # PyAV: decode audio from any video / audio file
 scikit-learn       # Week 2 Day 4: species classifier on YAMNet embeddings
+pytest             # tests/
+fastapi            # backend
+uvicorn[standard]
+python-multipart
+httpx              # backend tests

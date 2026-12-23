@@ -609,6 +609,66 @@ Rejection, share of clips that would get a species claim:
   or names a species when the video branch sees an animal, and it raises an audio-only alert only
   for threats, not for species.
 
+## Week 2 Day 5: fusion layer
+
+`scripts/audio_branch.py` turns the sound into timed events (threat / human / animal, with the Day 3
+and Day 4 rules). `scripts/fusion.py` joins them with the confirmed video tracks: evidence at most
+5 s apart supports each other.
+
+| Level | When |
+|---|---|
+| CRITICAL | person seen + threat sound |
+| HIGH | person seen; or priority species seen + threat sound |
+| MEDIUM | threat sound with nobody in view; or priority species seen |
+| LOW | any other animal seen |
+
+Priority species (leopard, striped hyena, chinkara, mugger) are a project setting in `fusion.py`,
+not a legal list: check them against the current IUCN / Sindh schedules.
+
+Evaluation: `scripts/cache_detections.py` (YOLO once per clip), then `scripts/week2_day5_fusion.py`
+-> `data/results/week2_day5_fusion.md`. Most clips have no useful sound, so besides their own sound
+the clips are replayed with every recording of the audio test set as sound track:
+
+| sound track (recordings) | person clip becomes CRITICAL | leopard clip becomes HIGH |
+|---|---|---|
+| threat (120) | **91%** | **91%** |
+| background (160) | 4% | 4% |
+| human (120) | 3% | 3% |
+| confuser animals (180) | 1% | 1% |
+
+### Findings
+- Fusion separates "a person" from "a person with a chainsaw or vehicle". The levels follow the
+  Day 3 threat rule exactly, which was tuned on the same recordings, so these numbers are optimistic.
+- **Audio must not name an animal.** The first version let a call name an `unknown_animal`. On the
+  test clips it named the nilgai and the spotted hyena "indian_peafowl", and 78% of confuser
+  recordings (dog, pig, rooster ...) produced a species claim. A call is now only a hint in the alert.
+- A matching call raises the confidence of a species the camera already sees, but it is weak
+  evidence: 34% of jackal recordings confirm the jackals, and so do 23% of the confusers.
+- **Fusion makes a wrong person worse:** on crocodile_nile the stork seen as a person plus the safari
+  vehicle gives a false CRITICAL. Tourist and ranger vehicles will do the same in the field.
+- On the clips' own sound, fusion changes 2 of 14: that false CRITICAL, and leopard_tree (leopard +
+  vehicle, MEDIUM -> HIGH), which is the intended behaviour.
+
+## Week 2 Day 6: one multimodal pipeline
+
+- `video_pipeline.py` now runs video, tracking, audio and fusion together (`--no-audio` = video only).
+  The alert CSV has new columns: level, source, sound, update.
+- **Timing fix:** boar_berlin reports 1000 fps, and the old fallback assumed 30 while the clip is 50.
+  Times now come from the frames' own timestamps, otherwise video and sound drift apart.
+- The annotated video is H.264 with the original sound, so it plays in a browser.
+- `process()` is the same pipeline as a function; the backend calls it.
+- A webcam has no sound input yet, so it is video only.
+
+## Week 3 (started): backend and dashboard
+
+- `backend/` (FastAPI + WebSocket): upload a video, one worker analyses it, alerts reach the dashboard
+  live. Data is in a local SQLite file (`data/app/`). There is no login: use it on localhost only.
+- `frontend/` (React, TailwindCSS, Chart.js): live alerts with filter and "seen", annotated video that
+  jumps to the alert, tracks per species, upload and progress.
+- Tests: `tests/` (fusion rules, API with a fake analyser).
+- Not done yet: Firebase Firestore and EmailJS (need project accounts), behaviour labels, migration
+  map, deployment, and the Week 2 Day 7 report.
+
 ## Setup on a new machine
 
 Large files are not in git (venv, photos, videos, weights). Rebuild them:
@@ -648,6 +708,12 @@ venv\Scripts\python.exe scripts\week2_day3_yamnet.py   (Week 2 Day 3: YAMNet cat
 venv\Scripts\python.exe scripts\week2_day3_gating.py   (Week 2 Day 3: first gating test, cached scores)
 venv\Scripts\python.exe scripts\week2_day3_rules.py    (Week 2 Day 3: final threat alarm rule, cached scores)
 venv\Scripts\python.exe scripts\week2_day4_species.py  (Week 2 Day 4: species classifier on cached embeddings)
+venv\Scripts\python.exe scripts\cache_detections.py       (Week 2 Day 5: detections of the test clips, once)
+venv\Scripts\python.exe scripts\week2_day5_fusion.py      (Week 2 Day 5: fusion evaluation)
+venv\Scripts\python.exe scripts\audio_check_file.py --source data\sample_videos\jackals.webm   (what the audio branch hears)
+venv\Scripts\python.exe -m pytest tests
+venv\Scripts\python.exe -m uvicorn backend.app:app --port 8000      (backend)
+cd frontend; npm install; npm run dev                                (dashboard: http://localhost:5173)
 ```
 
 On 8 GB RAM, close Chrome and other heavy apps while training; `--workers 1` uses less RAM.
@@ -687,7 +753,13 @@ FYP/
     download_audio.py, check_audio.py   Week 2 Day 2: audio test set and quality check
     week2_day3_yamnet.py, week2_day3_gating.py, week2_day3_rules.py   Week 2 Day 3: YAMNet categories and threat alarm rule
     week2_day4_species.py   Week 2 Day 4: species from calls, classifier on YAMNet embeddings
+    audio_branch.py, fusion.py   Week 2 Day 5: timed audio events, fusion layer and alert levels
+    cache_detections.py, week2_day5_fusion.py   Week 2 Day 5: fusion evaluation
+    audio_check_file.py     what the audio branch hears in one file
     make_report.py, make_week1_report.py   PDF reports
+  backend/                  FastAPI server and storage
+  frontend/                 React dashboard
+  tests/                    pytest
   requirements.txt
 ```
 

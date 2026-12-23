@@ -3,8 +3,8 @@ Day 6 - video detection pipeline (visual branch of the base paper).
 
 Base paper (Velpula et al. 2026) architecture:
   input layer       camera / video file          (here: OpenCV)
-  processing layer  YOLO visual detection        (here)  + YAMNet audio (later week)
-  fusion layer      confirm with both modalities (later week, once audio exists)
+  processing layer  YOLO visual detection + ByteTrack (here), YAMNet audio (audio_branch.py)
+  fusion layer      time-aligned late fusion, alert levels (fusion.py)
   output layer      on-screen boxes, alerts, CSV detection log   (here)
 
 Three detectors run on each processed frame:
@@ -20,12 +20,20 @@ its label is a vote over the whole track (no more frame-to-frame label flicker),
 raised once per confirmed track (= per individual) instead of once per label every 10 s.
 --no-track gives the Week 1 behaviour.
 
+Week 2 Day 6: the sound of a video file goes through the audio branch, and the fusion layer
+decides the alerts and their level (LOW / MEDIUM / HIGH / CRITICAL). --no-audio = video only
+(same levels, no sound evidence). A webcam has no sound here, so it is always video only.
+Times are the frames' own timestamps, so video and sound stay aligned.
+
 Outputs in data/results/pipeline/:
-  <video>_annotated.mp4   frames with boxes and labels
+  <video>_annotated.mp4   frames with boxes and labels, H.264 with the original sound
   <video>_detections.csv  every detection: time, frame, label, confidence, box
-  <video>_alerts.csv      with tracking: one alert per confirmed track (+1 if unknown -> species);
+  <video>_alerts.csv      with tracking: the fusion layer's alerts (level, type, source, sound);
                           without: one alert per label per COOLDOWN_SEC of video
   <video>_tracks.csv      with tracking: one row per track (id, label, vote share, first / last seen)
+  <video>_audio.csv       timed audio events (threat / human / animal)
+
+process() is the same pipeline as a function, for the backend (Week 3).
 
 Usage:
     python scripts/video_pipeline.py --source data/sample_videos/leopard_india.webm
@@ -35,11 +43,14 @@ Usage:
 import argparse
 import csv
 from datetime import datetime
+from fractions import Fraction
 from pathlib import Path
 
+import av
 import cv2
 from ultralytics import YOLO
 
+from fusion import Alert, FusionEngine
 from tracking import MultiTracker
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,6 +59,7 @@ SPECIES_MODEL = ROOT / "runs" / "species_v2" / "weights" / "best.pt"
 PERSON_MODEL = "yolo11n.pt"  # COCO, class 0 = person
 COOLDOWN_SEC = 10
 BANNER_SEC = 3  # an alert stays on screen this long in the annotated video
+LEVEL_COLORS = {"LOW": (0, 140, 0), "MEDIUM": (0, 140, 230), "HIGH": (0, 60, 220), "CRITICAL": (0, 0, 160)}
 SPECIES_COLOR = (0, 200, 0)
 PERSON_COLOR = (0, 0, 255)
 UNKNOWN_COLOR = (0, 165, 255)
@@ -123,15 +135,200 @@ def draw(frame, found):
 def draw_alerts(frame, recent, t):
     """Banner at the top of the frame for alerts raised in the last BANNER_SEC seconds."""
     y = 8
-    for t0, kind, label, c in recent:
-        if t - t0 > BANNER_SEC:
+    for a in recent:
+        if t - a.t > BANNER_SEC:
             continue
-        text = f"ALERT  {kind}: {label} ({c:.2f})  at {t0:.1f}s"
-        color = (0, 0, 200) if kind == "HUMAN INTRUSION" else (0, 140, 0)
-        (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
-        cv2.rectangle(frame, (8, y), (8 + tw + 16, y + th + 16), color, -1)
-        cv2.putText(frame, text, (16, y + th + 7), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+        text = f"{a.level}  {a.type}: {a.label} ({a.conf:.2f})  at {a.t:.1f}s"
+        if a.source == "video+audio":
+            text += f"  + sound: {a.audio}"
+        (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2)
+        cv2.rectangle(frame, (8, y), (8 + tw + 16, y + th + 16), LEVEL_COLORS[a.level], -1)
+        cv2.putText(frame, text, (16, y + th + 7), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
         y += th + 22
+
+
+class VideoOut:
+    """H.264 file that keeps the source's frame times (OpenCV's mp4v does not play in browsers)."""
+
+    def __init__(self, path, size, fps):
+        self.box = av.open(str(path), "w")
+        self.size = (size[0] // 2 * 2, size[1] // 2 * 2)     # yuv420p needs even sizes
+        self.v = self.box.add_stream("libx264", rate=Fraction(fps).limit_denominator(1001))
+        self.v.width, self.v.height = self.size
+        self.v.pix_fmt = "yuv420p"
+        self.v.options = {"crf": "26", "preset": "veryfast"}
+        self.v.codec_context.time_base = Fraction(1, 1000)
+        self.a = None
+        self.last = -1
+
+    def add_sound(self, source):
+        """Must be called before the first frame. The sound is written by close()."""
+        with av.open(str(source)) as src:
+            if any(s.type == "audio" for s in src.streams):
+                self.a, self.source = self.box.add_stream("aac", rate=44100), source
+
+    def write(self, frame, t):
+        ms = max(self.last + 1, round(t * 1000))
+        self.last = ms
+        f = av.VideoFrame.from_ndarray(cv2.resize(frame, self.size), format="bgr24")
+        f.pts, f.time_base = ms, Fraction(1, 1000)
+        self.box.mux(self.v.encode(f))
+
+    def close(self):
+        self.box.mux(self.v.encode())
+        if self.a is not None:
+            with av.open(str(self.source)) as src:
+                res = av.AudioResampler(format="fltp", layout="stereo", rate=44100)
+                for f in src.decode(audio=0):
+                    for g in res.resample(f):
+                        self.box.mux(self.a.encode(g))
+                for g in res.resample(None):
+                    self.box.mux(self.a.encode(g))
+            self.box.mux(self.a.encode())
+        self.box.close()
+
+
+def load_models(species_model=SPECIES_MODEL, unknown=True, audio=True):
+    """Everything process() needs, loaded once."""
+    branch = None
+    if audio:
+        from audio_branch import AudioBranch  # TensorFlow is only loaded when it is needed
+        branch = AudioBranch()
+    return {"species": YOLO(str(species_model)), "person": YOLO(PERSON_MODEL),
+            "generic": load_generic() if unknown else None, "audio": branch}
+
+
+def process(source, out, models, conf=0.3, every=3, imgsz=320, track=True, show=False,
+            on_alert=None, on_progress=None, stop=None):
+    """Run the pipeline on a file or webcam index. Returns a summary dict.
+    on_alert(Alert), on_progress(video time in s, share done or None), stop() -> True to end early."""
+    out = Path(out)
+    source = str(source)
+    is_cam = source.isdigit()
+    cap = cv2.VideoCapture(int(source) if is_cam else source)
+    if not cap.isOpened():
+        raise OSError(f"Cannot open {source}")
+    out.mkdir(parents=True, exist_ok=True)
+    stem = f"webcam{source}" if is_cam else Path(source).stem
+
+    # sound: whole file first, then each event is given to the fusion layer when the video gets there
+    events = [] if is_cam or models["audio"] is None else models["audio"].analyse(source)
+    with open(out / f"{stem}_audio.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["start_s", "end_s", "kind", "sound", "conf", "species", "species_conf"])
+        for e in events:
+            w.writerow([f"{e.start:.2f}", f"{e.end:.2f}", e.kind, e.label, f"{e.conf:.3f}", e.species or "",
+                        f"{e.species_conf:.3f}" if e.species else ""])
+    todo = sorted(events, key=lambda e: e.end)
+
+    fps = cap.get(cv2.CAP_PROP_FPS)
+    if not 1 <= fps <= 120:  # broken metadata (boar_berlin says 1000): measure it from the timestamps
+        fps = 30
+        if not is_cam:
+            probe, last = cv2.VideoCapture(source), 0.0
+            n = 0
+            while n < 60 and probe.grab():
+                n, last = n + 1, probe.get(cv2.CAP_PROP_POS_MSEC)
+            probe.release()
+            if n > 1 and last > 0:
+                fps = min(120.0, (n - 1) * 1000 / last)
+    duration = 0.0
+    if not is_cam:
+        with av.open(source) as c:
+            duration = (c.duration or 0) / 1e6
+    width, height = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    scale = min(1.0, OUT_WIDTH / width)
+    out_size = (round(width * scale), round(height * scale))
+    writer = VideoOut(out / f"{stem}_annotated.mp4", out_size, fps)
+    if not is_cam:
+        writer.add_sound(source)
+
+    det_file = open(out / f"{stem}_detections.csv", "w", newline="", encoding="utf-8")
+    alert_file = open(out / f"{stem}_alerts.csv", "w", newline="", encoding="utf-8")
+    det_log, alert_log = csv.writer(det_file), csv.writer(alert_file)
+    det_log.writerow(["timestamp", "video_time_s", "frame", "label", "conf", "x1", "y1", "x2", "y2",
+                      "track_id", "track_label"])
+    alert_log.writerow(["timestamp", "video_time_s", "level", "type", "label", "conf", "source", "sound",
+                        "track_id", "update"])
+    tracker = MultiTracker(updates_per_sec=fps / every) if track else None
+    engine = FusionEngine()
+    alerts, last_alert, recent, found, idx, n_det, t = [], {}, [], [], 0, 0, 0.0
+
+    def raise_alerts(new):
+        for a in new:
+            alerts.append(a)
+            recent[:] = [r for r in recent if a.t - r.t <= BANNER_SEC] + [a]
+            alert_log.writerow([datetime.now().isoformat(timespec="seconds"), f"{a.t:.2f}", a.level, a.type, a.label,
+                                f"{a.conf:.3f}", a.source, a.audio, "" if a.track_id is None else a.track_id,
+                                int(a.update)])
+            if on_alert:
+                on_alert(a)
+
+    try:
+        while not (stop and stop()):
+            ok, frame = cap.read()
+            if not ok:
+                break
+            t = max(t, cap.get(cv2.CAP_PROP_POS_MSEC) / 1000) if not is_cam else idx / fps
+            while todo and todo[0].end <= t and tracker is not None:
+                raise_alerts(engine.add_audio(todo.pop(0)))
+            if idx % every == 0:
+                raw = detect(models["species"], models["person"], frame, conf, imgsz, models["generic"])
+                now = datetime.now().isoformat(timespec="seconds")
+                if tracker is None:
+                    found = raw
+                    for label, c, box, is_person in found:
+                        det_log.writerow([now, f"{t:.2f}", idx, label, f"{c:.3f}", *box, "", ""])
+                        n_det += 1
+                        if t - last_alert.get(label, -COOLDOWN_SEC) >= COOLDOWN_SEC:
+                            last_alert[label] = t
+                            raise_alerts([Alert(t, "HIGH" if is_person else "LOW",
+                                                "HUMAN INTRUSION" if is_person else "WILDLIFE", label, c, "video")])
+                else:
+                    found = []
+                    for st, c, box in tracker.update(raw, t):
+                        found.append((st.label, c, box, st.is_person, st.tid))
+                        det_log.writerow([now, f"{t:.2f}", idx, st.label, f"{c:.3f}", *box, st.tid, st.label])
+                        n_det += 1
+                        raise_alerts(engine.add_track(st, c, t))
+            draw(frame, found)
+            frame = cv2.resize(frame, out_size) if scale < 1 else frame
+            draw_alerts(frame, recent, t)
+            writer.write(frame, t)
+            if show:
+                cv2.imshow("wildlife monitor", frame)
+                if cv2.waitKey(1) & 0xFF == ord("q"):
+                    break
+            if on_progress and idx % 15 == 0:
+                on_progress(t, min(1.0, t / duration) if duration else None)
+            idx += 1
+        if tracker is not None and not (stop and stop()):
+            for e in todo:       # sounds that end with the clip
+                raise_alerts(engine.add_audio(e))
+    finally:
+        cap.release()
+        writer.close()
+        det_file.close()
+        alert_file.close()
+        if show:
+            cv2.destroyAllWindows()
+
+    tracks = []
+    if tracker is not None:
+        with open(out / f"{stem}_tracks.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["track_id", "kind", "label", "vote_share", "hits", "confirmed", "first_s", "last_s", "votes"])
+            for (kind, _), st in sorted(tracker.tracks.items()):
+                votes = "; ".join(f"{k}={v:.2f}" for k, v in sorted(st.votes.items(), key=lambda kv: -kv[1]))
+                row = [st.tid, "person" if kind == "p" else "animal", st.label, f"{st.share():.2f}", st.hits,
+                       st.confirmed, f"{st.first_t:.2f}", f"{st.last_t:.2f}"]
+                w.writerow([*row, votes])
+                if st.confirmed:
+                    tracks.append({"track_id": st.tid, "kind": row[1], "label": st.label, "hits": st.hits,
+                                   "first_s": round(st.first_t, 2), "last_s": round(st.last_t, 2)})
+    return {"stem": stem, "frames": idx, "detections": n_det, "seconds": round(t, 2), "alerts": alerts,
+            "tracks": tracks, "individuals": tracker.summary() if tracker else {}, "events": events,
+            "annotated": str(out / f"{stem}_annotated.mp4")}
 
 
 def main():
@@ -143,96 +340,24 @@ def main():
     parser.add_argument("--every", type=int, default=3, help="run detection every N frames, reuse boxes between")
     parser.add_argument("--show", action="store_true", help="show a live window (press q to stop)")
     parser.add_argument("--no-unknown", action="store_true", help="skip the unknown-animal detector")
+    parser.add_argument("--no-audio", action="store_true", help="ignore the sound: video-only alerts")
     parser.add_argument("--out", default=str(OUT), help="output folder")
-    parser.add_argument("--no-track", action="store_true", help="Week 1 behaviour: no tracking, per-label alerts")
+    parser.add_argument("--no-track", action="store_true",
+                        help="Week 1 behaviour: no tracking, no fusion, per-label alerts")
     args = parser.parse_args()
-    out = Path(args.out)
 
-    species_model = YOLO(args.species_model)
-    person_model = YOLO(PERSON_MODEL)
-    generic_model = None if args.no_unknown else load_generic()
+    audio = not (args.no_audio or args.no_track or args.source.isdigit())
+    models = load_models(args.species_model, not args.no_unknown, audio)
 
-    is_cam = args.source.isdigit()
-    cap = cv2.VideoCapture(int(args.source) if is_cam else args.source)
-    if not cap.isOpened():
-        raise SystemExit(f"Cannot open {args.source}")
-    fps = cap.get(cv2.CAP_PROP_FPS)
-    if not 1 <= fps <= 120:  # broken metadata (seen on boar_berlin)
-        fps = 30
-    w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    scale = min(1.0, OUT_WIDTH / w)
-    out_size = (round(w * scale), round(h * scale))
+    def say(a):
+        print(f"[{a.level} {a.t:6.1f}s] {a.type}: {a.label} ({a.conf:.2f}) {a.source}"
+              + (f" [{a.audio}]" if a.audio else "") + (f" track #{a.track_id}" if a.track_id is not None else ""))
 
-    out.mkdir(parents=True, exist_ok=True)
-    stem = f"webcam{args.source}" if is_cam else Path(args.source).stem
-    writer = cv2.VideoWriter(str(out / f"{stem}_annotated.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), fps, out_size)
-    det_file = open(out / f"{stem}_detections.csv", "w", newline="", encoding="utf-8")
-    alert_file = open(out / f"{stem}_alerts.csv", "w", newline="", encoding="utf-8")
-    det_log, alert_log = csv.writer(det_file), csv.writer(alert_file)
-    det_log.writerow(["timestamp", "video_time_s", "frame", "label", "conf", "x1", "y1", "x2", "y2",
-                      "track_id", "track_label"])
-    alert_log.writerow(["timestamp", "video_time_s", "label", "conf", "type", "track_id"])
-    tracker = None if args.no_track else MultiTracker(updates_per_sec=fps / args.every)
-
-    last_alert, recent, found, idx, n_det = {}, [], [], 0, 0
-
-    def alert(t, now, label, c, is_person, tid=""):
-        kind = "HUMAN INTRUSION" if is_person else "WILDLIFE"
-        alert_log.writerow([now, f"{t:.2f}", label, f"{c:.3f}", kind, tid])
-        recent[:] = [a for a in recent if t - a[0] <= BANNER_SEC] + [(t, kind, label, c)]
-        print(f"[ALERT {t:6.1f}s] {kind}: {label} ({c:.2f})" + (f" track #{tid}" if tid != "" else ""))
-
-    while True:
-        ok, frame = cap.read()
-        if not ok:
-            break
-        t = idx / fps
-        if idx % args.every == 0:
-            raw = detect(species_model, person_model, frame, args.conf, args.species_imgsz, generic_model)
-            now = datetime.now().isoformat(timespec="seconds")
-            if tracker is None:
-                found = raw
-                for label, c, box, is_person in found:
-                    det_log.writerow([now, f"{t:.2f}", idx, label, f"{c:.3f}", *box, "", ""])
-                    n_det += 1
-                    if t - last_alert.get(label, -COOLDOWN_SEC) >= COOLDOWN_SEC:
-                        last_alert[label] = t
-                        alert(t, now, label, c, is_person)
-            else:
-                found = []
-                for st, c, box in tracker.update(raw, t):
-                    label = st.label
-                    found.append((label, c, box, st.is_person, st.tid))
-                    det_log.writerow([now, f"{t:.2f}", idx, label, f"{c:.3f}", *box, st.tid, label])
-                    n_det += 1
-                    if st.should_alert():
-                        st.alerted = label
-                        alert(t, now, label, c, st.is_person, st.tid)
-        draw(frame, found)
-        frame = cv2.resize(frame, out_size) if scale < 1 else frame
-        draw_alerts(frame, recent, t)
-        writer.write(frame)
-        if args.show:
-            cv2.imshow("wildlife monitor", frame)
-            if cv2.waitKey(1) & 0xFF == ord("q"):
-                break
-        idx += 1
-
-    cap.release()
-    writer.release()
-    det_file.close()
-    alert_file.close()
-    cv2.destroyAllWindows()
-    if tracker is not None:
-        with open(out / f"{stem}_tracks.csv", "w", newline="", encoding="utf-8") as fh:
-            w = csv.writer(fh)
-            w.writerow(["track_id", "kind", "label", "vote_share", "hits", "confirmed", "first_s", "last_s", "votes"])
-            for (kind, _), st in sorted(tracker.tracks.items()):
-                votes = "; ".join(f"{k}={v:.2f}" for k, v in sorted(st.votes.items(), key=lambda kv: -kv[1]))
-                w.writerow([st.tid, "person" if kind == "p" else "animal", st.label, f"{st.share():.2f}", st.hits,
-                            st.confirmed, f"{st.first_t:.2f}", f"{st.last_t:.2f}", votes])
-        print("Individuals (confirmed tracks):", tracker.summary() or "none")
-    print(f"\n{idx} frames, {n_det} detections logged. Outputs in {out}")
+    res = process(args.source, args.out, models, args.conf, args.every, args.species_imgsz, not args.no_track,
+                  args.show, on_alert=say)
+    print("Audio events:", len(res["events"]))
+    print("Individuals (confirmed tracks):", res["individuals"] or "none")
+    print(f"\n{res['frames']} frames, {res['detections']} detections logged. Outputs in {args.out}")
 
 
 if __name__ == "__main__":

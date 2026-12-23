@@ -47,3 +47,14 @@ weights/tfhub/
 
 # YAMNet score / embedding cache (rebuild with scripts/week2_day3_yamnet.py)
 data/audio/cache/
+
+# Dashboard
+frontend/node_modules/
+frontend/dist/
+
+# Backend data: uploads, results, SQLite
+data/app/
+
+# Cached detections (rebuild with scripts/cache_detections.py)
+data/results/cache/
+.pytest_cache/
