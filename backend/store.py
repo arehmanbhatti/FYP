@@ -1,0 +1,101 @@
+"""Storage for the dashboard: videos (jobs), alerts and individuals, in a local SQLite file.
+
+The proposal names Firebase Firestore. Everything the API needs goes through this class, so a
+Firestore version only has to provide the same methods.
+"""
+
+import json
+import sqlite3
+import threading
+from datetime import datetime, timezone
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS jobs (
+  id TEXT PRIMARY KEY, name TEXT, created TEXT, status TEXT, progress REAL, error TEXT, summary TEXT);
+CREATE TABLE IF NOT EXISTS alerts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, job_id TEXT, created TEXT, video_t REAL, level TEXT, type TEXT,
+  label TEXT, conf REAL, source TEXT, audio TEXT, track_id INTEGER, is_update INTEGER, seen INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS individuals (
+  job_id TEXT, track_id INTEGER, kind TEXT, label TEXT, hits INTEGER, first_s REAL, last_s REAL);
+CREATE INDEX IF NOT EXISTS alerts_job ON alerts(job_id);
+"""
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+class Store:
+    def __init__(self, path):
+        self.lock = threading.Lock()
+        self.db = sqlite3.connect(str(path), check_same_thread=False)
+        self.db.row_factory = sqlite3.Row
+        with self.lock, self.db:
+            self.db.executescript(SCHEMA)
+            # a job that was queued or running when the server stopped will never finish
+            self.db.execute("UPDATE jobs SET status='failed', error='server restarted' "
+                            "WHERE status IN ('queued', 'running')")
+
+    def _all(self, sql, args=()):
+        with self.lock:
+            return [dict(r) for r in self.db.execute(sql, args)]
+
+    def _run(self, sql, args=()):
+        with self.lock, self.db:
+            return self.db.execute(sql, args)
+
+    def add_job(self, jid, name):
+        self._run("INSERT INTO jobs VALUES (?,?,?,?,?,?,?)", (jid, name, now(), "queued", 0.0, None, None))
+
+    def set_job(self, jid, **kw):
+        if "summary" in kw:
+            kw["summary"] = json.dumps(kw["summary"])
+        assert set(kw) <= {"status", "progress", "error", "summary"}
+        self._run(f"UPDATE jobs SET {', '.join(k + '=?' for k in kw)} WHERE id=?", (*kw.values(), jid))
+
+    def jobs(self, jid=None):
+        rows = self._all("SELECT * FROM jobs" + (" WHERE id=?" if jid else "") + " ORDER BY created DESC, rowid DESC",
+                         (jid,) if jid else ())
+        for r in rows:
+            r["summary"] = json.loads(r["summary"]) if r["summary"] else None
+        return rows
+
+    def add_alert(self, jid, a):
+        cur = self._run("INSERT INTO alerts (job_id, created, video_t, level, type, label, conf, source, audio, "
+                        "track_id, is_update) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                        (jid, now(), a.t, a.level, a.type, a.label, a.conf, a.source, a.audio, a.track_id,
+                         int(a.update)))
+        return self._all("SELECT * FROM alerts WHERE id=?", (cur.lastrowid,))[0]
+
+    def alerts(self, level=None, job_id=None, limit=200):
+        cond, args = [], []
+        if level:
+            cond.append("level=?")
+            args.append(level)
+        if job_id:
+            cond.append("job_id=?")
+            args.append(job_id)
+        where = " WHERE " + " AND ".join(cond) if cond else ""
+        return self._all(f"SELECT * FROM alerts{where} ORDER BY id DESC LIMIT ?", (*args, limit))
+
+    def mark_seen(self, alert_id):
+        return self._run("UPDATE alerts SET seen=1 WHERE id=?", (alert_id,)).rowcount > 0
+
+    def add_individuals(self, jid, tracks):
+        with self.lock, self.db:
+            self.db.executemany("INSERT INTO individuals VALUES (?,?,?,?,?,?,?)",
+                                [(jid, t["track_id"], t["kind"], t["label"], t["hits"], t["first_s"], t["last_s"])
+                                 for t in tracks])
+
+    def individuals(self, jid):
+        return self._all("SELECT * FROM individuals WHERE job_id=? ORDER BY first_s", (jid,))
+
+    def stats(self):
+        count = lambda sql: {r["k"]: r["n"] for r in self._all(sql)}
+        return {
+            "videos": count("SELECT status k, COUNT(*) n FROM jobs GROUP BY status"),
+            "alerts_by_level": count("SELECT level k, COUNT(*) n FROM alerts GROUP BY level"),
+            "individuals_by_label": count("SELECT label k, COUNT(*) n FROM individuals GROUP BY label"),
+            "alerts_by_day": count("SELECT substr(created, 1, 10) k, COUNT(*) n FROM alerts GROUP BY k ORDER BY k"),
+            "unseen": self._all("SELECT COUNT(*) n FROM alerts WHERE seen=0")[0]["n"],
+        }

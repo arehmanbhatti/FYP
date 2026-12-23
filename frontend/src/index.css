@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --plane: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --series: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --plane: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --series: #338ced; }
+}
+@theme inline {
+  --color-plane: var(--plane); --color-surface: var(--surface); --color-ink: var(--ink);
+  --color-ink2: var(--ink2); --color-grid: var(--grid); --color-series: var(--series);
+}
+body { background: var(--plane); color: var(--ink); }

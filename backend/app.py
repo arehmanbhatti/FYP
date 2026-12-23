@@ -1,0 +1,187 @@
+"""
+Week 3 - backend: upload a video, the pipeline analyses it, the dashboard gets alerts live.
+
+  POST /api/videos              upload (multipart field "file") -> job
+  GET  /api/videos              all jobs            GET /api/videos/{id}   job + alerts + individuals
+  GET  /api/videos/{id}/media   annotated video (H.264, with sound)
+  GET  /api/alerts?level=HIGH   newest first        POST /api/alerts/{id}/seen
+  GET  /api/stats               numbers for the charts
+  WS   /ws                      {"event": "alert" | "job", ...} as they happen
+
+One worker thread runs one video at a time: the models need most of a 6 GB GPU's comfort zone
+and all of a small PC's RAM. There is no login, so keep it on localhost.
+
+Usage:
+    venv\\Scripts\\python.exe -m uvicorn backend.app:app --port 8000
+"""
+
+import asyncio
+import queue
+import shutil
+import sys
+import threading
+import uuid
+from contextlib import asynccontextmanager
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+
+from .store import Store
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+VIDEO_EXT = {".mp4", ".webm", ".mov", ".avi", ".mkv", ".m4v"}
+MAX_BYTES = 500 * 1024 * 1024
+
+
+class Analyser:
+    """The real pipeline. Models load on the first video, so the server itself starts at once."""
+
+    def __init__(self):
+        self.models = None
+
+    def __call__(self, source, out, on_alert, on_progress, stop):
+        import video_pipeline as vp
+        if self.models is None:
+            self.models = vp.load_models()
+        return vp.process(source, out, self.models, on_alert=on_alert, on_progress=on_progress, stop=stop)
+
+
+class Hub:
+    """Sends messages from the worker thread to every open WebSocket."""
+
+    def __init__(self):
+        self.clients, self.loop = set(), None
+
+    def send(self, msg):
+        if self.loop and not self.loop.is_closed():
+            asyncio.run_coroutine_threadsafe(self._send(msg), self.loop)
+
+    async def _send(self, msg):
+        for ws in list(self.clients):
+            try:
+                await ws.send_json(msg)
+            except Exception:  # noqa: BLE001  (client went away)
+                self.clients.discard(ws)
+
+
+def create_app(data_dir=ROOT / "data" / "app", analyse=None):
+    data_dir = Path(data_dir)
+    data_dir.mkdir(parents=True, exist_ok=True)
+    store, hub, jobs, closing = Store(data_dir / "app.db"), Hub(), queue.Queue(), threading.Event()
+    analyse = analyse or Analyser()
+
+    def job_changed(jid):
+        hub.send({"event": "job", "job": store.jobs(jid)[0]})
+
+    def work():
+        while (jid := jobs.get()) is not None:
+            if closing.is_set():
+                break
+            folder = data_dir / "videos" / jid
+            store.set_job(jid, status="running")
+            job_changed(jid)
+
+            def on_alert(a):
+                hub.send({"event": "alert", "alert": store.add_alert(jid, a)})
+
+            def on_progress(t, share):
+                store.set_job(jid, progress=share or 0.0)
+                job_changed(jid)
+
+            try:
+                res = analyse(next(folder.glob("input.*")), folder, on_alert, on_progress, closing.is_set)
+                store.add_individuals(jid, res["tracks"])
+                store.set_job(jid, status="done", progress=1.0,
+                              summary={k: res[k] for k in ("frames", "seconds", "detections", "individuals")}
+                              | {"audio_events": len(res["events"])})
+            except Exception as e:  # noqa: BLE001  (a bad video must not stop the worker)
+                store.set_job(jid, status="failed", error=f"{type(e).__name__}: {e}"[:300])
+            job_changed(jid)
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        hub.loop = asyncio.get_running_loop()
+        worker = threading.Thread(target=work, daemon=True)
+        worker.start()
+        yield
+        closing.set()
+        jobs.put(None)
+
+    app = FastAPI(title="Biodiversity monitor", lifespan=lifespan)
+    app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+                       allow_methods=["*"], allow_headers=["*"])
+
+    def get_job(jid):
+        found = store.jobs(jid)
+        if not found:
+            raise HTTPException(404, "no such video")
+        return found[0]
+
+    @app.post("/api/videos", status_code=201)
+    def upload(file: UploadFile):
+        name = Path(file.filename or "video").name
+        ext = Path(name).suffix.lower()
+        if ext not in VIDEO_EXT:
+            raise HTTPException(415, f"not a video file ({', '.join(sorted(VIDEO_EXT))})")
+        if file.size and file.size > MAX_BYTES:
+            raise HTTPException(413, "video is larger than 500 MB")
+        jid = uuid.uuid4().hex[:12]
+        folder = data_dir / "videos" / jid
+        folder.mkdir(parents=True)
+        with open(folder / f"input{ext}", "wb") as fh:
+            shutil.copyfileobj(file.file, fh)
+        store.add_job(jid, name)
+        jobs.put(jid)
+        return get_job(jid)
+
+    @app.get("/api/videos")
+    def videos():
+        return store.jobs()
+
+    @app.get("/api/videos/{jid}")
+    def video(jid: str):
+        return get_job(jid) | {"alerts": store.alerts(job_id=jid), "tracks": store.individuals(jid)}
+
+    @app.get("/api/videos/{jid}/media")
+    def media(jid: str):
+        path = data_dir / "videos" / get_job(jid)["id"] / "input_annotated.mp4"
+        if get_job(jid)["status"] != "done" or not path.exists():
+            raise HTTPException(404, "not analysed yet")
+        return FileResponse(path, media_type="video/mp4")
+
+    @app.get("/api/alerts")
+    def alerts(level: str | None = None, limit: int = 200):
+        return store.alerts(level, limit=max(1, min(limit, 1000)))
+
+    @app.post("/api/alerts/{alert_id}/seen")
+    def seen(alert_id: int):
+        if not store.mark_seen(alert_id):
+            raise HTTPException(404, "no such alert")
+        return {"ok": True}
+
+    @app.get("/api/stats")
+    def stats():
+        return store.stats()
+
+    @app.websocket("/ws")
+    async def ws(sock: WebSocket):
+        # browsers do not apply CORS to WebSockets, so check the origin here
+        origin = sock.headers.get("origin")
+        if origin and origin.split("://")[-1].split(":")[0] not in ("localhost", "127.0.0.1"):
+            await sock.close(1008)
+            return
+        await sock.accept()
+        hub.clients.add(sock)
+        try:
+            while True:
+                await sock.receive_text()
+        except WebSocketDisconnect:
+            hub.clients.discard(sock)
+
+    return app
+
+
+app = create_app()
