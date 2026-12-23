@@ -1,0 +1,7 @@
+track_id,kind,label,vote_share,hits,confirmed,first_s,last_s,votes
+2,animal,unknown_animal,1.00,1,False,13.21,13.21,unknown_animal=0.24
+5,animal,wild_boar,1.00,1,False,16.92,16.92,wild_boar=0.76
+6,animal,indian_peafowl,1.00,1,False,17.82,17.82,indian_peafowl=0.43
+9,animal,wild_boar,0.38,8,True,21.92,24.82,wild_boar=1.80; indian_peafowl=1.71; leopard=1.17
+2,person,person,1.00,214,True,1.10,24.22,person=165.61
+3,person,person,1.00,168,True,3.90,20.62,person=136.15

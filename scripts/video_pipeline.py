@@ -154,9 +154,9 @@ class VideoOut:
         self.box = av.open(str(path), "w")
         self.size = (size[0] // 2 * 2, size[1] // 2 * 2)     # yuv420p needs even sizes
         self.v = self.box.add_stream("libx264", rate=Fraction(fps).limit_denominator(1001))
-        self.v.width, self.v.height = self.size
-        self.v.pix_fmt = "yuv420p"
-        self.v.options = {"crf": "26", "preset": "veryfast"}
+        self.v.codec_context.width, self.v.codec_context.height = self.size
+        self.v.codec_context.pix_fmt = "yuv420p"
+        self.v.codec_context.options = {"crf": "26", "preset": "veryfast"}
         self.v.codec_context.time_base = Fraction(1, 1000)
         self.a = None
         self.last = -1

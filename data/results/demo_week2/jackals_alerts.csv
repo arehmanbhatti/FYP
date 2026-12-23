@@ -1,0 +1,13 @@
+timestamp,video_time_s,level,type,label,conf,source,sound,track_id,update
+2026-12-24T00:09:28,0.24,LOW,WILDLIFE,golden_jackal,0.779,video,,1,0
+2026-12-24T00:09:28,0.24,LOW,WILDLIFE,golden_jackal,0.579,video,,2,0
+2026-12-24T00:09:29,0.42,LOW,WILDLIFE,golden_jackal,0.416,video,,3,0
+2026-12-24T00:09:35,2.10,LOW,WILDLIFE,golden_jackal,0.421,video,,6,0
+2026-12-24T00:09:51,7.26,MEDIUM,PRIORITY SPECIES,striped_hyena,0.841,video,,2,1
+2026-12-24T00:09:55,8.46,LOW,WILDLIFE,golden_jackal,0.700,video,,12,0
+2026-12-24T00:09:57,9.06,LOW,WILDLIFE,golden_jackal,0.851,video,,17,0
+2026-12-24T00:10:01,10.32,LOW,WILDLIFE,golden_jackal,0.524,video,,18,0
+2026-12-24T00:10:30,18.60,LOW,WILDLIFE,golden_jackal,0.451,video,,19,0
+2026-12-24T00:10:32,19.14,MEDIUM,PRIORITY SPECIES,chinkara,0.698,video,,19,1
+2026-12-24T00:10:43,22.38,LOW,WILDLIFE,golden_jackal,0.573,video,,20,0
+2026-12-24T00:10:49,24.36,LOW,WILDLIFE,golden_jackal,0.516,video,,21,0

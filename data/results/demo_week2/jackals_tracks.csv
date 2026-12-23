@@ -1,0 +1,11 @@
+track_id,kind,label,vote_share,hits,confirmed,first_s,last_s,votes
+1,animal,golden_jackal,0.99,131,True,0.00,7.86,golden_jackal=103.79; unknown_animal=0.77
+2,animal,striped_hyena,0.35,116,True,0.00,7.68,striped_hyena=17.09; golden_jackal=16.39; unknown_animal=13.11; chinkara=1.58
+3,animal,golden_jackal,1.00,10,True,0.00,0.72,golden_jackal=5.40
+6,animal,golden_jackal,0.88,99,True,1.86,9.48,golden_jackal=46.78; unknown_animal=6.64
+12,animal,golden_jackal,0.97,267,True,8.10,24.42,golden_jackal=193.42; unknown_animal=5.22
+17,animal,golden_jackal,1.00,142,True,8.82,17.34,golden_jackal=112.07; unknown_animal=0.21
+18,animal,unknown_animal,0.66,89,True,9.96,17.04,unknown_animal=16.24; golden_jackal=8.37
+19,animal,golden_jackal,0.92,85,True,18.36,23.76,golden_jackal=61.41; chinkara=3.29; unknown_animal=2.29
+20,animal,golden_jackal,0.70,31,True,20.40,24.42,golden_jackal=9.56; unknown_animal=4.08
+21,animal,golden_jackal,1.00,6,True,24.12,24.42,golden_jackal=2.84

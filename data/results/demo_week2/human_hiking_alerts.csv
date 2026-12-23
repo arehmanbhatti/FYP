@@ -1,0 +1,4 @@
+timestamp,video_time_s,level,type,label,conf,source,sound,track_id,update
+2026-12-24T00:09:31,1.50,HIGH,HUMAN INTRUSION,person,0.869,video,,2,0
+2026-12-24T00:09:38,4.30,HIGH,HUMAN INTRUSION,person,0.716,video,,3,0
+2026-12-24T00:10:25,24.12,LOW,WILDLIFE,indian_peafowl,0.691,video,,9,0

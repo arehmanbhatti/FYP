@@ -638,7 +638,8 @@ the clips are replayed with every recording of the audio test set as sound track
 
 ### Findings
 - Fusion separates "a person" from "a person with a chainsaw or vehicle". The levels follow the
-  Day 3 threat rule exactly, which was tuned on the same recordings, so these numbers are optimistic.
+  Day 3 threat rule exactly, which was tuned on the same recordings, so these numbers are optimistic
+  (see the held-out test in Day 7).
 - **Audio must not name an animal.** The first version let a call name an `unknown_animal`. On the
   test clips it named the nilgai and the spotted hyena "indian_peafowl", and 78% of confuser
   recordings (dog, pig, rooster ...) produced a species claim. A call is now only a hint in the alert.
@@ -659,6 +660,18 @@ the clips are replayed with every recording of the audio test set as sound track
 - `process()` is the same pipeline as a function; the backend calls it.
 - A webcam has no sound input yet, so it is video only.
 
+## Week 2 Day 7: held-out test, report and demo
+
+- `scripts/week2_day7_holdout.py` -> `data/results/week2_day7_holdout.md`: the threat rule, unchanged, on
+  322 ESC-50 clips from recordings that were not used to choose it. **Recall 78%** (95% interval 64-88%,
+  46 clips) instead of 91%; false alarms on background 6% (3-13%). Use these numbers, not the Day 3 ones.
+  Weak spots: helicopter 0 of 2, hand saw 3 of 5, false alarms on wind 2 of 8 and crackling fire 3 of 12.
+- `Week 2 Report.pdf` (`scripts/make_week2_report.py`).
+- Demo videos in `data/results/demo_week2/` (not in git). No test clip has a person and a threat sound
+  together, so `scripts/make_staged_demo.py` mixes a chainsaw into the hiking clip. That clip is staged and
+  is not a test result. YAMNet names the chainsaw "Vehicle" there (preferring a specific class gave "Car",
+  which is worse), so the alert is right but the name of the sound is not reliable.
+
 ## Week 3 (started): backend and dashboard
 
 - `backend/` (FastAPI + WebSocket): upload a video, one worker analyses it, alerts reach the dashboard
@@ -667,7 +680,7 @@ the clips are replayed with every recording of the audio test set as sound track
   jumps to the alert, tracks per species, upload and progress.
 - Tests: `tests/` (fusion rules, API with a fake analyser).
 - Not done yet: Firebase Firestore and EmailJS (need project accounts), behaviour labels, migration
-  map, deployment, and the Week 2 Day 7 report.
+  map and deployment.
 
 ## Setup on a new machine
 
