@@ -4,12 +4,15 @@ import sys
 import time
 from pathlib import Path
 
+import cv2
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from backend.app import create_app  # noqa: E402
+from backend.live import Live, create_phone_app  # noqa: E402
 from fusion import Alert  # noqa: E402
 
 
@@ -96,6 +99,25 @@ def test_old_database_gets_new_columns(tmp_path):
         with TestClient(create_app(tmp_path, fake)) as c:
             v = c.get("/api/videos/old").json()
             assert v["name"] == "a.mp4" and v["camera_id"] is None and v["recorded"] is None
+
+
+def test_phone_camera(tmp_path):
+    live = Live(lambda: lambda frame: [("nilgai", 0.9, (10, 10, 60, 60), False)])
+    jpeg = cv2.imencode(".jpg", np.zeros((100, 200, 3), np.uint8))[1].tobytes()
+    phone = TestClient(create_phone_app(live, "key"))
+    with TestClient(create_app(tmp_path, fake, live, {"url": "u", "qr": "q"})) as c:
+        assert phone.post("/frame?k=key&s=a", content=jpeg).status_code == 503      # still loading
+        live.start()
+        assert c.get("/api/live").json()["active"] is False and c.get("/api/live.jpg").status_code == 404
+        assert phone.get("/").status_code == 403 and phone.post("/frame?k=no", content=jpeg).status_code == 403
+        assert phone.get("/?k=key").status_code == 200
+        r = phone.post("/frame?k=key&s=a", content=jpeg).json()
+        assert (r["w"], r["h"]) == (200, 100) and r["found"][0]["label"] == "nilgai"
+        assert phone.post("/frame?k=key&s=b", content=jpeg).status_code == 409      # one phone at a time
+        assert phone.post("/frame?k=key&s=a", content=b"x").status_code == 400
+        assert c.get("/api/live").json()["found"][0]["label"] == "nilgai"
+        assert c.get("/api/live.jpg").content[:2] == b"\xff\xd8"
+        assert phone.get("/api/videos?k=key").status_code == 404                    # no dashboard on the network
 
 
 def test_level_filter(client):

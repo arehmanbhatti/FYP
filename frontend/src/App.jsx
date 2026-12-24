@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, connect } from './api.js'
 import BarChart from './BarChart.jsx'
+import LiveView from './LiveView.jsx'
 import MapView from './MapView.jsx'
 
 const LEVELS = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW']
@@ -106,7 +107,7 @@ function Place({ video, cameras, onSaved, onError }) {
   )
 }
 
-function VideoView({ id, seek, onClose, version, cameras, onSaved, onError }) {
+function VideoView({ id, seek, onClose, version, cameras, onSaved, onError, full }) {
   const [v, setV] = useState(null)
   const player = useRef()
   useEffect(() => { api.video(id).then(setV).catch(() => setV(null)) }, [id, version])
@@ -125,12 +126,18 @@ function VideoView({ id, seek, onClose, version, cameras, onSaved, onError }) {
           {v.status === 'done'
             ? <video ref={player} src={`/api/videos/${id}/media`} controls className="w-full rounded" />
             : <p className="text-sm text-ink2">{v.status === 'failed' ? `Failed: ${v.error}` : `Analysing… ${Math.round(v.progress * 100)}%`}</p>}
-          <Place video={v} cameras={cameras} onSaved={onSaved} onError={onError} />
+          {full && <Place video={v} cameras={cameras} onSaved={onSaved} onError={onError} />}
         </div>
         <div>
-          <AlertTable alerts={[...v.alerts].reverse()} onJump={(a) => go(a.video_t)} />
-          {v.tracks.length > 0 && <p className="mt-3 text-sm text-ink2">
+          {full && <AlertTable alerts={[...v.alerts].reverse()} onJump={(a) => go(a.video_t)} />}
+          {full && v.tracks.length > 0 && <p className="mt-3 text-sm text-ink2">
             Tracks (upper limit for the number of individuals): {v.tracks.map((t) => `${nice(t.label)} #${t.track_id}`).join(', ')}</p>}
+          {!full && v.status === 'done' && <>
+            <h3 className="mb-1 text-sm font-medium">Seen in this video</h3>
+            {!v.tracks.length && <p className="text-sm text-ink2">Nothing detected.</p>}
+            <ul className="divide-y divide-grid text-sm">{v.tracks.map((t, i) => <li key={i} className="py-2">
+              {nice(t.label)}{' '}<button className="cursor-pointer text-ink2 underline" onClick={() => go(t.first_s)}>{t.first_s.toFixed(1)} to {t.last_s.toFixed(1)} s</button></li>)}</ul>
+          </>}
         </div>
       </div>
     </Card>
@@ -147,6 +154,8 @@ export default function App() {
   const [online, setOnline] = useState(true)
   const [error, setError] = useState('')
   const [version, setVersion] = useState(0)
+  const [live, setLive] = useState(null)
+  const full = !!live?.full
   const levelRef = useRef(level)
   levelRef.current = level
 
@@ -162,6 +171,18 @@ export default function App() {
     if (m.event === 'job') setVideos((vs) => vs.map((v) => (v.id === m.job.id ? m.job : v)))
     if (m.event === 'alert' || m.job?.status === 'done' || m.job?.status === 'failed') reload()
   }, (up) => { setOnline(up); if (up) reload() }), [reload])
+
+  useEffect(() => {
+    let timer, stop = false
+    const poll = async () => {
+      const next = await api.live().catch(() => null)
+      if (stop) return
+      if (next) setLive(next)
+      timer = setTimeout(poll, 1000)
+    }
+    poll()
+    return () => { stop = true; clearTimeout(timer) }
+  }, [])
 
   const jump = (a) => setOpen({ id: a.job_id, seek: { t: a.video_t } })
   const seen = (a) => api.seen(a.id).then(reload).catch((e) => setError(e.message))
@@ -180,18 +201,20 @@ export default function App() {
       {error && <p role="alert" className="rounded border border-[#dc3c3d] p-2 text-sm">{error}{' '}
         <button className="cursor-pointer underline" onClick={() => setError('')}>Dismiss</button></p>}
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      {live && <Card title="Live phone camera"><LiveView live={live} /></Card>}
+
+      {full && <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <Tile label="Videos analysed" value={stats?.videos.done ?? 0} />
         <Tile label="Alerts not seen" value={stats?.unseen ?? 0} />
         <Tile label="Critical alerts" value={byLevel.CRITICAL ?? 0} />
         <Tile label="High alerts" value={byLevel.HIGH ?? 0} />
-      </div>
+      </div>}
 
       {open && <VideoView id={open.id} seek={open.seek} version={version} onClose={() => setOpen(null)}
-        cameras={map.cameras} onSaved={reload} onError={setError} />}
+        cameras={map.cameras} onSaved={reload} onError={setError} full={full} />}
 
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="min-w-0 space-y-4 lg:col-span-2">
+      <div className={full ? 'grid gap-4 lg:grid-cols-3' : ''}>
+        {full && <div className="min-w-0 space-y-4 lg:col-span-2">
           <Card title="Alerts" right={
             <select aria-label="Alert level" value={level} onChange={(e) => setLevel(e.target.value)} className="rounded border border-grid bg-surface px-2 py-1 text-sm">
               <option value="">All levels</option>{LEVELS.map((l) => <option key={l}>{l}</option>)}
@@ -201,8 +224,8 @@ export default function App() {
           <Card title="Camera map">
             <MapView data={map} onChange={reload} onError={setError} onOpen={(id) => setOpen({ id, seek: null })} />
           </Card>
-        </div>
-        <div className="min-w-0 space-y-4">
+        </div>}
+        <div className={full ? 'min-w-0 space-y-4' : 'grid gap-4 md:grid-cols-2'}>
           <Card title="Tracks per species">
             {labels.length ? <BarChart rows={labels} label="Tracks per species" /> : <p className="text-sm text-ink2">No data yet.</p>}
           </Card>

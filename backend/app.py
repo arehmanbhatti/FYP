@@ -11,6 +11,11 @@ Week 3 - backend: upload a video, the pipeline analyses it, the dashboard gets a
   GET  /api/map                 cameras + sightings (tracks per label, per video with a camera)
   WS   /ws                      {"event": "alert" | "job", ...} as they happen
 
+  GET  /api/live, /api/live.jpg phone camera: link, QR code, what it sees now, last frame with boxes
+
+FULL = False is the simple mode: the dashboard shows the live camera and videos, no alerts and no camera map.
+Alerts are still stored. Set DASHBOARD_FULL=1 to get everything back.
+
 One worker thread runs one video at a time: the models need most of a 6 GB GPU's comfort zone
 and all of a small PC's RAM. There is no login, so keep it on localhost.
 
@@ -19,6 +24,7 @@ Usage:
 """
 
 import asyncio
+import os
 import queue
 import shutil
 import sys
@@ -29,13 +35,15 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, NaiveDatetime
 
 from .store import Store
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+FULL = os.environ.get("DASHBOARD_FULL") == "1"
 VIDEO_EXT = {".mp4", ".webm", ".mov", ".avi", ".mkv", ".m4v"}
 MAX_BYTES = 500 * 1024 * 1024
 
@@ -61,7 +69,8 @@ class Analyser:
         import video_pipeline as vp
         if self.models is None:
             self.models = vp.load_models()
-        return vp.process(source, out, self.models, on_alert=on_alert, on_progress=on_progress, stop=stop)
+        return vp.process(source, out, self.models, on_alert=on_alert, on_progress=on_progress, stop=stop,
+                          banner=FULL)
 
 
 class Hub:
@@ -82,7 +91,7 @@ class Hub:
                 self.clients.discard(ws)
 
 
-def create_app(data_dir=ROOT / "data" / "app", analyse=None):
+def create_app(data_dir=ROOT / "data" / "app", analyse=None, live=None, phone=None):
     data_dir = Path(data_dir)
     data_dir.mkdir(parents=True, exist_ok=True)
     store, hub, jobs, closing = Store(data_dir / "app.db"), Hub(), queue.Queue(), threading.Event()
@@ -208,6 +217,16 @@ def create_app(data_dir=ROOT / "data" / "app", analyse=None):
     def stats():
         return store.stats()
 
+    @app.get("/api/live")
+    def live_status():
+        return {"full": FULL, "phone": phone} | (live.status() if live else {})
+
+    @app.get("/api/live.jpg")
+    def live_frame():
+        if not live or not live.active():
+            raise HTTPException(404, "no phone connected")
+        return Response(live.frame, media_type="image/jpeg", headers={"Cache-Control": "no-store"})
+
     @app.websocket("/ws")
     async def ws(sock: WebSocket):
         # browsers do not apply CORS to WebSockets, so check the origin here
@@ -223,6 +242,9 @@ def create_app(data_dir=ROOT / "data" / "app", analyse=None):
         except WebSocketDisconnect:
             hub.clients.discard(sock)
 
+    dist = ROOT / "frontend" / "dist"
+    if dist.exists():       # the built dashboard, so one server is enough
+        app.mount("/", StaticFiles(directory=dist, html=True))
     return app
 
 

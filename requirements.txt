@@ -14,4 +14,6 @@ pytest             # tests/
 fastapi            # backend
 uvicorn[standard]
 python-multipart
+segno              # QR code of the phone camera link
+cryptography       # its https certificate
 httpx              # backend tests

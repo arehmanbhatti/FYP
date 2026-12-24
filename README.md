@@ -678,6 +678,12 @@ the clips are replayed with every recording of the audio test set as sound track
   live. Data is in a local SQLite file (`data/app/`). There is no login: use it on localhost only.
 - `frontend/` (React, TailwindCSS, Chart.js): live alerts with filter and "seen", annotated video that
   jumps to the alert, tracks per species, upload and progress.
+- **Live phone camera** (`backend/live.py`): double-click `start.bat`, scan the QR code with a phone on the
+  same WiFi, accept the certificate warning, press "Start camera". The phone sends frames to the PC, the
+  same detectors and tracking run on them, boxes appear on the phone and on the dashboard. No sound, no
+  alerts, frames are not saved. Only this page is open to the network, and only with the key in the link.
+- **Simple mode is the default for now:** live camera, videos and tracks, without alerts and camera map. Nothing was
+  removed; `set DASHBOARD_FULL=1` before starting brings both back.
 - Camera map (Leaflet, OpenStreetMap tiles): add cameras by clicking the map, then set the camera and
   recording time of each video. The map shows tracks per camera and, for one species, arrows between cameras
   in order of recording time. An arrow means "the species was seen here, later there", not that the same
@@ -763,7 +769,8 @@ venv\Scripts\python.exe scripts\cache_detections.py       (Week 2 Day 5: detecti
 venv\Scripts\python.exe scripts\week2_day5_fusion.py      (Week 2 Day 5: fusion evaluation)
 venv\Scripts\python.exe scripts\audio_check_file.py --source data\sample_videos\jackals.webm   (what the audio branch hears)
 venv\Scripts\python.exe -m pytest tests
-venv\Scripts\python.exe -m uvicorn backend.app:app --port 8000      (backend)
+start.bat                                                            (everything: dashboard on http://localhost:8000 + phone camera)
+venv\Scripts\python.exe -m uvicorn backend.app:app --port 8000      (backend only, for frontend development)
 cd frontend; npm install; npm run dev                                (dashboard: http://localhost:5173)
 ```
 

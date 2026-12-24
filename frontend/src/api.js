@@ -13,6 +13,7 @@ export const api = {
   videos: () => call('/videos'),
   video: (id) => call(`/videos/${id}`),
   alerts: (level) => call(`/alerts${level ? `?level=${level}` : ''}`),
+  live: () => call('/live'),
   stats: () => call('/stats'),
   seen: (id) => call(`/alerts/${id}/seen`, { method: 'POST' }),
   map: () => call('/map'),

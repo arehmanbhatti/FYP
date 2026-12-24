@@ -199,8 +199,9 @@ def load_models(species_model=SPECIES_MODEL, unknown=True, audio=True):
 
 
 def process(source, out, models, conf=0.3, every=3, imgsz=320, track=True, show=False,
-            on_alert=None, on_progress=None, stop=None):
+            on_alert=None, on_progress=None, stop=None, banner=True):
     """Run the pipeline on a file or webcam index. Returns a summary dict.
+    banner=False leaves the alert texts out of the annotated video.
     on_alert(Alert), on_progress(video time in s, share done or None), stop() -> True to end early."""
     out = Path(out)
     source = str(source)
@@ -293,7 +294,8 @@ def process(source, out, models, conf=0.3, every=3, imgsz=320, track=True, show=
                         raise_alerts(engine.add_track(st, c, t))
             draw(frame, found)
             frame = cv2.resize(frame, out_size) if scale < 1 else frame
-            draw_alerts(frame, recent, t)
+            if banner:
+                draw_alerts(frame, recent, t)
             writer.write(frame, t)
             if show:
                 cv2.imshow("wildlife monitor", frame)

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live camera</title>
+<style>
+  body { margin: 0; background: #0b0b0b; color: #efefef; font: 16px system-ui, sans-serif; }
+  #view { position: relative; line-height: 0; }
+  video { width: 100%; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #bar { padding: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; padding: 12px 18px; border: 0; border-radius: 8px; background: #2370cd; color: #fff; }
+  #msg { padding: 0 16px 16px; }
+</style>
+<div id="view"><video id="v" playsinline muted autoplay></video><canvas id="c"></canvas></div>
+<div id="bar"><button id="go">Start camera</button><button id="flip" hidden>Switch camera</button></div>
+<div id="msg" role="status">Point the camera at an animal or a person. Frames go only to your PC and are not saved.</div>
+<script>
+const $ = (id) => document.getElementById(id), v = $('v'), c = $('c'), msg = $('msg')
+const key = new URLSearchParams(location.search).get('k') || ''
+const session = Math.random().toString(36).slice(2) + Date.now().toString(36)
+const shot = document.createElement('canvas')
+let stream, back = true, running = false
+const nice = (s) => s.replaceAll('_', ' ')
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+async function open() {
+  stream?.getTracks().forEach((t) => t.stop())
+  stream = await navigator.mediaDevices.getUserMedia({ audio: false,
+    video: { facingMode: back ? 'environment' : 'user', width: { ideal: 1280 }, height: { ideal: 720 } } })
+  v.srcObject = stream
+  await v.play()
+}
+function draw(r) {
+  c.width = r.w; c.height = r.h
+  const g = c.getContext('2d'), size = Math.max(16, r.w / 32)
+  g.lineWidth = Math.max(2, r.w / 240); g.font = `600 ${size}px system-ui`; g.textBaseline = 'top'
+  for (const f of r.found) {
+    const [x1, y1, x2, y2] = f.box, text = `${nice(f.label)} ${Math.round(f.conf * 100)}%`
+    g.strokeStyle = g.fillStyle = f.label === 'person' ? '#ff4d4d' : f.label === 'unknown_animal' ? '#ffa500' : '#2ecc40'
+    g.strokeRect(x1, y1, x2 - x1, y2 - y1)
+    const y = Math.max(0, y1 - size * 1.3)
+    g.fillRect(x1, y, g.measureText(text).width + 10, size * 1.3)
+    g.fillStyle = '#000'; g.fillText(text, x1 + 5, y + size * 0.15)
+  }
+  msg.textContent = r.found.length ? 'Seeing: ' + r.found.map((f) => nice(f.label)).join(', ') : 'Nothing detected.'
+}
+// One frame at a time: the next is sent when the answer is back, so a slow network only lowers the rate.
+async function loop() {
+  while (running) {
+    if (document.hidden || !v.videoWidth) { await sleep(300); continue }
+    const k = Math.min(1, 960 / Math.max(v.videoWidth, v.videoHeight))
+    shot.width = Math.round(v.videoWidth * k); shot.height = Math.round(v.videoHeight * k)
+    shot.getContext('2d').drawImage(v, 0, 0, shot.width, shot.height)
+    const jpeg = await new Promise((r) => shot.toBlob(r, 'image/jpeg', 0.8))
+    try {
+      const r = await fetch(`/frame?k=${encodeURIComponent(key)}&s=${session}`, { method: 'POST', body: jpeg })
+      const data = await r.json()
+      if (r.ok) draw(data)
+      else { msg.textContent = data.detail; c.width = c.width; await sleep(1000) }
+    } catch { msg.textContent = 'PC not reachable, trying again…'; c.width = c.width; await sleep(1000) }
+    await sleep(30)
+  }
+}
+async function start() {
+  try { await open() } catch (e) { msg.textContent = `Camera did not open (${e.name}). Allow camera access and try again.`; return }
+  $('go').hidden = true; $('flip').hidden = false
+  navigator.wakeLock?.request('screen').catch(() => {})
+  if (!running) { running = true; loop() }
+}
+$('go').onclick = start
+$('flip').onclick = () => { back = !back; start() }
+</script>
+</html>
