@@ -55,7 +55,7 @@ from tracking import MultiTracker
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "results" / "pipeline"
-SPECIES_MODEL = ROOT / "runs" / "species_v2" / "weights" / "best.pt"
+SPECIES_MODEL = ROOT / "runs" / "species_v3" / "weights" / "best.pt"
 PERSON_MODEL = "yolo11n.pt"  # COCO, class 0 = person
 COOLDOWN_SEC = 10
 BANNER_SEC = 3  # an alert stays on screen this long in the annotated video

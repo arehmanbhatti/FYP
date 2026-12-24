@@ -682,6 +682,37 @@ the clips are replayed with every recording of the audio test set as sound track
 - Not done yet: Firebase Firestore and EmailJS (need project accounts), behaviour labels, migration
   map and deployment.
 
+## Species model v3: nilgai and its look-alikes
+
+v2 called an elk and an impala "nilgai" and missed the captive nilgai. v3 is v2 fine-tuned for 50 more
+epochs with new photos (`scripts/download_v3.py`, `scripts/build_yolo_dataset_v3.py`): wild and captive
+nilgai, plus 11 look-alikes as negatives (elk, deer, antelopes, horse). The v2 test split was kept unseen.
+**`species_v3` is now the default in `video_pipeline.py`**, still at conf 0.30. All results above this
+section are from v1 / v2.
+
+| Unseen photos (`scripts/evaluate_v3.py`, `data/results/v3_evaluation.md`) | v2 | v3 |
+|---|---|---|
+| mAP@50, v2 test split (316 photos) | **0.792** | 0.769 |
+| precision / recall at conf 0.30 | 0.91 / 0.73 | 0.92 / 0.72 |
+| false alarms on 248 negatives, conf 0.30 | 50 | **39** |
+| false alarms at equal recall 0.70 (v2 conf 0.40, v3 conf 0.50) | 41 | **24** |
+| look-alikes called nilgai (78) | 18 | **5** |
+| captive nilgai found (39) | 22 | **36** |
+| wild nilgai found (21) | 12 | **15** |
+| wild boar recall | **0.66** | 0.56 |
+| chinkara recall | **0.70** | 0.63 |
+
+In the full pipeline on the 14 test clips (`scripts/compare_v3_pipeline.py`,
+`data/results/v3_pipeline_comparison.md`) the two are nearly equal: both find the expected animal in 6 of
+10 clips, with 7 (v2) and 6 (v3) tracks of a wrong species.
+
+- **Better:** nilgai and look-alikes on photos, fewer false alarms, the impala is no longer called nilgai
+  (one impala track is still "chinkara").
+- **Worse:** wild boar and chinkara recall, and leopard_tree is right in 4 instead of 16 of 17 sampled
+  frames (its track is still labelled leopard). The hiking clip gets two false wild boar tracks.
+- **Not fixed:** the elk clip still has a nilgai track, and nilgai_zoo stays `unknown_animal`.
+- Test boxes are automatic, not hand-checked, and some groups are small.
+
 ## Setup on a new machine
 
 Large files are not in git (venv, photos, videos, weights). Rebuild them:
@@ -712,6 +743,9 @@ venv\Scripts\python.exe scripts\day7_videos.py --conf 0.25
 venv\Scripts\python.exe scripts\train.py --data data/yolo_dataset_v2/data.yaml --name species_v2
 venv\Scripts\python.exe scripts\train.py --model yolo12n.pt --data data/yolo_dataset_v2/data.yaml --name species_v12
 venv\Scripts\python.exe scripts\evaluate_v2.py
+venv\Scripts\python.exe scripts\train.py --model runs/species_v2/weights/best.pt --data data/yolo_dataset_v3/data.yaml --epochs 50 --name species_v3
+venv\Scripts\python.exe scripts\evaluate_v3.py             (v2 vs v3 on unseen photos and clips)
+venv\Scripts\python.exe scripts\compare_v3_pipeline.py     (v2 vs v3 in the full video pipeline)
 venv\Scripts\python.exe scripts\video_pipeline.py --source data\sample_videos\jackals.webm --conf 0.40 --out data\results\demo   (supervisor demo: boxes + alert banner)
 venv\Scripts\python.exe scripts\video_pipeline.py --source data\sample_videos\jackals.webm --no-track   (Week 1 behaviour, no tracking)
 venv\Scripts\python.exe scripts\week2_tracking_eval.py   (Week 2 Day 1: tracking vs per-frame labels)
@@ -749,6 +783,7 @@ FYP/
     results/                Day 3/5/7 summaries, annotated images, pipeline output
   runs/species_v1/          fine-tuned model (weights/best.pt) and training plots
   runs/species_v2/, species_v12/   v2 models (YOLO11n, YOLO12n)
+  runs/species_v3/          v3 model, the default
   scripts/
     detect.py               YOLO detection on an image or video
     download_dataset.py, check_dataset.py, flag_evidence.py   Day 2 dataset

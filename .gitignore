@@ -60,3 +60,9 @@ data/results/cache/
 .pytest_cache/
 data/audio/holdout/
 data/results/demo_week2/*.mp4
+
+# v3 dataset additions (rebuild with scripts/download_v3.py and build_yolo_dataset_v3.py)
+data/dataset_v3/
+data/negatives_v3/
+data/yolo_dataset_v3/
+data/results/v3_review/
