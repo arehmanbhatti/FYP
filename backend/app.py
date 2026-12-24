@@ -6,6 +6,9 @@ Week 3 - backend: upload a video, the pipeline analyses it, the dashboard gets a
   GET  /api/videos/{id}/media   annotated video (H.264, with sound)
   GET  /api/alerts?level=HIGH   newest first        POST /api/alerts/{id}/seen
   GET  /api/stats               numbers for the charts
+  POST /api/videos/{id}/place   {"camera_id", "recorded"}: where and when it was filmed
+  GET, POST /api/cameras        DELETE /api/cameras/{id}
+  GET  /api/map                 cameras + sightings (tracks per label, per video with a camera)
   WS   /ws                      {"event": "alert" | "job", ...} as they happen
 
 One worker thread runs one video at a time: the models need most of a 6 GB GPU's comfort zone
@@ -27,6 +30,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field, NaiveDatetime
 
 from .store import Store
 
@@ -34,6 +38,17 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 VIDEO_EXT = {".mp4", ".webm", ".mov", ".avi", ".mkv", ".m4v"}
 MAX_BYTES = 500 * 1024 * 1024
+
+
+class Camera(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+
+
+class Place(BaseModel):
+    camera_id: int | None = None
+    recorded: NaiveDatetime | None = None     # local time at the camera
 
 
 class Analyser:
@@ -151,6 +166,33 @@ def create_app(data_dir=ROOT / "data" / "app", analyse=None):
         if get_job(jid)["status"] != "done" or not path.exists():
             raise HTTPException(404, "not analysed yet")
         return FileResponse(path, media_type="video/mp4")
+
+    @app.post("/api/videos/{jid}/place")
+    def place(jid: str, p: Place):
+        get_job(jid)
+        if p.camera_id is not None and not store.cameras(p.camera_id):
+            raise HTTPException(404, "no such camera")
+        store.set_job(jid, camera_id=p.camera_id,
+                      recorded=p.recorded.isoformat(timespec="minutes") if p.recorded else None)
+        return get_job(jid)
+
+    @app.get("/api/cameras")
+    def cameras():
+        return store.cameras()
+
+    @app.post("/api/cameras", status_code=201)
+    def add_camera(c: Camera):
+        return store.add_camera(c.name, c.lat, c.lon)
+
+    @app.delete("/api/cameras/{cid}")
+    def delete_camera(cid: int):
+        if not store.delete_camera(cid):
+            raise HTTPException(404, "no such camera")
+        return {"ok": True}
+
+    @app.get("/api/map")
+    def camera_map():
+        return {"cameras": store.cameras(), "sightings": store.sightings()}
 
     @app.get("/api/alerts")
     def alerts(level: str | None = None, limit: int = 200):

@@ -1,8 +1,13 @@
 async function call(path, options) {
   const r = await fetch(`/api${path}`, options)
-  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || `Server error ${r.status}`)
+  if (!r.ok) {
+    const { detail } = await r.json().catch(() => ({}))
+    throw new Error(Array.isArray(detail) ? detail.map((d) => `${d.loc.at(-1)}: ${d.msg}`).join('; ') : detail || `Server error ${r.status}`)
+  }
   return r.json()
 }
+
+const json = (body) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
 export const api = {
   videos: () => call('/videos'),
@@ -10,6 +15,10 @@ export const api = {
   alerts: (level) => call(`/alerts${level ? `?level=${level}` : ''}`),
   stats: () => call('/stats'),
   seen: (id) => call(`/alerts/${id}/seen`, { method: 'POST' }),
+  map: () => call('/map'),
+  addCamera: (camera) => call('/cameras', json(camera)),
+  deleteCamera: (id) => call(`/cameras/${id}`, { method: 'DELETE' }),
+  place: (id, camera_id, recorded) => call(`/videos/${id}/place`, json({ camera_id, recorded })),
   upload: (file) => {
     const body = new FormData()
     body.append('file', file)

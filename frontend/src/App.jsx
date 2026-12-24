@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api, connect } from './api.js'
 import BarChart from './BarChart.jsx'
+import MapView from './MapView.jsx'
 
 const LEVELS = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW']
 const BADGE = {
@@ -89,7 +90,23 @@ function AlertTable({ alerts, onSeen, onJump, showVideo }) {
   )
 }
 
-function VideoView({ id, seek, onClose, version }) {
+function Place({ video, cameras, onSaved, onError }) {
+  const save = (camera_id, recorded) => api.place(video.id, camera_id, recorded || null).then(onSaved).catch((e) => onError(e.message))
+  const field = 'rounded border border-grid bg-surface px-2 py-1'
+  return (
+    <div className="mt-3 flex flex-wrap gap-3 text-sm">
+      <label>Camera{' '}
+        <select className={field} value={video.camera_id ?? ''} onChange={(e) => save(e.target.value ? +e.target.value : null, video.recorded)}>
+          <option value="">not set</option>{cameras.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+        </select></label>
+      <label>Recorded{' '}
+        <input key={video.recorded} type="datetime-local" className={field} defaultValue={video.recorded ?? ''}
+          onBlur={(e) => e.target.value !== (video.recorded ?? '') && save(video.camera_id, e.target.value)} /></label>
+    </div>
+  )
+}
+
+function VideoView({ id, seek, onClose, version, cameras, onSaved, onError }) {
   const [v, setV] = useState(null)
   const player = useRef()
   useEffect(() => { api.video(id).then(setV).catch(() => setV(null)) }, [id, version])
@@ -104,9 +121,12 @@ function VideoView({ id, seek, onClose, version }) {
   return (
     <Card title={v.name} right={<button className="cursor-pointer text-sm underline" onClick={onClose}>Close</button>}>
       <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
-        {v.status === 'done'
-          ? <video ref={player} src={`/api/videos/${id}/media`} controls className="w-full rounded" />
-          : <p className="text-sm text-ink2">{v.status === 'failed' ? `Failed: ${v.error}` : `Analysing… ${Math.round(v.progress * 100)}%`}</p>}
+        <div>
+          {v.status === 'done'
+            ? <video ref={player} src={`/api/videos/${id}/media`} controls className="w-full rounded" />
+            : <p className="text-sm text-ink2">{v.status === 'failed' ? `Failed: ${v.error}` : `Analysing… ${Math.round(v.progress * 100)}%`}</p>}
+          <Place video={v} cameras={cameras} onSaved={onSaved} onError={onError} />
+        </div>
         <div>
           <AlertTable alerts={[...v.alerts].reverse()} onJump={(a) => go(a.video_t)} />
           {v.tracks.length > 0 && <p className="mt-3 text-sm text-ink2">
@@ -121,6 +141,7 @@ export default function App() {
   const [videos, setVideos] = useState([])
   const [alerts, setAlerts] = useState([])
   const [stats, setStats] = useState(null)
+  const [map, setMap] = useState({ cameras: [], sightings: [] })
   const [level, setLevel] = useState('')
   const [open, setOpen] = useState(null)       // {id, seek}
   const [online, setOnline] = useState(true)
@@ -131,8 +152,8 @@ export default function App() {
 
   const reload = useCallback(async () => {
     try {
-      const [v, a, s] = await Promise.all([api.videos(), api.alerts(levelRef.current), api.stats()])
-      setVideos(v); setAlerts(a); setStats(s); setVersion((n) => n + 1)
+      const [v, a, s, m] = await Promise.all([api.videos(), api.alerts(levelRef.current), api.stats(), api.map()])
+      setVideos(v); setAlerts(a); setStats(s); setMap(m); setVersion((n) => n + 1)
     } catch (e) { setError(e.message) }
   }, [])
 
@@ -166,15 +187,19 @@ export default function App() {
         <Tile label="High alerts" value={byLevel.HIGH ?? 0} />
       </div>
 
-      {open && <VideoView id={open.id} seek={open.seek} version={version} onClose={() => setOpen(null)} />}
+      {open && <VideoView id={open.id} seek={open.seek} version={version} onClose={() => setOpen(null)}
+        cameras={map.cameras} onSaved={reload} onError={setError} />}
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <div className="min-w-0 lg:col-span-2">
+        <div className="min-w-0 space-y-4 lg:col-span-2">
           <Card title="Alerts" right={
             <select aria-label="Alert level" value={level} onChange={(e) => setLevel(e.target.value)} className="rounded border border-grid bg-surface px-2 py-1 text-sm">
               <option value="">All levels</option>{LEVELS.map((l) => <option key={l}>{l}</option>)}
             </select>}>
             <AlertTable alerts={alerts} onSeen={seen} onJump={jump} showVideo />
+          </Card>
+          <Card title="Camera map">
+            <MapView data={map} onChange={reload} onError={setError} onOpen={(id) => setOpen({ id, seek: null })} />
           </Card>
         </div>
         <div className="min-w-0 space-y-4">

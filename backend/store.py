@@ -17,6 +17,8 @@ CREATE TABLE IF NOT EXISTS alerts (
   label TEXT, conf REAL, source TEXT, audio TEXT, track_id INTEGER, is_update INTEGER, seen INTEGER DEFAULT 0);
 CREATE TABLE IF NOT EXISTS individuals (
   job_id TEXT, track_id INTEGER, kind TEXT, label TEXT, hits INTEGER, first_s REAL, last_s REAL);
+CREATE TABLE IF NOT EXISTS cameras (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, lat REAL, lon REAL);
 CREATE INDEX IF NOT EXISTS alerts_job ON alerts(job_id);
 """
 
@@ -32,6 +34,10 @@ class Store:
         self.db.row_factory = sqlite3.Row
         with self.lock, self.db:
             self.db.executescript(SCHEMA)
+            have = {r["name"] for r in self.db.execute("PRAGMA table_info(jobs)")}
+            for col, kind in (("camera_id", "INTEGER"), ("recorded", "TEXT")):   # databases made before the map
+                if col not in have:
+                    self.db.execute(f"ALTER TABLE jobs ADD COLUMN {col} {kind}")
             # a job that was queued or running when the server stopped will never finish
             self.db.execute("UPDATE jobs SET status='failed', error='server restarted' "
                             "WHERE status IN ('queued', 'running')")
@@ -45,12 +51,12 @@ class Store:
             return self.db.execute(sql, args)
 
     def add_job(self, jid, name):
-        self._run("INSERT INTO jobs VALUES (?,?,?,?,?,?,?)", (jid, name, now(), "queued", 0.0, None, None))
+        self._run("INSERT INTO jobs (id, name, created, status, progress, error, summary) VALUES (?,?,?,?,?,?,?)", (jid, name, now(), "queued", 0.0, None, None))
 
     def set_job(self, jid, **kw):
         if "summary" in kw:
             kw["summary"] = json.dumps(kw["summary"])
-        assert set(kw) <= {"status", "progress", "error", "summary"}
+        assert set(kw) <= {"status", "progress", "error", "summary", "camera_id", "recorded"}
         self._run(f"UPDATE jobs SET {', '.join(k + '=?' for k in kw)} WHERE id=?", (*kw.values(), jid))
 
     def jobs(self, jid=None):
@@ -89,6 +95,26 @@ class Store:
 
     def individuals(self, jid):
         return self._all("SELECT * FROM individuals WHERE job_id=? ORDER BY first_s", (jid,))
+
+    def cameras(self, cid=None):
+        return self._all("SELECT * FROM cameras" + (" WHERE id=?" if cid is not None else "") + " ORDER BY name",
+                         (cid,) if cid is not None else ())
+
+    def add_camera(self, name, lat, lon):
+        return self.cameras(self._run("INSERT INTO cameras (name, lat, lon) VALUES (?,?,?)",
+                                      (name, lat, lon)).lastrowid)[0]
+
+    def delete_camera(self, cid):
+        """Its videos stay, without a camera."""
+        with self.lock, self.db:
+            self.db.execute("UPDATE jobs SET camera_id=NULL WHERE camera_id=?", (cid,))
+            return self.db.execute("DELETE FROM cameras WHERE id=?", (cid,)).rowcount > 0
+
+    def sightings(self):
+        """Tracks per label for each video that has a camera, oldest recording first (unknown time last)."""
+        return self._all("SELECT j.camera_id, j.id job_id, j.name video, j.recorded, i.label, COUNT(*) tracks "
+                         "FROM jobs j JOIN individuals i ON i.job_id = j.id WHERE j.camera_id IS NOT NULL "
+                         "GROUP BY j.id, i.label ORDER BY j.recorded IS NULL, j.recorded, j.id, i.label")
 
     def stats(self):
         count = lambda sql: {r["k"]: r["n"] for r in self._all(sql)}

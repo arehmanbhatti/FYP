@@ -678,9 +678,13 @@ the clips are replayed with every recording of the audio test set as sound track
   live. Data is in a local SQLite file (`data/app/`). There is no login: use it on localhost only.
 - `frontend/` (React, TailwindCSS, Chart.js): live alerts with filter and "seen", annotated video that
   jumps to the alert, tracks per species, upload and progress.
+- Camera map (Leaflet, OpenStreetMap tiles): add cameras by clicking the map, then set the camera and
+  recording time of each video. The map shows tracks per camera and, for one species, arrows between cameras
+  in order of recording time. An arrow means "the species was seen here, later there", not that the same
+  animal moved: individuals are not recognised between videos. There are no real camera locations yet.
 - Tests: `tests/` (fusion rules, API with a fake analyser).
-- Not done yet: Firebase Firestore and EmailJS (need project accounts), behaviour labels, migration
-  map and deployment.
+- Not done yet: Firebase Firestore and EmailJS (need project accounts), behaviour labels and
+  deployment.
 
 ## Species model v3: nilgai and its look-alikes
 
@@ -814,5 +818,5 @@ FYP/
 ## Tech stack (from project proposal)
 
 YOLOv11, OpenCV, ByteTrack, Python, FastAPI, React.js, TailwindCSS,
-Chart.js, Firebase Firestore, EmailJS, YAMNet, Librosa. Training on
+Chart.js, Firebase Firestore, EmailJS, YAMNet, Librosa, Leaflet. Training on
 Google Colab, deployment on Vercel + Render.

@@ -1,4 +1,5 @@
 """The API with a fake analyser (no models), in a temporary folder."""
+import sqlite3
 import sys
 import time
 from pathlib import Path
@@ -65,6 +66,36 @@ def test_rejects(client):
     assert client.post("/api/videos", files={"file": ("x.exe", b"ok")}).status_code == 415
     assert client.get("/api/videos/nope").status_code == 404
     assert client.post("/api/alerts/99/seen").status_code == 404
+
+
+def test_map(client):
+    cam = client.post("/api/cameras", json={"name": "North", "lat": 25.1, "lon": 67.2}).json()
+    jid = client.post("/api/videos", files={"file": ("a.mp4", b"ok")}).json()["id"]
+    finish(client, jid)
+    assert client.get("/api/map").json()["sightings"] == []        # no camera yet
+    place = {"camera_id": cam["id"], "recorded": "2026-12-01T18:30"}
+    assert client.post(f"/api/videos/{jid}/place", json=place).json()["recorded"] == "2026-12-01T18:30"
+    assert client.get("/api/map").json()["sightings"] == [
+        {"camera_id": cam["id"], "job_id": jid, "video": "a.mp4", "recorded": "2026-12-01T18:30",
+         "label": "person", "tracks": 1}]
+    assert client.post(f"/api/videos/{jid}/place", json={"camera_id": 99}).status_code == 404
+    assert client.post("/api/cameras", json={"name": "x", "lat": 91, "lon": 0}).status_code == 422
+    assert client.delete(f"/api/cameras/{cam['id']}").status_code == 200
+    assert client.get("/api/map").json() == {"cameras": [], "sightings": []}
+    assert client.get(f"/api/videos/{jid}").json()["camera_id"] is None
+
+
+def test_old_database_gets_new_columns(tmp_path):
+    db = sqlite3.connect(tmp_path / "app.db")
+    db.execute("CREATE TABLE jobs (id TEXT PRIMARY KEY, name TEXT, created TEXT, status TEXT, progress REAL, "
+               "error TEXT, summary TEXT)")
+    db.execute("INSERT INTO jobs VALUES ('old', 'a.mp4', '2026-12-01', 'done', 1.0, NULL, NULL)")
+    db.commit()
+    db.close()
+    for _ in range(2):      # the second start must not add them again
+        with TestClient(create_app(tmp_path, fake)) as c:
+            v = c.get("/api/videos/old").json()
+            assert v["name"] == "a.mp4" and v["camera_id"] is None and v["recorded"] is None
 
 
 def test_level_filter(client):
