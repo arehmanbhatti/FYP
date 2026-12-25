@@ -682,6 +682,7 @@ the clips are replayed with every recording of the audio test set as sound track
   same WiFi, accept the certificate warning, press "Start camera". The phone sends frames to the PC, the
   same detectors and tracking run on them, boxes appear on the phone and on the dashboard. No sound, no
   alerts, frames are not saved. Only this page is open to the network, and only with the key in the link.
+- The video view lists the sounds heard (danger, human, animal) with their time, next to what was seen.
 - **Simple mode is the default for now:** live camera, videos and tracks, without alerts and camera map. Nothing was
   removed; `set DASHBOARD_FULL=1` before starting brings both back.
 - Camera map (Leaflet, OpenStreetMap tiles): add cameras by clicking the map, then set the camera and

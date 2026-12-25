@@ -11,6 +11,7 @@ const BADGE = {
   MEDIUM: ['●', 'bg-[#fbb315] text-[#0b0b0b]'],
   LOW: ['○', 'bg-grid text-ink'],
 }
+const SOUND = { threat: '▲ danger sound', human: 'human sound', animal: 'animal sound' }
 const nice = (s) => (s || '').replaceAll('_', ' ')
 const when = (iso) => new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })
 
@@ -137,6 +138,15 @@ function VideoView({ id, seek, onClose, version, cameras, onSaved, onError, full
             {!v.tracks.length && <p className="text-sm text-ink2">Nothing detected.</p>}
             <ul className="divide-y divide-grid text-sm">{v.tracks.map((t, i) => <li key={i} className="py-2">
               {nice(t.label)}{' '}<button className="cursor-pointer text-ink2 underline" onClick={() => go(t.first_s)}>{t.first_s.toFixed(1)} to {t.last_s.toFixed(1)} s</button></li>)}</ul>
+          </>}
+          {v.status === 'done' && v.sounds && <>
+            <h3 className="mt-4 mb-1 text-sm font-medium">Heard in this video</h3>
+            {!v.sounds.length && <p className="text-sm text-ink2">No danger, human or animal sound.</p>}
+            <ul className="divide-y divide-grid text-sm">{v.sounds.map((s, i) => <li key={i} className="flex flex-wrap items-center gap-2 py-2">
+              <span className="font-medium">{s.sound}</span>
+              <span className={`rounded px-2 py-0.5 text-xs font-semibold ${s.kind === 'threat' ? 'bg-[#dc3c3d] text-white' : 'bg-grid text-ink'}`}>{SOUND[s.kind]}</span>
+              <span className="text-ink2">{Math.round(s.conf * 100)}%</span>
+              <button className="cursor-pointer text-ink2 underline" onClick={() => go(s.start_s)}>{s.start_s.toFixed(1)} to {s.end_s.toFixed(1)} s</button></li>)}</ul>
           </>}
         </div>
       </div>

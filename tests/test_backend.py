@@ -22,6 +22,8 @@ def fake(source, out, on_alert, on_progress, stop):
     on_progress(1.0, 0.5)
     on_alert(Alert(1.0, "HIGH", "HUMAN INTRUSION", "person", 0.8, "video", 1))
     (out / "input_annotated.mp4").write_bytes(b"0123456789")
+    (out / "input_audio.csv").write_text("start_s,end_s,kind,sound,conf,species,species_conf\n"
+                                         "8.16,10.56,threat,Chainsaw,0.772,,\n")
     return {"tracks": [{"track_id": 1, "kind": "person", "label": "person", "hits": 9, "first_s": 0.1, "last_s": 2}],
             "frames": 10, "seconds": 2.0, "detections": 9, "individuals": {"person": 1}, "events": []}
 
@@ -49,6 +51,7 @@ def test_upload_to_alert(client):
         events = [ws.receive_json()["event"] for _ in range(4)]
     assert "alert" in events and "job" in events
     assert v["status"] == "done" and v["alerts"][0]["level"] == "HIGH" and v["tracks"][0]["label"] == "person"
+    assert v["sounds"] == [{"start_s": 8.16, "end_s": 10.56, "kind": "threat", "sound": "Chainsaw", "conf": 0.772}]
     s = client.get("/api/stats").json()
     assert s["alerts_by_level"] == {"HIGH": 1} and s["unseen"] == 1
     assert client.post(f"/api/alerts/{v['alerts'][0]['id']}/seen").status_code == 200

@@ -2,7 +2,7 @@
 Week 3 - backend: upload a video, the pipeline analyses it, the dashboard gets alerts live.
 
   POST /api/videos              upload (multipart field "file") -> job
-  GET  /api/videos              all jobs            GET /api/videos/{id}   job + alerts + individuals
+  GET  /api/videos              all jobs            GET /api/videos/{id}   job + alerts + individuals + sounds
   GET  /api/videos/{id}/media   annotated video (H.264, with sound)
   GET  /api/alerts?level=HIGH   newest first        POST /api/alerts/{id}/seen
   GET  /api/stats               numbers for the charts
@@ -24,6 +24,7 @@ Usage:
 """
 
 import asyncio
+import csv
 import os
 import queue
 import shutil
@@ -138,6 +139,15 @@ def create_app(data_dir=ROOT / "data" / "app", analyse=None, live=None, phone=No
     app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                        allow_methods=["*"], allow_headers=["*"])
 
+    def sounds(jid):
+        """What the audio branch heard, from the pipeline's own log. None = not analysed yet."""
+        path = data_dir / "videos" / jid / "input_audio.csv"
+        if not path.exists():
+            return None
+        with open(path, newline="", encoding="utf-8") as fh:
+            return [{"start_s": float(r["start_s"]), "end_s": float(r["end_s"]), "kind": r["kind"],
+                     "sound": r["sound"], "conf": float(r["conf"])} for r in csv.DictReader(fh)]
+
     def get_job(jid):
         found = store.jobs(jid)
         if not found:
@@ -167,7 +177,8 @@ def create_app(data_dir=ROOT / "data" / "app", analyse=None, live=None, phone=No
 
     @app.get("/api/videos/{jid}")
     def video(jid: str):
-        return get_job(jid) | {"alerts": store.alerts(job_id=jid), "tracks": store.individuals(jid)}
+        return get_job(jid) | {"alerts": store.alerts(job_id=jid), "tracks": store.individuals(jid),
+                               "sounds": sounds(jid)}
 
     @app.get("/api/videos/{jid}/media")
     def media(jid: str):
