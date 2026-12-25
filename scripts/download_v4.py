@@ -65,9 +65,10 @@ def listing(tid, want, skip, extra, per_person):
     return out
 
 
-def ids_on_disk(key):
-    found = set()
-    for d in ("dataset", "dataset_v3", "dataset_v4", "negatives", "negatives_v3", "negatives_v4"):
+def known_ids(key, version, rows):
+    """Photos of older versions, and those of this one already in its manifest (a file alone may be from a stopped run)."""
+    found = {int(r["observation_id"]) for r in rows if r["file"].startswith(key + "_")}
+    for d in ["dataset", "negatives"] + [f"{k}_v{v}" for k in ("dataset", "negatives") for v in range(3, version)]:
         if (ROOT / d / key).exists():
             found |= dm.existing_ids(ROOT / d / key)
     return found
@@ -144,7 +145,7 @@ def main():
             if need <= 0:
                 continue
             tid = tid or dm.taxon_id(key.replace("_", " "))
-            skip, people = ids_on_disk(key), Counter()
+            skip, people = known_ids(key, 4, rows), Counter()
             obs = listing(tid, need, skip, ALIVE, people)
             alive = len(obs)
             if alive < need:

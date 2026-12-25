@@ -25,13 +25,14 @@ from evaluate_v2 import IMGSZ, THRESHOLDS, neg_group, totals
 from evaluate_v3 import PIPELINE_CONF, V3, clip_frames
 
 ROOT = e2.ROOT
-V4 = ROOT / "data" / "yolo_dataset_v4"
+NEW_SETS = [ROOT / "data" / "yolo_dataset_v4"]          # evaluate_v5.py sets its own, also the three below
 OUT = ROOT / "data" / "results" / "v4_evaluation.md"
 MODELS = {v: ROOT / "runs" / f"species_{v}" / "weights" / "best.pt" for v in ("v3", "v4")}
+CONF = PIPELINE_CONF
 
 
-def gt(files, root, split):
-    return {f.stem: load_gt(root / "labels" / split / f"{f.stem}.txt") for f in files}
+def gt(files):
+    return {f.stem: load_gt(f.parents[2] / "labels" / f.parent.name / f"{f.stem}.txt") for f in files}
 
 
 def test_groups(root):
@@ -50,11 +51,13 @@ def main():
     old = sorted((e2.DATA / "images" / "test").glob("*.jpg"))
     pos, neg = [f for f in old if not f.stem.startswith("neg_")], [f for f in old if f.stem.startswith("neg_")]
     val = sorted((e2.DATA / "images" / "val").glob("*.jpg"))
-    gt_val, gt_pos = gt(val, e2.DATA, "val"), gt(pos, e2.DATA, "test")
-    new, nilgai = test_groups(V4), test_groups(V3)
+    gt_val, gt_pos = gt(val), gt(pos)
+    nilgai, new = test_groups(V3), {}
+    for root in NEW_SETS:
+        new |= test_groups(root)
     clips = clip_frames()
 
-    lines = ["## Species model v3 vs v4\n", "### A. v2 test split\n",
+    lines = [f"## Species model {' vs '.join(MODELS)}\n", "### A. v2 test split\n",
              f"{len(pos)} animal photos, {len(neg)} negatives. Same split for both models.\n",
              "| Model | conf | mAP@50 | mAP@50-95 | precision | recall | false alarm on negatives |",
              "|---|---|---|---|---|---|---|"]
@@ -68,7 +71,7 @@ def main():
         pv, pp, pn = (e2.predict(model, x) for x in (val, pos, neg))
         f1 = {t: prf(*(sum(d.values()) for d in totals(pv, gt_val, t)))[2] for t in THRESHOLDS}
         best[name] = max(f1, key=f1.get)
-        for t in dict.fromkeys((PIPELINE_CONF, best[name])):
+        for t in dict.fromkeys((CONF, best[name])):
             tp, fp, fn = totals(pp, gt_pos, t)
             p, r, _ = prf(sum(tp.values()), sum(fp.values()), sum(fn.values()))
             lines.append(f"| {name} | {t:.2f} | {m.box.map50:.3f} | {m.box.map:.3f} | {p:.2f} | {r:.2f} | "
@@ -79,27 +82,28 @@ def main():
             neg_rows[name, t] = {g: f"{hit[g]} / {n[g]}" for g in n}
         for g, files in new.items():
             preds = e2.predict(model, files)
-            for t in (PIPELINE_CONF, best[name]):
+            for t in (CONF, best[name]):
                 if g.startswith("neg "):
                     b_neg[g, name, t] = f"{alarms(preds, t)} / {alarms(preds, t, cid['wild_boar'])} of {len(files)}"
                 else:
-                    tp, fp, fn = totals(preds, gt(files, V4, "test"), t)
+                    tp, fp, fn = totals(preds, gt(files), t)
                     p, r, _ = prf(sum(tp.values()), sum(fp.values()), sum(fn.values()))
                     b_sp[g, name, t] = f"{p:.2f} / {r:.2f}"
         for g, files in nilgai.items():
             preds = e2.predict(model, files)
-            for t in (PIPELINE_CONF, best[name]):
+            for t in (CONF, best[name]):
                 other = sum(any(c != cid["nilgai"] and s >= t for c, s, _ in x) for x in preds.values())
                 c_rows[g, name, t] = f"{alarms(preds, t, cid['nilgai'])} / {other} of {len(files)}"
         for clip, frames in clips.items():
             found = [[(names[int(b.cls[0])], float(b.conf[0])) for b in
-                      model.predict(fr, conf=PIPELINE_CONF, imgsz=IMGSZ, verbose=False)[0].boxes] for fr in frames]
-            for t in (PIPELINE_CONF, best[name]):
+                      model.predict(fr, conf=min(CONF, best[name]), imgsz=IMGSZ, verbose=False)[0].boxes]
+                     for fr in frames]
+            for t in (CONF, best[name]):
                 got = [{sp for sp, c in x if c >= t} for x in found]
                 d_rows[clip, name, t] = (f"{sum(EXPECT[clip] in g for g in got)} / "
                                          f"{sum(bool(g - {EXPECT[clip]}) for g in got)} of {len(frames)}")
 
-    runs = [(m, t) for m in MODELS for t in dict.fromkeys((PIPELINE_CONF, best[m]))]
+    runs = [(m, t) for m in MODELS for t in dict.fromkeys((CONF, best[m]))]
     head = lambda first: [f"| {first} | " + " | ".join(f"{m} @ {t:.2f}" for m, t in runs) + " |",
                           "|---|" + "---|" * len(runs)]
     row = lambda first, cell: f"| {first} | " + " | ".join(cell(r) for r in runs) + " |"
