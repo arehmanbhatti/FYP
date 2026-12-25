@@ -2,7 +2,7 @@
 What is behind a result: for each track its votes, confidence, the times it was in view and a photo of it.
 
 Everything comes from the files the pipeline leaves in the video's folder (input_tracks.csv,
-input_detections.csv, input_audio.csv and the video itself). A missing file gives less detail, not an error.
+input_detections.csv, input_behaviour.csv, input_audio.csv and the video itself). A missing file gives less detail, not an error.
 """
 
 import csv
@@ -40,7 +40,8 @@ def _by_track(folder):
 
 
 def details(folder):
-    """{track id: {"share", "votes", "conf_max", "conf_mean", "spans"}}"""
+    """{track id: {"share", "votes", "conf_max", "conf_mean", "spans", "behaviour"}}
+    behaviour: [[start, end, "moving" | "still"]], only the times in view; absent for videos analysed before it existed."""
     out = {}
     for r in rows(folder / "input_tracks.csv"):
         votes = [v.rsplit("=", 1) for v in r["votes"].split("; ") if v]
@@ -55,6 +56,12 @@ def details(folder):
             else:
                 spans.append([t, t])
         out.setdefault(tid, {}).update(conf_max=max(conf), conf_mean=round(sum(conf) / len(conf), 3), spans=spans)
+    for r in rows(folder / "input_behaviour.csv"):
+        t = out.get(int(r["track_id"]), {})
+        for a, b in t.get("spans", []):
+            a, b = max(a, float(r["start_s"])), min(b, float(r["end_s"]))
+            if b > a:
+                t.setdefault("behaviour", []).append([a, b, r["state"]])
     return out
 
 

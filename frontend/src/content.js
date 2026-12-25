@@ -49,7 +49,7 @@ export const STEPS = [
   { id: 'track', title: 'Tracking', tool: 'ByteTrack', short: 'Is it the same animal as before?',
     what: 'Boxes in following frames are joined into one track with a number, such as #3. All frames of a track vote on its name.',
     why: 'One bad frame cannot change the name. On our test clips, name changes on the same animal fell from 163 to 6.',
-    detail: ['A track counts only after 5 detections', 'A track survives 3 seconds without being seen', '"Unknown animal" votes count half'] },
+    detail: ['A track counts only after 5 detections', 'A track survives 3 seconds without being seen', '"Unknown animal" votes count half', 'Moving or in place is measured too, after taking off the motion of the camera'] },
   { id: 'sound', title: 'Sound analysis', tool: 'YAMNet', short: 'What can be heard?',
     what: 'The sound track is cut into pieces of about one second. YAMNet knows 521 kinds of sound, which we group into danger, human, animal and background.',
     why: 'A chainsaw or an engine can be heard long before anyone is in the picture.',
@@ -87,7 +87,7 @@ export const OBJECTIVES = [
   ['Work by day and by night', 'part', 'The model was trained mostly with artificial night pictures. It has not been measured on real infrared recordings, and the night test clips are weak.'],
   ['Run in the cloud at no cost', 'later', 'Runs on one PC. Moving it online is planned as the last step.'],
 ]
-export const LATER = ['Behaviour labels (grazing, resting, alert): no labelled data yet', 'Email notifications', 'Cloud database instead of the local one', 'Checking the training boxes by hand']
+export const LATER = ['Finer behaviour labels (grazing, resting, alert): only moving and in place are told apart, there is no labelled data for more', 'Email notifications', 'Cloud database instead of the local one', 'Checking the training boxes by hand']
 
 export const STACK = [
   ['Detection', 'YOLOv11, OpenCV', 'YOLO11n, YOLO-World and MegaDetector, OpenCV', 'as'],

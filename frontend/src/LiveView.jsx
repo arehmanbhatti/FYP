@@ -31,7 +31,7 @@ export default function LiveView({ live }) {
         <h3 className="font-medium">In view now</h3>
         {!live.found.length && <p className="mt-1 text-sm text-ink2">Nothing detected.</p>}
         <ul className="mt-1 divide-y divide-grid">{live.found.map((f) =>
-          <li key={f.id} className="flex justify-between py-2"><Label label={f.label} /><span className="font-mono text-sm text-ink2" aria-label={`${nice(f.label)} confidence`}>{pct(f.conf)}</span></li>)}</ul>
+          <li key={f.id} className="flex justify-between py-2"><span className="flex items-baseline gap-2"><Label label={f.label} />{f.state && <span className="text-sm text-ink2">{f.state === 'moving' ? 'moving' : 'in place'}</span>}</span><span className="font-mono text-sm text-ink2" aria-label={`${nice(f.label)} confidence`}>{pct(f.conf)}</span></li>)}</ul>
         <p className="mt-4 text-sm text-ink2">{live.fps} pictures per second</p>
       </div>
     </div>

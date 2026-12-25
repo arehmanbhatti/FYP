@@ -70,6 +70,25 @@ function Timeline({ v, now, onSeek }) {
   )
 }
 
+const spent = (t, state) => (t.behaviour ?? []).filter((b) => b[2] === state).reduce((n, [a, b]) => n + b - a, 0)
+const neverMoved = (t) => t.label === 'unknown_animal' && spent(t, 'still') >= 3 && !spent(t, 'moving')
+
+// Moving or staying in place, second by second. Videos analysed before this existed have no data and show nothing.
+function Behaviour({ t, onSeek }) {
+  const moving = spent(t, 'moving'), still = spent(t, 'still'), size = t.last_s - t.first_s
+  if (moving + still < 0.5 || size <= 0) return null
+  const x = (s) => `${(100 * (s - t.first_s)) / size}%`
+  return (
+    <div className="mt-2">
+      <p>{[moving > 0 && `Moving for ${clock(moving)}`, still > 0 && `${moving > 0 ? 'in' : 'In'} place for ${clock(still)}`].filter(Boolean).join(', ')}</p>
+      <div className="relative mt-1 h-3 rounded-sm bg-raised">{t.behaviour.map(([a, b, s]) => { const title = `${s === 'moving' ? 'Moving' : 'In place'}, ${clock(a)} to ${clock(b)}`
+        return <button key={a} type="button" title={title} aria-label={`Play ${title}`} onClick={() => onSeek(a)} style={{ left: x(a), width: x(t.first_s + b - a) }}
+          className={`absolute rounded-sm hover:opacity-80 ${kindClass(kindOf(t.label))} ${s === 'moving' ? 'inset-y-0' : 'top-[5px] h-0.5'}`} /> })}</div>
+      {neverMoved(t) && <p className="mt-1 text-xs text-ink2">It never moved. It may be an object, such as a stone or a leaf.</p>}
+    </div>
+  )
+}
+
 function Track({ t, jid, onSeek }) {
   const [broken, setBroken] = useState(false)
   return (
@@ -84,6 +103,7 @@ function Track({ t, jid, onSeek }) {
         {t.votes?.length > 1 && <div className="mt-2 space-y-1">{t.votes.map((x) => <div key={x.label} className="grid grid-cols-[1fr_5rem_2.5rem] items-center gap-2 text-xs">
           <span className="truncate">{nice(x.label)}</span><Meter value={x.share} label={`${pct(x.share)} of the votes for ${nice(x.label)}`} className={kindClass(kindOf(x.label))} /><span className="text-right font-mono">{pct(x.share)}</span></div>)}</div>}
         {t.votes?.length === 1 && <p className="text-ink2">Every detection gave the same name</p>}
+        <Behaviour t={t} onSeek={onSeek} />
       </div>
     </li>
   )
@@ -136,7 +156,7 @@ export default function VideoDetail({ id, t: startAt }) {
 
       <Card title="Timeline" note="Who was in view and what was heard, second by second. Click anywhere to jump there."><Timeline v={v} now={now} onSeek={go} /></Card>
 
-      <Card title="Everyone in this video" note="One card per track, with its clearest moment and how its detections voted on the name."
+      <Card title="Everyone in this video" note="One card per track: its clearest moment, how its detections voted on the name, and when it was moving (thick bar) or in place (thin line)."
         right={<Hint label="Model is sure"><b>Sure:</b> at least 80% of the votes and a best confidence of 70%. <b>Unsure:</b> under 60% of the votes, best confidence under 45%, or fewer than 8 detections. This is how sure the model was, not how often it is right.</Hint>}>
         {v.tracks.length ? <ul className="grid gap-4 lg:grid-cols-2">{v.tracks.map((t) => <Track key={t.track_id} t={t} jid={id} onSeek={go} />)}</ul>
           : <Empty title="Nobody was found">No animal or person was seen in at least 5 analysed frames.</Empty>}

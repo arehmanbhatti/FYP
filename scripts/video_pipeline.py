@@ -34,6 +34,7 @@ Outputs in data/results/pipeline/:
   <video>_alerts.csv      with tracking: the fusion layer's alerts (level, type, source, sound);
                           without: one alert per label per COOLDOWN_SEC of video
   <video>_tracks.csv      with tracking: one row per track (id, label, vote share, first / last seen)
+  <video>_behaviour.csv   with tracking: when each track was moving or still (behaviour.py)
   <video>_audio.csv       timed audio events (threat / human / animal)
 
 process() is the same pipeline as a function, for the backend (Week 3).
@@ -54,6 +55,7 @@ import av
 import cv2
 from ultralytics import YOLO
 
+from behaviour import Motion, spans
 from fusion import Alert, FusionEngine
 from tracking import MultiTracker
 
@@ -306,7 +308,7 @@ def process(source, out, models, conf=SPECIES_CONF, every=3, imgsz=320, track=Tr
     alert_log.writerow(["timestamp", "video_time_s", "level", "type", "label", "conf", "source", "sound",
                         "track_id", "update"])
     tracker = MultiTracker(updates_per_sec=fps / every) if track else None
-    engine = FusionEngine()
+    engine, motion = FusionEngine(), Motion()
     alerts, last_alert, recent, found, idx, n_det, t = [], {}, [], [], 0, 0, 0.0
 
     def raise_alerts(new):
@@ -341,8 +343,9 @@ def process(source, out, models, conf=SPECIES_CONF, every=3, imgsz=320, track=Tr
                             raise_alerts([Alert(t, "HIGH" if is_person else "LOW",
                                                 "HUMAN INTRUSION" if is_person else "WILDLIFE", label, c, "video")])
                 else:
-                    found = []
-                    for st, c, box in tracker.update(raw, t):
+                    found, tracked = [], tracker.update(raw, t)
+                    motion.update(frame, t, {st.tid: box for st, _, box in tracked})
+                    for st, c, box in tracked:
                         found.append((st.label, c, box, st.is_person, st.tid))
                         det_log.writerow([now, f"{t:.2f}", idx, st.label, f"{c:.3f}", *box, st.tid, st.label])
                         n_det += 1
@@ -383,6 +386,12 @@ def process(source, out, models, conf=SPECIES_CONF, every=3, imgsz=320, track=Tr
                 if st.confirmed:
                     tracks.append({"track_id": st.tid, "kind": row[1], "label": st.label, "hits": st.hits,
                                    "first_s": round(st.first_t, 2), "last_s": round(st.last_t, 2)})
+        with open(out / f"{stem}_behaviour.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["track_id", "start_s", "end_s", "state"])
+            for tr in tracks:
+                w.writerows([tr["track_id"], f"{a:.2f}", f"{b:.2f}", s] for a, b, s in
+                            spans(motion.log.get(tr["track_id"], [])))
     return {"stem": stem, "frames": idx, "detections": n_det, "seconds": round(t, 2), "alerts": alerts,
             "tracks": tracks, "individuals": tracker.summary() if tracker else {}, "events": events,
             "annotated": str(out / f"{stem}_annotated.mp4")}

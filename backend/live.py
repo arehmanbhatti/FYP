@@ -37,11 +37,16 @@ class Detector:
         return self.vp.detect(m["species"], m["person"], frame, self.vp.SPECIES_CONF, 320, m["generic"], m["check"])
 
 
+def state(speed):
+    from behaviour import MOVING
+    return None if speed is None else "moving" if speed >= MOVING else "still"
+
+
 class Live:
     def __init__(self, load=Detector):
         self.load, self.detect, self.error = load, None, ""
         self.lock = threading.Lock()
-        self.session, self.tracker, self.last, self.found, self.frame = None, None, 0.0, [], None
+        self.session, self.tracker, self.motion, self.last, self.found, self.frame = None, None, None, 0.0, [], None
         self.fps = 0.0
 
     def start(self):
@@ -66,13 +71,18 @@ class Live:
             if session != self.session:
                 if self.active():
                     raise HTTPException(409, "Another phone is connected")
+                from behaviour import Motion
                 from tracking import MultiTracker
                 self.session, self.tracker = session, MultiTracker(updates_per_sec=5)
+                self.motion = Motion()
             frame = cv2.imdecode(np.frombuffer(jpeg, np.uint8), cv2.IMREAD_COLOR)
             if frame is None:
                 raise HTTPException(400, "not an image")
             tracks = self.tracker.update(self.detect(frame), now)
-            self.found = [{"label": st.label, "conf": round(c, 2), "box": [int(v) for v in box], "id": st.tid}
+            speed = self.motion.update(frame, now, {st.tid: box for st, _, box in tracks})
+            self.motion.log.clear()     # only needed for videos
+            self.found = [{"label": st.label, "conf": round(c, 2), "box": [int(v) for v in box], "id": st.tid,
+                           "state": state(speed.get(st.tid))}
                           for st, c, box in tracks]
             from video_pipeline import draw
             h, w = frame.shape[:2]

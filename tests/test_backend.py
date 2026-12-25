@@ -72,6 +72,7 @@ def test_evidence_and_delete(tmp_path):
             "timestamp,video_time_s,frame,label,conf,x1,y1,x2,y2,track_id,track_label\n"
             "x,0.0,0,nilgai,0.5,10,10,60,60,2,nilgai\nx,0.5,3,nilgai,0.9,20,10,70,60,2,nilgai\n"
             "x,3.0,6,nilgai,0.7,20,10,70,60,2,nilgai\n")
+        (out / "input_behaviour.csv").write_text("track_id,start_s,end_s,state\n2,0.20,3.00,moving\n")
         res["tracks"].append({"track_id": 2, "kind": "animal", "label": "nilgai", "hits": 6, "first_s": 0, "last_s": 3})
         return res
 
@@ -84,6 +85,7 @@ def test_evidence_and_delete(tmp_path):
         jid = c.post("/api/videos", files={"file": ("a.avi", clip.read_bytes())}).json()["id"]
         t = next(t for t in finish(c, jid)["tracks"] if t["track_id"] == 2)
         assert t["conf_max"] == 0.9 and t["spans"] == [[0.0, 0.5], [3.0, 3.0]]
+        assert t["behaviour"] == [[0.2, 0.5, "moving"]]       # out of view in between, so not counted
         assert t["votes"] == [{"label": "nilgai", "share": 0.75}, {"label": "unknown_animal", "share": 0.25}]
         assert c.get(f"/api/videos/{jid}/poster.jpg").content[:2] == b"\xff\xd8"
         crop = cv2.imdecode(np.frombuffer(c.get(f"/api/videos/{jid}/tracks/2.jpg").content, np.uint8), 1)

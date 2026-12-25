@@ -869,6 +869,26 @@ it sees as a dog, more surely than the species model is of its name, becomes unk
 It does remove the black dog, but it takes one jackal in ten, and jackal is already a weak species. For wild_boar only,
 gain and loss are about equal. A dog class in the next training would be the proper fix.
 
+## Behaviour: moving or in place
+
+`scripts/behaviour.py` tells for every track, in videos and live, when it was moving and when it stayed in place. The
+camera's own motion is measured on the background and taken off, so a leopard kept in the middle by a turning camera
+counts as moving. No training is involved. Where the background cannot be followed there is no answer.
+
+Checked with `scripts/behaviour_eval.py` against time spans judged by eye on 12 clips. The limit (0.15 body sizes per
+second) was chosen on 4 of them:
+
+| Analysed frames judged right | moving | in place |
+|---|---|---|
+| 4 tuning clips | 243 / 243 | 615 / 691 |
+| 8 other clips | 362 / 392 (92%) | 356 / 359 (99%) |
+
+Limits: unclear moments were left out of the test, one person judged the clips, and the second sign of movement (the
+sides of the box) was added after a first look at all clips, so the numbers are a little optimistic. The first half
+second of a track has no answer. "In place" covers standing, lying, eating and looking around: these are not told apart,
+there is no labelled data. An unknown animal that never moved for 3 seconds or more is marked in the dashboard as a
+possible object; in the clips that was a stone and a leaf, but a resting animal gets the same note.
+
 ## Setup on a new machine
 
 Large files are not in git (venv, photos, videos, weights). Rebuild them:
