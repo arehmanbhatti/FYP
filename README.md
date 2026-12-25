@@ -767,6 +767,28 @@ In the full pipeline on the 14 test clips (`scripts/compare_v4_pipeline.py`,
   Coyotes (11 of 21) and peccaries (8 of 9) are the worst. Neither lives in Pakistan.
 - Test boxes are automatic, not hand-checked, and some groups are small.
 
+## Species model v5: tried, not in use
+
+v5 is v4 fine-tuned for 50 more epochs with 1,650 new photos (`scripts/download_v5.py`,
+`scripts/build_yolo_dataset_v5.py`): mugger, leopard, elk, and people in dark clothes. It is a trade and not clearly
+better, so **v4 stays the default**. The weights are kept in `runs/species_v5/`.
+
+| `scripts/evaluate_v5.py`, `scripts/compare_v5_pipeline.py`, both at conf 0.40 | v4 | v5 |
+|---|---|---|
+| mAP@50, v2 test split | **0.828** | 0.817 |
+| false alarms on 248 negatives | **28** | 39 |
+| mugger recall, old / new test photos | 0.74 / 0.70 | **0.88 / 0.75** |
+| leopard recall, old / new | 0.88 / 0.70 | **0.92 / 0.80** |
+| wild boar precision, old / new | **0.93 / 0.84** | 0.83 / 0.80 |
+| chinkara recall, old / new | **0.70 / 0.71** | 0.66 / 0.64 |
+| test clips with the expected animal | **6 of 10** | 5 of 10 |
+| tracks of a wrong species in the clips | 7 | **4** |
+
+v5 no longer calls the elk nilgai, but loses the boar of boar_berlin. The hiking clip keeps its two false boar tracks,
+and wrong single frames there rise from 26 to 35 of 50: photos of people in cities and snow did not help in a forest.
+
+`python scripts/training_view.py` opens a page that explains the training and follows a running one live.
+
 ## Setup on a new machine
 
 Large files are not in git (venv, photos, videos, weights). Rebuild them:
