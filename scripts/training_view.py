@@ -7,7 +7,6 @@ A local page that shows what training is and how the running one is going (http:
 
 Only reads files the training writes (runs/<name>/results.csv, data/train_<v>.log). The example predictions are made
 once, on the processor, and kept in data/results/training_view.json, so a running training is not disturbed.
-The page is in Roman Urdu because it is an explanation for the project's owner.
 
 Usage:
     python scripts/training_view.py                    # newest run
