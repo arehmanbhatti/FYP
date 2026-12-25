@@ -833,6 +833,26 @@ in `runs/species_v7/`). v4 never saw photos from this library, so part of the ca
 
 `python scripts/training_view.py --job v7` shows the training round by round at http://localhost:8050.
 
+### A person check before the species name (in use)
+
+Three trainings did not stop hikers in dark clothes from being called wild boar, so the pipeline now checks instead.
+When the species model names something, MegaDetector (animal / person / vehicle, made for camera traps) looks at the
+same frame. A box on which it sees a person, more surely than an animal, becomes a person. Without its weights in
+`models/` the pipeline runs as before and says so.
+
+The rule was chosen on the 1,708 validation photos (`scripts/guard_cache.py photos`): it removes 1 of 701 right boxes
+of v4. Asking MegaDetector to confirm an animal as well would have lost 28 or more right mugger boxes, so it does not.
+
+| `scripts/compare_guard.py`, 14 clips | v4 | v4 + check | v7 | v7 + check |
+|---|---|---|---|---|
+| Clips where the expected species is found | 6 / 10 | 6 / 10 | 5 / 10 | 5 / 10 |
+| Tracks with a wrong species | 7 | 6 | 7 | 6 |
+| Hiking clip, false boar tracks | 2 | 1 | 4 | 3 |
+
+The false boar that remains in the hiking clip with v4 is the hikers' black dog, not a person. The only clip that
+changes is that one, so the gain is shown on one video. Cost: about 34 ms on the frames that need it (43% of the
+analysed frames in these clips), on top of about 60 ms.
+
 ## Setup on a new machine
 
 Large files are not in git (venv, photos, videos, weights). Rebuild them:
@@ -846,6 +866,7 @@ venv\Scripts\python.exe scripts\restore_dataset.py       (the exact 480 Day 2 ph
 venv\Scripts\python.exe scripts\download_videos.py       (the 14 test clips)
 venv\Scripts\python.exe scripts\build_yolo_dataset.py
 venv\Scripts\python.exe scripts\train.py                 (about 15 min on a GTX 1660 Super)
+curl -L --create-dirs -o models\md_v1000.0.0-larch.pt https://github.com/agentmorris/MegaDetector/releases/download/v1000.0/md_v1000.0.0-larch.pt
 ```
 
 Do not use `download_dataset.py` to restore: it samples photos at random, so the files would not

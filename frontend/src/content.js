@@ -42,10 +42,10 @@ export const STEPS = [
     what: 'An uploaded video is split into single pictures (frames) and a sound track. A phone sends its pictures over the local WiFi.',
     why: 'Pictures and sound are analysed separately, because each one catches things the other cannot.',
     detail: ['Videos: MP4, WebM, MOV, AVI, MKV up to 500 MB', 'Every 3rd frame is analysed, the frames between reuse the result', 'The phone camera sends pictures only, no sound'] },
-  { id: 'detect', title: 'Three detectors', tool: 'YOLO11, YOLO-World', short: 'What is in this picture?',
-    what: 'Three models look at every analysed frame. The first knows our 8 species, the second only looks for people, the third finds any other animal.',
-    why: 'Without the third one, an elk would be forced into one of the 8 names. Now most such animals are reported as "unknown animal".',
-    detail: ['Species model: YOLO11n, trained by us, at least 40% confidence', 'Person model: YOLO11n (COCO), at least 40%', 'Any animal: YOLO-World, at least 35%, only where the others found nothing'] },
+  { id: 'detect', title: 'Finding animals', tool: 'YOLO11, YOLO-World, MegaDetector', short: 'What is in this picture?',
+    what: 'Three models look at every analysed frame. The first knows our 8 species, the second only looks for people, the third finds any other animal. When the first names an animal, a fourth model checks that it is not a person.',
+    why: 'Without the third one, an elk would be forced into one of the 8 names. Now most such animals are reported as "unknown animal". And without the check, hikers in dark clothes were called wild boar.',
+    detail: ['Species model: YOLO11n, trained by us, at least 40% confidence', 'Person model: YOLO11n (COCO), at least 40%', 'Any animal: YOLO-World, at least 35%, only where the others found nothing', 'Person check: MegaDetector, only on frames where a species was named'] },
   { id: 'track', title: 'Tracking', tool: 'ByteTrack', short: 'Is it the same animal as before?',
     what: 'Boxes in following frames are joined into one track with a number, such as #3. All frames of a track vote on its name.',
     why: 'One bad frame cannot change the name. On our test clips, name changes on the same animal fell from 163 to 6.',
@@ -90,7 +90,7 @@ export const OBJECTIVES = [
 export const LATER = ['Behaviour labels (grazing, resting, alert): no labelled data yet', 'Email notifications', 'Cloud database instead of the local one', 'Checking the training boxes by hand']
 
 export const STACK = [
-  ['Detection', 'YOLOv11, OpenCV', 'YOLO11n and YOLO-World, OpenCV', 'as'],
+  ['Detection', 'YOLOv11, OpenCV', 'YOLO11n, YOLO-World and MegaDetector, OpenCV', 'as'],
   ['Tracking', 'ByteTrack', 'ByteTrack with voting per track', 'as'],
   ['Sound', 'YAMNet, Librosa', 'YAMNet, own classifier, PyAV for reading sound', 'changed'],
   ['Training', 'Google Colab', 'Own PC with a GTX 1660', 'changed'],
@@ -105,6 +105,6 @@ export const LIMITS = [
   ['Test boxes were not checked by hand', 'The boxes in the test photos were drawn by two other models. The scores can be a little too good or too bad.'],
   ['Photos are easier than the field', 'Most photos are clear daytime shots from iNaturalist. Real camera traps are darker, further away and often blurred.'],
   ['Night is weak', 'Most night pictures in the training are artificial. On our two wild boar night and dusk clips the boar is found in only one.'],
-  ['Only 8 species', 'Every other animal should come out as "unknown animal", but sometimes gets one of the 8 names. An elk in our test clip is still called nilgai, and in the hiking clip people in dark clothes are sometimes called wild boar.'],
+  ['Only 8 species', 'Every other animal should come out as "unknown animal", but sometimes gets one of the 8 names. An elk in our test clip is still called nilgai, and in the hiking clip a black dog is called wild boar.'],
   ['Tracks are not individuals', 'An animal that leaves and returns is counted twice.'],
 ]

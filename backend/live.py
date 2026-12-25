@@ -34,7 +34,7 @@ class Detector:
 
     def __call__(self, frame):
         m = self.models
-        return self.vp.detect(m["species"], m["person"], frame, self.vp.SPECIES_CONF, 320, m["generic"])
+        return self.vp.detect(m["species"], m["person"], frame, self.vp.SPECIES_CONF, 320, m["generic"], m["check"])
 
 
 class Live:
