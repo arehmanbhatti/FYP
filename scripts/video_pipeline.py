@@ -56,7 +56,8 @@ from tracking import MultiTracker
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "results" / "pipeline"
-SPECIES_MODEL = ROOT / "runs" / "species_v3" / "weights" / "best.pt"
+SPECIES_MODEL = ROOT / "runs" / "species_v4" / "weights" / "best.pt"
+SPECIES_CONF = 0.40   # best F1 of v4 on the validation split (scripts/evaluate_v4.py)
 PERSON_MODEL = "yolo11n.pt"  # COCO, class 0 = person
 COOLDOWN_SEC = 10
 BANNER_SEC = 3  # an alert stays on screen this long in the annotated video
@@ -103,18 +104,19 @@ def load_generic():
 
 
 def detect(species_model, person_model, frame, conf, species_imgsz, generic_model=None):
-    """Return [(label, conf, (x1, y1, x2, y2), is_person), ...] for one frame."""
+    """Return [(label, conf, (x1, y1, x2, y2), is_person), ...] for one frame.
+    conf is for the species model only, the other two detectors have their own."""
     species, persons = [], []
     r = species_model.predict(frame, conf=conf, imgsz=species_imgsz, verbose=False)[0]
     for b in r.boxes:
         species.append((species_model.names[int(b.cls[0])], float(b.conf[0]),
                         tuple(int(v) for v in b.xyxy[0].tolist()), False))
-    r = person_model.predict(frame, conf=max(conf, PERSON_CONF), classes=[0], verbose=False)[0]
+    r = person_model.predict(frame, conf=PERSON_CONF, classes=[0], verbose=False)[0]
     for b in r.boxes:
         persons.append(("person", float(b.conf[0]), tuple(int(v) for v in b.xyxy[0].tolist()), True))
     found = resolve(species, persons)
     if generic_model is not None:
-        r = generic_model.predict(frame, conf=max(conf, UNKNOWN_CONF), verbose=False)[0]
+        r = generic_model.predict(frame, conf=UNKNOWN_CONF, verbose=False)[0]
         for b in r.boxes:
             box = tuple(int(v) for v in b.xyxy[0].tolist())
             if all(overlap(box, f[2]) < 0.3 for f in found):
@@ -210,7 +212,7 @@ def load_models(species_model=SPECIES_MODEL, unknown=True, audio=True):
             "generic": load_generic() if unknown else None, "audio": branch}
 
 
-def process(source, out, models, conf=0.3, every=3, imgsz=320, track=True, show=False,
+def process(source, out, models, conf=SPECIES_CONF, every=3, imgsz=320, track=True, show=False,
             on_alert=None, on_progress=None, stop=None, banner=True):
     """Run the pipeline on a file or webcam index. Returns a summary dict.
     banner=False leaves the alert texts out of the annotated video.
@@ -350,7 +352,7 @@ def main():
     parser.add_argument("--source", required=True, help="video file, or a webcam index such as 0")
     parser.add_argument("--species-model", default=str(SPECIES_MODEL))
     parser.add_argument("--species-imgsz", type=int, default=320, help="size the species model was trained at")
-    parser.add_argument("--conf", type=float, default=0.3)
+    parser.add_argument("--conf", type=float, default=SPECIES_CONF, help="species model only")
     parser.add_argument("--every", type=int, default=3, help="run detection every N frames, reuse boxes between")
     parser.add_argument("--show", action="store_true", help="show a live window (press q to stop)")
     parser.add_argument("--no-unknown", action="store_true", help="skip the unknown-animal detector")

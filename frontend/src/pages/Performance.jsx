@@ -5,9 +5,7 @@ import { list, nice, pct } from '../format.js'
 import { Card, Hint, Meter, Page, Stat, Stats, Table, Td } from '../ui.jsx'
 
 const names = Object.keys(model.species)
-const now = model.models.find((m) => m.model === 'v3' && m.conf === model.conf), before = model.models.find((m) => m.model === 'v2' && m.conf === model.conf)
-const outOf = (s) => +s.split('/')[1]
-const NEG = model.negatives.reduce((n, r) => n + outOf(r.v3), 0)
+const now = model.versions.at(-1), NEG = now.negatives
 
 function Confusion() {
   const { labels, rows } = model.confusion, heads = [...labels.map(nice), 'Missed']
@@ -36,7 +34,7 @@ export default function Performance() {
         <Stat label="False alarms" value={pct(now.false_alarms / NEG)} help={`${now.false_alarms} of ${NEG} photos without our species`} />
       </Stats>
 
-      <Card title="Species by species" note={`Weakest: ${list(rank.slice(0, 2).map((k) => nice(k).toLowerCase()))}, where nearly half are missed. Strongest: ${list(rank.slice(-2).map((k) => nice(k).toLowerCase()))}.`}
+      <Card title="Species by species" note={`Weakest: ${list(rank.slice(0, 2).map((k) => nice(k).toLowerCase()))}, where about a third are missed. Strongest: ${list(rank.slice(-2).map((k) => nice(k).toLowerCase()))}.`}
         right={<Hint label="Precision and recall"><b>Precision:</b> when the model gives this name, how often it is right, in photos of our species. <b>Recall:</b> of all animals of this species in the photos, how many it finds.</Hint>}>
         <Bars percent max={1} label="Precision and recall per species" labels={rank.toReversed().map(nice)} series={[
           { name: 'Precision', color: '--series2', values: rank.toReversed().map((k) => model.species[k].precision) }, { name: 'Recall', color: '--series', values: rank.toReversed().map((k) => model.species[k].recall) }]} />
@@ -63,11 +61,12 @@ export default function Performance() {
         <p className="px-5 py-3 text-sm text-ink2">*Artificial night pictures, not real infrared recordings. YOLO12n is the network of our base paper. It raised fewer false alarms but found fewer animals.</p>
       </Card>
 
-      <Card title="Version 3, in use now" note="Trained mainly to stop calling other animals nilgai. It is a trade: better on nilgai and false alarms, a little worse on wild boar and chinkara." flush>
-        <Table head={['Measured at the same setting', 'Version 2', 'Version 3']}>
-          {[['mAP@50', before.map50.toFixed(3), now.map50.toFixed(3)], [`False alarms (of ${NEG} photos)`, before.false_alarms, now.false_alarms],
-            ...['nilgai', 'wild_boar', 'chinkara'].map((k) => [`${nice(k)}, recall`, pct(model.species[k].v2_recall), pct(model.species[k].recall)]),
-            ...model.new_photos.filter((r) => r.group === 'look-alikes').map((r) => ['Look-alikes called nilgai', ...[r.v2, r.v3].map((s) => `${s.split(' / ')[0]} of ${s.split(' of ')[1]}`)])].map((r) => <tr key={r[0]}><Td>{r[0]}</Td><Td num>{r[1]}</Td><Td num className="font-medium">{r[2]}</Td></tr>)}</Table>
+      <Card title="Version 4, in use now" note="Trained with about 1,400 new photos of wild boar, golden jackal, chinkara and peafowl. It finds far more boar and jackal and raises fewer false alarms, but it misses more muggers than version 3." flush>
+        <Table head={['The same test photos', ...model.versions.map((v) => `Version ${v.version}`)]}>
+          {[['mAP@50', (v) => v.map50.toFixed(3)], [`False alarms (of ${NEG} photos)`, (v) => v.false_alarms],
+            ...rank.map((k) => [`${nice(k)}, recall`, (v) => pct(v.species[k].recall)])].map(([label, get]) => <tr key={label}><Td>{label}</Td>
+              {model.versions.map((v) => <Td key={v.version} num className={v === now ? 'font-medium' : ''}>{get(v)}</Td>)}</tr>)}</Table>
+        <p className="px-5 py-3 text-sm text-ink2">Each version at the setting it is used with: {model.versions.map((v) => `version ${v.version} at ${pct(v.conf)}`).join(', ')} confidence. Some species have only about 30 test animals, so small differences mean little.</p>
       </Card>
 
       <Card title="The danger alarm for sounds" note="Recordings that were not used to set the rule. The first line should be high, the others low.">

@@ -2,12 +2,13 @@
 Numbers and photos for the dashboard's Species and Model performance pages.
 
 Reads the project's own results, so the dashboard never shows a figure that is typed in by hand:
-  runs/species_v3/results.csv             training curve
+  runs/species_v4/results.csv             training curve
   data/results/v2_evaluation.md           v1 / v2 / v12 on the test split
-  data/results/v3_evaluation.md           v2 / v3, per species, false alarms
+  data/results/v3_evaluation.md           v2, per species, false alarms
+  data/results/v4_evaluation.md           v3 / v4, per species, false alarms
   data/results/week2_day7_holdout.md      sound alarm on held-out sounds
-  data/yolo_dataset_v3/                   photos per species
-and runs the v3 model once on the v2 test split for the confusion matrix.
+  data/yolo_dataset_v4/                   photos per species
+and runs the v4 model once on the v2 test split for the confusion matrix.
 
 Writes frontend/src/data/model.json and frontend/public/species/*.jpg. Run it again after a new training.
 
@@ -25,10 +26,10 @@ import cv2
 from ultralytics import YOLO
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS, RUN, DATA = ROOT / "data" / "results", ROOT / "runs" / "species_v3", ROOT / "data" / "yolo_dataset_v3"
+RESULTS, RUN, DATA = ROOT / "data" / "results", ROOT / "runs" / "species_v4", ROOT / "data" / "yolo_dataset_v4"
 OUT = ROOT / "frontend" / "src" / "data" / "model.json"
 PHOTOS = ROOT / "frontend" / "public" / "species"
-CONF = 0.30      # the pipeline's own threshold
+CONF = 0.40      # the pipeline's own threshold (video_pipeline.SPECIES_CONF)
 # picked by eye: one clear photo of a live animal per species (iNaturalist observation id)
 PICK = {"leopard": 121559715, "chinkara": 306191574, "wild_boar": 410536, "striped_hyena": 36373790,
         "golden_jackal": 246512496, "indian_peafowl": 149135754, "nilgai": 42128270, "mugger": 268750224}
@@ -60,6 +61,22 @@ def history():
              "recall": num(r["recall"]), "false_alarms": num(next(v for k, v in r.items() if "false alarm" in k)),
              "night_recall": num(next(v for k, v in r.items() if "IR" in k))}
             for r in tables(RESULTS / "v2_evaluation.md")[0]]
+
+
+def versions():
+    """v2, v3 and v4 on the same photos, each at the setting the pipeline used it with."""
+    out = []
+    for name, conf, path in (("v2", 0.30, "v3_evaluation.md"), ("v3", 0.30, "v4_evaluation.md"),
+                             ("v4", CONF, "v4_evaluation.md")):
+        overall, species, *_ = tables(RESULTS / path)
+        r = next(r for r in overall if r["Model"] == name and num(r["conf"]) == conf)
+        col = name if name in species[0] else f"{name} @ {conf:.2f}"
+        alarms, negatives = r["false alarm on negatives"].split(" / ")
+        out.append({"version": name[1:], "conf": conf, "map50": num(r["mAP@50"]), "precision": num(r["precision"]),
+                    "recall": num(r["recall"]), "false_alarms": int(alarms), "negatives": int(negatives),
+                    "species": {s["Species"]: dict(zip(("precision", "recall"), map(float, s[col].split("/"))))
+                                for s in species}})
+    return out
 
 
 def curve():
@@ -115,23 +132,16 @@ def photos():
 
 
 def main():
-    a, per_species, negatives, new, clips = tables(RESULTS / "v3_evaluation.md")
-    names = [r["Species"] for r in per_species]
-    pair = lambda s: [float(x) for x in s.split("/")]
+    compared = versions()
+    now = compared[-1]
+    names = list(now["species"])
     counts, total = photo_counts(names)
     held = tables(RESULTS / "week2_day7_holdout.md")[0]
     data = {
         "conf": CONF,
-        "species": {r["Species"]: {"precision": pair(r["v3"])[0], "recall": pair(r["v3"])[1],
-                                   "v2_precision": pair(r["v2"])[0], "v2_recall": pair(r["v2"])[1],
-                                   "photos": counts[r["Species"]]} for r in per_species},
-        "models": [{"model": r["Model"], "conf": num(r["conf"]), "map50": num(r["mAP@50"]),
-                    "map": num(r["mAP@50-95"]), "precision": num(r["precision"]), "recall": num(r["recall"]),
-                    "false_alarms": int(num(r["false alarm on negatives"]))} for r in a],
+        "species": {n: {**now["species"][n], "photos": counts[n]} for n in names},
+        "versions": compared,
         "history": history(),
-        "negatives": [{"group": r["Negative type"], "v2": r["v2"], "v3": r["v3"]} for r in negatives],
-        "new_photos": [{"group": r["Group"], "v2": r["v2"], "v3": r["v3"]} for r in new],
-        "clips": [{"clip": r["Clip"], "expected": r["expected"], "v3": r["v3"]} for r in clips],
         "sound": [{"sound": r["sound"], "alarm": int(num(r["held-out clips"])),
                    "range": re.search(r"\((.+)\)", r["held-out clips"]).group(1), "n": int(r["n held out"])}
                   for r in held],
@@ -139,7 +149,7 @@ def main():
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({k: data[k] for k in ("species", "models", "sound", "photos", "confusion", "credits")}, indent=0)[:6000])
+    print(json.dumps({k: data[k] for k in ("species", "versions", "sound", "photos", "confusion", "credits")}, indent=0)[:6000])
 
 
 if __name__ == "__main__":

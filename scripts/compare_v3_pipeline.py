@@ -30,6 +30,8 @@ from video_pipeline import PERSON_CONF, PERSON_MODEL, UNKNOWN_CONF, load_generic
 RES = ROOT / "data" / "results"
 RAW = RES / "cache" / "v3_raw"
 EVERY = 3
+OUT, TITLE = RES / "v3_pipeline_comparison.md", "v2 vs v3"      # compare_v4_pipeline.py sets its own
+NOTE = "0.40 (v2) and 0.50 (v3) are the best-F1 thresholds of the v2 validation split."
 RUNS = [("v2", PIPELINE_CONF), ("v2", 0.40), ("v3", PIPELINE_CONF), ("v3", 0.50)]
 NETS = {}
 
@@ -88,9 +90,9 @@ def main():
             for stem in pool.imap_unordered(cache_clip, todo, chunksize=1):
                 print("cached", stem, flush=True)
     head = [f"{m} @ {c:.2f}" for m, c in RUNS]
-    lines = ["## v2 vs v3 in the full video pipeline\n",
+    lines = [f"## {TITLE} in the full video pipeline\n",
              "Confirmed tracks per label. Person model, unknown-animal detector and tracking included, no sound.",
-             "0.40 (v2) and 0.50 (v3) are the best-F1 thresholds of the v2 validation split.\n",
+             NOTE + "\n",
              "| Clip | expected | " + " | ".join(head) + " |", "|---|---|" + "---|" * len(RUNS)]
     hit, wrong = [0] * len(RUNS), [0] * len(RUNS)
     for clip, exp in sorted(EXPECT.items()):
@@ -104,7 +106,7 @@ def main():
     n = sum(e is not None for e in EXPECT.values())
     lines.append("| **clips where the expected label is found** | | " + " | ".join(f"{h} / {n}" for h in hit) + " |")
     lines.append("| **tracks with a wrong species** | | " + " | ".join(map(str, wrong)) + " |")
-    (RES / "v3_pipeline_comparison.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 

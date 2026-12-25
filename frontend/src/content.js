@@ -12,16 +12,16 @@ export const SPECIES = {
     note: 'When the model says chinkara it is almost always right, but it misses many that are small or far away.' },
   wild_boar: { latin: 'Sus scrofa', status: 'Least Concern', look: 'Heavy dark body, long snout, bristly back. Young ones are striped.',
     where: 'Forests along the Indus, reed beds and farmland in Sindh and Punjab.',
-    confused: 'Dark dogs, dark backpacks and distant people in dark clothes. All of these happened in our test clips.',
-    note: 'The weakest species together with the golden jackal. It has the fewest photos, and it is mostly active at night, when the model is least reliable.' },
+    confused: 'Dark dogs, dark backpacks and distant people in dark clothes. All of these happened in our test clips, the people still do.',
+    note: 'Much better since the latest training, which added more than 400 photos, some of them real night shots. Pig-like animals such as peccaries are still called wild boar.' },
   striped_hyena: { latin: 'Hyaena hyaena', status: 'Near Threatened', look: 'Grey to sandy, black stripes, a mane along the back, back sloping down to the tail.',
     where: 'Dry hills and semi-desert of Sindh and Balochistan. Active at night.',
     confused: 'Spotted hyena (an African animal). Spotted hyena photos were added as counter-examples.',
     note: 'Its stripes make it one of the easier species by day. Real night recordings have not been tested yet.' },
   golden_jackal: { latin: 'Canis aureus', status: 'Least Concern', look: 'Dog-like, sandy to grey-brown, bushy tail with a dark tip.',
     where: 'Nearly everywhere: riverbanks, farmland, edges of towns.',
-    confused: 'Foxes, dogs and young hyenas.',
-    note: 'Missed often, mostly in packs, in long grass or at dusk. Its howl helps the sound side.' },
+    confused: 'Coyotes, wolves, dogs and foxes.',
+    note: 'Found more often since the latest training, but still missed in packs, in long grass or at dusk. Its howl helps the sound side.' },
   indian_peafowl: { latin: 'Pavo cristatus', status: 'Least Concern', look: 'Male: blue neck and long green train. Female: brown and white, much less obvious.',
     where: 'Tharparkar and other parts of south-eastern Sindh, often close to villages.',
     confused: 'Other large birds. Females are harder than males.',
@@ -29,11 +29,11 @@ export const SPECIES = {
   nilgai: { latin: 'Boselaphus tragocamelus', status: 'Least Concern', look: 'Horse-sized antelope. Bulls are blue-grey, cows and calves are brown.',
     where: 'Along the eastern border in Punjab and Sindh, in scrub and farmland.',
     confused: 'Elk, deer, horses and large antelopes.',
-    note: 'The latest training was mainly about this species: many more nilgai, and look-alikes as counter-examples.' },
+    note: 'Version 3 was trained mainly for this species: many more nilgai, and look-alikes as counter-examples.' },
   mugger: { latin: 'Crocodylus palustris', status: 'Vulnerable', look: 'Broad snout, grey-brown armoured body, lies flat on the bank or half under water.',
     where: 'Lakes, canals and wetlands of the lower Indus, for example Haleji and the Nara canal.',
     confused: 'Logs, rocks and other crocodile species.',
-    note: 'Good on the bank, weak when only the head is above water.' },
+    note: 'Good on the bank, weak when only the head is above water. The latest version misses more of them than the one before.' },
 }
 export const SOUND_SPECIES = ['indian_peafowl', 'golden_jackal', 'wild_boar']
 
@@ -45,7 +45,7 @@ export const STEPS = [
   { id: 'detect', title: 'Three detectors', tool: 'YOLO11, YOLO-World', short: 'What is in this picture?',
     what: 'Three models look at every analysed frame. The first knows our 8 species, the second only looks for people, the third finds any other animal.',
     why: 'Without the third one, an elk would be forced into one of the 8 names. Now most such animals are reported as "unknown animal".',
-    detail: ['Species model: YOLO11n, trained by us, at least 30% confidence', 'Person model: YOLO11n (COCO), at least 40%', 'Any animal: YOLO-World, at least 35%, only where the others found nothing'] },
+    detail: ['Species model: YOLO11n, trained by us, at least 40% confidence', 'Person model: YOLO11n (COCO), at least 40%', 'Any animal: YOLO-World, at least 35%, only where the others found nothing'] },
   { id: 'track', title: 'Tracking', tool: 'ByteTrack', short: 'Is it the same animal as before?',
     what: 'Boxes in following frames are joined into one track with a number, such as #3. All frames of a track vote on its name.',
     why: 'One bad frame cannot change the name. On our test clips, name changes on the same animal fell from 163 to 6.',
@@ -84,7 +84,7 @@ export const OBJECTIVES = [
   ['Recognise species by sound', 'part', 'Danger and human sounds work. Calls are recognised for 3 species and used as a hint only. For the other 5 there are too few open recordings.'],
   ['Follow single animals and map their movement', 'part', 'Tracking works. The movement map is built and hidden until real camera locations exist. Seasonal movement needs months of recordings.'],
   ['Put endangered species first', 'off', 'Leopard, striped hyena, chinkara and mugger get a higher alert level. Hidden together with the alerts.'],
-  ['Work by day and by night', 'part', 'The model was trained with artificial night pictures. It has not been measured on real infrared recordings, and the night test clips are weak.'],
+  ['Work by day and by night', 'part', 'The model was trained mostly with artificial night pictures. It has not been measured on real infrared recordings, and the night test clips are weak.'],
   ['Run in the cloud at no cost', 'later', 'Runs on one PC. Moving it online is planned as the last step.'],
 ]
 export const LATER = ['Behaviour labels (grazing, resting, alert): no labelled data yet', 'Email notifications', 'Cloud database instead of the local one', 'Checking the training boxes by hand']
@@ -104,7 +104,7 @@ export const STACK = [
 export const LIMITS = [
   ['Test boxes were not checked by hand', 'The boxes in the test photos were drawn by two other models. The scores can be a little too good or too bad.'],
   ['Photos are easier than the field', 'Most photos are clear daytime shots from iNaturalist. Real camera traps are darker, further away and often blurred.'],
-  ['Night is weak', 'Night pictures in the training are artificial. On our two wild boar night and dusk clips the boar is found in only one.'],
-  ['Only 8 species', 'Every other animal should come out as "unknown animal", but sometimes gets one of the 8 names. An elk in our test clip is still called nilgai.'],
+  ['Night is weak', 'Most night pictures in the training are artificial. On our two wild boar night and dusk clips the boar is found in only one.'],
+  ['Only 8 species', 'Every other animal should come out as "unknown animal", but sometimes gets one of the 8 names. An elk in our test clip is still called nilgai, and in the hiking clip people in dark clothes are sometimes called wild boar.'],
   ['Tracks are not individuals', 'An animal that leaves and returns is counted twice.'],
 ]

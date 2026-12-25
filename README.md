@@ -707,7 +707,7 @@ the clips are replayed with every recording of the audio test set as sound track
 v2 called an elk and an impala "nilgai" and missed the captive nilgai. v3 is v2 fine-tuned for 50 more
 epochs with new photos (`scripts/download_v3.py`, `scripts/build_yolo_dataset_v3.py`): wild and captive
 nilgai, plus 11 look-alikes as negatives (elk, deer, antelopes, horse). The v2 test split was kept unseen.
-**`species_v3` is now the default in `video_pipeline.py`**, still at conf 0.30. All results above this
+`species_v3` was the default in `video_pipeline.py` until v4 (next section), at conf 0.30. All results above this
 section are from v1 / v2.
 
 | Unseen photos (`scripts/evaluate_v3.py`, `data/results/v3_evaluation.md`) | v2 | v3 |
@@ -731,6 +731,40 @@ In the full pipeline on the 14 test clips (`scripts/compare_v3_pipeline.py`,
 - **Worse:** wild boar and chinkara recall, and leopard_tree is right in 4 instead of 16 of 17 sampled
   frames (its track is still labelled leopard). The hiking clip gets two false wild boar tracks.
 - **Not fixed:** the elk clip still has a nilgai track, and nilgai_zoo stays `unknown_animal`.
+- Test boxes are automatic, not hand-checked, and some groups are small.
+
+## Species model v4: more boar, jackal, chinkara and peafowl
+
+v3 missed almost half of the wild boar and golden jackals. v4 is v3 fine-tuned for 50 more epochs with 3,355
+new photos (`scripts/download_v4.py`, `scripts/build_yolo_dataset_v4.py`): 2,185 of the four weak species
+(photos tagged "alive" first, at most 5 per photographer; 351 had no box and were dropped) and 1,170 without our
+species (look-alikes such as warthog, peccary, coyote and fox, dogs, people with backpacks). New photos are split
+by photographer and the old test split was kept unseen.
+**`species_v4` is now the default in `video_pipeline.py`, at conf 0.40** (`SPECIES_CONF`, best F1 on the validation
+split). `--conf` now only changes the species model; the person and unknown-animal detectors keep their own.
+
+| Unseen photos (`scripts/evaluate_v4.py`, `data/results/v4_evaluation.md`) | v3 at 0.30 | v4 at 0.40 |
+|---|---|---|
+| mAP@50, v2 test split (316 photos) | 0.769 | **0.828** |
+| precision / recall | 0.92 / 0.72 | **0.94 / 0.74** |
+| false alarms on 248 negatives | 39 | **28** |
+| wild boar recall, old / new test photos | 0.56 / 0.32 | **0.78 / 0.54** |
+| golden jackal recall, old / new | 0.55 / 0.46 | **0.65 / 0.56** |
+| chinkara recall, old / new | 0.63 / 0.63 | **0.70 / 0.71** |
+| peafowl recall, old / new | **0.64** / 0.68 | 0.61 / **0.74** |
+| mugger recall | **0.88** | 0.74 |
+| leopard recall | **0.92** | 0.88 |
+
+In the full pipeline on the 14 test clips (`scripts/compare_v4_pipeline.py`,
+`data/results/v4_pipeline_comparison.md`) there is no gain: both find the expected animal in 6 of 10 clips, with
+6 (v3) and 7 (v4) tracks of a wrong species.
+
+- **Worse:** mugger recall (34 test boxes), and slightly leopard.
+- **Not fixed:** the hiking clip still has two false wild boar tracks, and the elk clip two nilgai tracks.
+  In single frames of the hiking clip a wrong species shows up in 26 of 50 (v3: 22): the dog is no longer called
+  boar, but the hikers themselves often are. The person model corrects most of these, not all.
+- **New look-alikes are not solved:** on the 143 new test photos without our species v4 names one in 47, v3 in 45.
+  Coyotes (11 of 21) and peccaries (8 of 9) are the worst. Neither lives in Pakistan.
 - Test boxes are automatic, not hand-checked, and some groups are small.
 
 ## Setup on a new machine
@@ -766,6 +800,10 @@ venv\Scripts\python.exe scripts\evaluate_v2.py
 venv\Scripts\python.exe scripts\train.py --model runs/species_v2/weights/best.pt --data data/yolo_dataset_v3/data.yaml --epochs 50 --name species_v3
 venv\Scripts\python.exe scripts\evaluate_v3.py             (v2 vs v3 on unseen photos and clips)
 venv\Scripts\python.exe scripts\compare_v3_pipeline.py     (v2 vs v3 in the full video pipeline)
+venv\Scripts\python.exe scripts\download_v4.py             (then build_yolo_dataset_v4.py)
+venv\Scripts\python.exe scripts\train.py --model runs/species_v3/weights/best.pt --data data/yolo_dataset_v4/data.yaml --epochs 50 --name species_v4   (about 50 min)
+venv\Scripts\python.exe scripts\evaluate_v4.py             (v3 vs v4 on unseen photos and clips)
+venv\Scripts\python.exe scripts\compare_v4_pipeline.py     (v3 vs v4 in the full video pipeline)
 venv\Scripts\python.exe scripts\video_pipeline.py --source data\sample_videos\jackals.webm --conf 0.40 --out data\results\demo   (supervisor demo: boxes + alert banner)
 venv\Scripts\python.exe scripts\video_pipeline.py --source data\sample_videos\jackals.webm --no-track   (Week 1 behaviour, no tracking)
 venv\Scripts\python.exe scripts\week2_tracking_eval.py   (Week 2 Day 1: tracking vs per-frame labels)
@@ -779,7 +817,7 @@ venv\Scripts\python.exe scripts\cache_detections.py       (Week 2 Day 5: detecti
 venv\Scripts\python.exe scripts\week2_day5_fusion.py      (Week 2 Day 5: fusion evaluation)
 venv\Scripts\python.exe scripts\audio_check_file.py --source data\sample_videos\jackals.webm   (what the audio branch hears)
 venv\Scripts\python.exe -m pytest tests
-venv\Scripts\python.exe scripts\make_dashboard_data.py   (figures and photos for the dashboard, after evaluate_v3.py)
+venv\Scripts\python.exe scripts\make_dashboard_data.py   (figures and photos for the dashboard, after evaluate_v4.py)
 start.bat                                                            (everything: dashboard on http://localhost:8000 + phone camera)
 venv\Scripts\python.exe -m uvicorn backend.app:app --port 8000      (backend only, for frontend development)
 cd frontend; npm install; npm run dev                                (dashboard: http://localhost:5173)
@@ -805,7 +843,8 @@ FYP/
     results/                Day 3/5/7 summaries, annotated images, pipeline output
   runs/species_v1/          fine-tuned model (weights/best.pt) and training plots
   runs/species_v2/, species_v12/   v2 models (YOLO11n, YOLO12n)
-  runs/species_v3/          v3 model, the default
+  runs/species_v3/          v3 model
+  runs/species_v4/          v4 model, the default
   scripts/
     detect.py               YOLO detection on an image or video
     download_dataset.py, check_dataset.py, flag_evidence.py   Day 2 dataset

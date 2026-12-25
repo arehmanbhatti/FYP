@@ -66,3 +66,9 @@ data/dataset_v3/
 data/negatives_v3/
 data/yolo_dataset_v3/
 data/results/v3_review/
+
+# v4 dataset additions (rebuild with scripts/download_v4.py and build_yolo_dataset_v4.py)
+data/dataset_v4/
+data/negatives_v4/
+data/yolo_dataset_v4/
+data/results/v4_review/
