@@ -19,6 +19,8 @@ from pathlib import Path
 
 from ultralytics import YOLO
 
+import training_live
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -37,12 +39,14 @@ def main():
 
     if args.resume:
         model = YOLO(str(ROOT / "runs" / args.name / "weights" / "last.pt"))
+        training_live.attach(model, args.name, None)
         model.train(resume=True)
         metrics = model.val()
         print(f"\nmAP@50 = {metrics.box.map50:.3f}   mAP@50-95 = {metrics.box.map:.3f}")
         return
 
     model = YOLO(args.model)
+    training_live.attach(model, args.name, args.model)
     model.train(
         data=str(ROOT / args.data),
         epochs=args.epochs,
