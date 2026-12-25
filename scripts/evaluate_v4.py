@@ -25,10 +25,11 @@ from evaluate_v2 import IMGSZ, THRESHOLDS, neg_group, totals
 from evaluate_v3 import PIPELINE_CONF, V3, clip_frames
 
 ROOT = e2.ROOT
-NEW_SETS = [ROOT / "data" / "yolo_dataset_v4"]          # evaluate_v5.py sets its own, also the three below
+NEW_SETS = [ROOT / "data" / "yolo_dataset_v4"]          # evaluate_v5.py sets its own, also the four below
 OUT = ROOT / "data" / "results" / "v4_evaluation.md"
 MODELS = {v: ROOT / "runs" / f"species_{v}" / "weights" / "best.pt" for v in ("v3", "v4")}
 CONF = PIPELINE_CONF
+CHOSEN = {}                     # {model: confidence already chosen elsewhere}, used instead of the best-F1 one
 
 
 def gt(files):
@@ -70,7 +71,7 @@ def main():
                       workers=2)
         pv, pp, pn = (e2.predict(model, x) for x in (val, pos, neg))
         f1 = {t: prf(*(sum(d.values()) for d in totals(pv, gt_val, t)))[2] for t in THRESHOLDS}
-        best[name] = max(f1, key=f1.get)
+        best[name] = CHOSEN.get(name) or max(f1, key=f1.get)
         for t in dict.fromkeys((CONF, best[name])):
             tp, fp, fn = totals(pp, gt_pos, t)
             p, r, _ = prf(sum(tp.values()), sum(fp.values()), sum(fn.values()))

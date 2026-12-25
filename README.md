@@ -787,6 +787,23 @@ better, so **v4 stays the default**. The weights are kept in `runs/species_v5/`.
 v5 no longer calls the elk nilgai, but loses the boar of boar_berlin. The hiking clip keeps its two false boar tracks,
 and wrong single frames there rise from 26 to 35 of 50: photos of people in cities and snow did not help in a forest.
 
+### v6: v4 and v5 blended, also not in use
+
+`scripts/blend_models.py` mixes the weights of v4 and v5. On the validation photos half and half at conf 0.45 was best.
+
+| `scripts/evaluate_v6.py`, `scripts/compare_v6_pipeline.py` | v4 at 0.40 | v6 at 0.45 |
+|---|---|---|
+| mAP@50, v2 test split | 0.828 | **0.838** |
+| precision / recall | 0.94 / 0.74 | **0.96 / 0.76** |
+| false alarms on 248 negatives | **28** | 30 |
+| mugger recall, old / new test photos | 0.74 / 0.70 | **0.82 / 0.75** |
+| test clips with the expected animal | **6 of 10** | 4 of 10 |
+| tracks of a wrong species in the clips | 7 | **4** |
+
+v6 is the best model on photos, but in the clips it loses the boar of boar_berlin and the leopard of leopard_tree. The
+project works on video, so **v4 stays the default**. The clips are few, so this is a cautious choice, not a proof.
+More clear photos no longer help the clips; footage that looks like a camera trap probably would.
+
 `python scripts/training_view.py` opens a page that explains the training and follows a running one live.
 
 ## Setup on a new machine
