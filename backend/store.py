@@ -66,6 +66,11 @@ class Store:
             r["summary"] = json.loads(r["summary"]) if r["summary"] else None
         return rows
 
+    def delete_job(self, jid):
+        with self.lock, self.db:
+            for table, col in (("alerts", "job_id"), ("individuals", "job_id"), ("jobs", "id")):
+                self.db.execute(f"DELETE FROM {table} WHERE {col}=?", (jid,))
+
     def add_alert(self, jid, a):
         cur = self._run("INSERT INTO alerts (job_id, created, video_t, level, type, label, conf, source, audio, "
                         "track_id, is_update) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
@@ -118,7 +123,9 @@ class Store:
 
     def stats(self):
         count = lambda sql: {r["k"]: r["n"] for r in self._all(sql)}
+        done = [j["summary"] for j in self.jobs() if j["summary"]]
         return {
+            "totals": {k: sum(s.get(k, 0) for s in done) for k in ("seconds", "frames", "detections", "audio_events")},
             "videos": count("SELECT status k, COUNT(*) n FROM jobs GROUP BY status"),
             "alerts_by_level": count("SELECT level k, COUNT(*) n FROM alerts GROUP BY level"),
             "individuals_by_label": count("SELECT label k, COUNT(*) n FROM individuals GROUP BY label"),

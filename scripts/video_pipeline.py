@@ -42,6 +42,7 @@ Usage:
 
 import argparse
 import csv
+import itertools
 from datetime import datetime
 from fractions import Fraction
 from pathlib import Path
@@ -175,17 +176,28 @@ class VideoOut:
         self.box.mux(self.v.encode(f))
 
     def close(self):
-        self.box.mux(self.v.encode())
-        if self.a is not None:
-            with av.open(str(self.source)) as src:
-                res = av.AudioResampler(format="fltp", layout="stereo", rate=44100)
-                for f in src.decode(audio=0):
-                    for g in res.resample(f):
-                        self.box.mux(self.a.encode(g))
-                for g in res.resample(None):
+        try:
+            self.box.mux(self.v.encode())
+            if self.a is not None:
+                self._sound()
+        finally:
+            self.box.close()        # also after an error, or the file stays locked on Windows
+
+    def _sound(self):
+        """Some files (Vorbis in WebM) have audio times that step back a few ms, which MP4 refuses. So the
+        samples are counted, and the file's own time is only used for a real gap."""
+        rate, at = 44100, None
+        with av.open(str(self.source)) as src:
+            res = av.AudioResampler(format="fltp", layout="stereo", rate=rate)
+            for f in itertools.chain(src.decode(audio=0), [None]):
+                for g in res.resample(f):
+                    own = at if g.pts is None else round(g.pts * g.time_base * rate)
+                    if at is None or own - at > rate // 10:
+                        at = max(0, own or 0)
+                    g.pts, g.time_base = at, Fraction(1, rate)
+                    at += g.samples
                     self.box.mux(self.a.encode(g))
-            self.box.mux(self.a.encode())
-        self.box.close()
+        self.box.mux(self.a.encode())
 
 
 def load_models(species_model=SPECIES_MODEL, unknown=True, audio=True):

@@ -42,6 +42,7 @@ class Live:
         self.load, self.detect, self.error = load, None, ""
         self.lock = threading.Lock()
         self.session, self.tracker, self.last, self.found, self.frame = None, None, 0.0, [], None
+        self.fps = 0.0
 
     def start(self):
         try:
@@ -54,7 +55,8 @@ class Live:
 
     def status(self):
         on = self.active()
-        return {"ready": self.detect is not None, "error": self.error, "active": on, "found": self.found if on else []}
+        return {"ready": self.detect is not None, "error": self.error, "active": on, "found": self.found if on else [],
+                "fps": round(self.fps, 1) if on else 0, "session": self.session if on else None}
 
     def submit(self, session, jpeg):
         if self.detect is None:
@@ -76,7 +78,11 @@ class Live:
             h, w = frame.shape[:2]
             draw(frame, [(st.label, c, box, st.is_person, st.tid) for st, c, box in tracks])
             self.frame = cv2.imencode(".jpg", frame)[1].tobytes()
-            self.last = time.monotonic()
+            done = time.monotonic()
+            if self.last and done > self.last:      # smoothed over about ten frames
+                rate = 1 / (done - self.last)
+                self.fps = rate if not self.fps or done - self.last > IDLE else 0.9 * self.fps + 0.1 * rate
+            self.last = done
             return {"w": w, "h": h, "found": self.found}
 
 

@@ -3,7 +3,7 @@ import { api } from './api.js'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 
-const nice = (s) => (s || '').replaceAll('_', ' ')
+import { nice } from './format.js'
 const NOT_SPECIES = ['person', 'unknown_animal']
 const PAKISTAN = [[23.6, 60.9], [37.1, 77.8]]
 

@@ -60,6 +60,45 @@ def test_upload_to_alert(client):
     assert part.status_code == 206 and part.content == b"234"      # the browser can seek
 
 
+def test_evidence_and_delete(tmp_path):
+    """Photos, votes and spans come from the pipeline's files; delete removes all of it."""
+    def analyse(source, out, on_alert, on_progress, stop):
+        res = fake(source, out, on_alert, on_progress, stop)
+        (out / "input_tracks.csv").write_text(
+            "track_id,kind,label,vote_share,hits,confirmed,first_s,last_s,votes\n"
+            "1,person,person,1.00,9,True,0.10,2.00,person=5.0\n"
+            "2,animal,nilgai,0.75,6,True,0.00,3.00,nilgai=3.0; unknown_animal=1.0\n")
+        (out / "input_detections.csv").write_text(
+            "timestamp,video_time_s,frame,label,conf,x1,y1,x2,y2,track_id,track_label\n"
+            "x,0.0,0,nilgai,0.5,10,10,60,60,2,nilgai\nx,0.5,3,nilgai,0.9,20,10,70,60,2,nilgai\n"
+            "x,3.0,6,nilgai,0.7,20,10,70,60,2,nilgai\n")
+        res["tracks"].append({"track_id": 2, "kind": "animal", "label": "nilgai", "hits": 6, "first_s": 0, "last_s": 3})
+        return res
+
+    clip = tmp_path / "clip.avi"
+    w = cv2.VideoWriter(str(clip), cv2.VideoWriter_fourcc(*"MJPG"), 10, (160, 120))
+    for i in range(8):
+        w.write(np.full((120, 160, 3), i * 20, np.uint8))
+    w.release()
+    with TestClient(create_app(tmp_path / "app", analyse)) as c:
+        jid = c.post("/api/videos", files={"file": ("a.avi", clip.read_bytes())}).json()["id"]
+        t = next(t for t in finish(c, jid)["tracks"] if t["track_id"] == 2)
+        assert t["conf_max"] == 0.9 and t["spans"] == [[0.0, 0.5], [3.0, 3.0]]
+        assert t["votes"] == [{"label": "nilgai", "share": 0.75}, {"label": "unknown_animal", "share": 0.25}]
+        assert c.get(f"/api/videos/{jid}/poster.jpg").content[:2] == b"\xff\xd8"
+        crop = cv2.imdecode(np.frombuffer(c.get(f"/api/videos/{jid}/tracks/2.jpg").content, np.uint8), 1)
+        assert crop.shape[:2] == (62, 62) and abs(int(crop.mean()) - 60) < 6      # frame 3, box + 12%
+        assert c.get(f"/api/videos/{jid}/tracks/9.jpg").status_code == 404
+        assert "nilgai" in c.get(f"/api/videos/{jid}/detections.csv").text
+        assert {(a["source"], a["label"]) for a in c.get("/api/activity").json()} == {
+            ("video", "person"), ("video", "nilgai"), ("sound", "Chainsaw")}
+        assert c.get("/api/stats").json()["totals"]["frames"] == 10
+        assert c.delete(f"/api/videos/{jid}").status_code == 200
+        assert c.get("/api/videos").json() == [] and c.get("/api/activity").json() == []
+        assert list((tmp_path / "app" / "videos").iterdir()) == []
+        assert c.delete(f"/api/videos/{jid}").status_code == 404
+
+
 def test_bad_video_fails_and_worker_survives(client):
     bad = client.post("/api/videos", files={"file": ("b.mp4", b"bad")}).json()["id"]
     good = client.post("/api/videos", files={"file": ("c.mp4", b"ok")}).json()["id"]

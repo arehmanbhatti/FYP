@@ -692,6 +692,15 @@ the clips are replayed with every recording of the audio test set as sound track
 - Tests: `tests/` (fusion rules, API with a fake analyser).
 - Not done yet: Firebase Firestore and EmailJS (need project accounts), behaviour labels and
   deployment.
+- **Dashboard pages:** Overview, Live camera, Videos, Activity log, Species guide, Model performance, How it works,
+  Project (objectives of the proposal with their state). Light and dark colours, also usable on a phone-sized screen.
+- **Every result can be checked** (`backend/evidence.py`): a video's page has a timeline of who was in view and what
+  was heard, and for each track its clearest photo, its confidence and how its detections voted on the name.
+  "Model is sure / unsure" follows fixed limits and is not a measured accuracy: on the staged hiking clip
+  a backpack is a "sure" wild boar.
+- Figures on the Species and Model performance pages come from `frontend/src/data/model.json`, written by
+  `scripts/make_dashboard_data.py` from the evaluation results. Run it again after a new training.
+- Fixed: videos with Vorbis sound whose audio times step back (such as leopard_india) failed at the end of the analysis.
 
 ## Species model v3: nilgai and its look-alikes
 
@@ -770,6 +779,7 @@ venv\Scripts\python.exe scripts\cache_detections.py       (Week 2 Day 5: detecti
 venv\Scripts\python.exe scripts\week2_day5_fusion.py      (Week 2 Day 5: fusion evaluation)
 venv\Scripts\python.exe scripts\audio_check_file.py --source data\sample_videos\jackals.webm   (what the audio branch hears)
 venv\Scripts\python.exe -m pytest tests
+venv\Scripts\python.exe scripts\make_dashboard_data.py   (figures and photos for the dashboard, after evaluate_v3.py)
 start.bat                                                            (everything: dashboard on http://localhost:8000 + phone camera)
 venv\Scripts\python.exe -m uvicorn backend.app:app --port 8000      (backend only, for frontend development)
 cd frontend; npm install; npm run dev                                (dashboard: http://localhost:5173)

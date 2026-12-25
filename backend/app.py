@@ -4,6 +4,9 @@ Week 3 - backend: upload a video, the pipeline analyses it, the dashboard gets a
   POST /api/videos              upload (multipart field "file") -> job
   GET  /api/videos              all jobs            GET /api/videos/{id}   job + alerts + individuals + sounds
   GET  /api/videos/{id}/media   annotated video (H.264, with sound)
+  GET  /api/videos/{id}/poster.jpg, /tracks/{track}.jpg, /detections.csv      photo of the video / of one track, log
+  DELETE /api/videos/{id}       the video and everything found in it
+  GET  /api/activity            every track and sound of every video, newest video first
   GET  /api/alerts?level=HIGH   newest first        POST /api/alerts/{id}/seen
   GET  /api/stats               numbers for the charts
   POST /api/videos/{id}/place   {"camera_id", "recorded"}: where and when it was filmed
@@ -24,7 +27,6 @@ Usage:
 """
 
 import asyncio
-import csv
 import os
 import queue
 import shutil
@@ -40,6 +42,7 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, NaiveDatetime
 
+from . import evidence
 from .store import Store
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -118,6 +121,7 @@ def create_app(data_dir=ROOT / "data" / "app", analyse=None, live=None, phone=No
 
             try:
                 res = analyse(next(folder.glob("input.*")), folder, on_alert, on_progress, closing.is_set)
+                evidence.snapshots(folder)
                 store.add_individuals(jid, res["tracks"])
                 store.set_job(jid, status="done", progress=1.0,
                               summary={k: res[k] for k in ("frames", "seconds", "detections", "individuals")}
@@ -139,14 +143,17 @@ def create_app(data_dir=ROOT / "data" / "app", analyse=None, live=None, phone=No
     app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                        allow_methods=["*"], allow_headers=["*"])
 
-    def sounds(jid):
-        """What the audio branch heard, from the pipeline's own log. None = not analysed yet."""
-        path = data_dir / "videos" / jid / "input_audio.csv"
-        if not path.exists():
-            return None
-        with open(path, newline="", encoding="utf-8") as fh:
-            return [{"start_s": float(r["start_s"]), "end_s": float(r["end_s"]), "kind": r["kind"],
-                     "sound": r["sound"], "conf": float(r["conf"])} for r in csv.DictReader(fh)]
+    def folder_of(jid):
+        return data_dir / "videos" / get_job(jid)["id"]
+
+    def photo(jid, name):
+        """The photos are made after the analysis; for videos analysed before that existed, on the first request."""
+        folder = folder_of(jid)
+        if get_job(jid)["status"] == "done":
+            evidence.snapshots(folder)
+        if not (folder / name).exists():
+            raise HTTPException(404, "no photo")
+        return FileResponse(folder / name, media_type="image/jpeg")
 
     def get_job(jid):
         found = store.jobs(jid)
@@ -177,12 +184,60 @@ def create_app(data_dir=ROOT / "data" / "app", analyse=None, live=None, phone=No
 
     @app.get("/api/videos/{jid}")
     def video(jid: str):
-        return get_job(jid) | {"alerts": store.alerts(job_id=jid), "tracks": store.individuals(jid),
-                               "sounds": sounds(jid)}
+        folder = folder_of(jid)
+        more = evidence.details(folder)
+        return get_job(jid) | {"alerts": store.alerts(job_id=jid), "sounds": evidence.sounds(folder),
+                               "tracks": [t | more.get(t["track_id"], {}) for t in store.individuals(jid)]}
+
+    @app.delete("/api/videos/{jid}")
+    def delete_video(jid: str):
+        folder = folder_of(jid)
+        if get_job(jid)["status"] in ("queued", "running"):
+            raise HTTPException(409, "this video is still being analysed")
+        if folder.exists():
+            gone = folder.with_name(f"deleted_{jid}")
+            try:
+                folder.rename(gone)         # all or nothing: fails while a file is open
+            except OSError:
+                raise HTTPException(409, "the video is open in a player, close it and try again") from None
+            shutil.rmtree(gone, ignore_errors=True)
+        store.delete_job(jid)
+        return {"ok": True}
+
+    @app.get("/api/videos/{jid}/poster.jpg")
+    def poster(jid: str):
+        return photo(jid, "poster.jpg")
+
+    @app.get("/api/videos/{jid}/tracks/{tid}.jpg")
+    def track_photo(jid: str, tid: int):
+        return photo(jid, f"track_{tid}.jpg")
+
+    @app.get("/api/videos/{jid}/detections.csv")
+    def detections(jid: str):
+        path = folder_of(jid) / "input_detections.csv"
+        if not path.exists():
+            raise HTTPException(404, "not analysed yet")
+        return FileResponse(path, media_type="text/csv", filename=f"{Path(get_job(jid)['name']).stem}_detections.csv")
+
+    @app.get("/api/activity")
+    def activity():
+        out = []
+        for j in store.jobs():
+            if j["status"] != "done":
+                continue
+            folder = data_dir / "videos" / j["id"]
+            more, job = evidence.details(folder), {"job_id": j["id"], "video": j["name"], "created": j["created"]}
+            out += [job | {"source": "video", "kind": t["kind"], "label": t["label"], "track_id": t["track_id"],
+                           "start_s": t["first_s"], "end_s": t["last_s"],
+                           "conf": more.get(t["track_id"], {}).get("conf_max")} for t in store.individuals(j["id"])]
+            out += [job | {"source": "sound", "kind": s["kind"], "label": s["sound"], "track_id": None,
+                           "start_s": s["start_s"], "end_s": s["end_s"], "conf": s["conf"]}
+                    for s in evidence.sounds(folder) or []]
+        return out
 
     @app.get("/api/videos/{jid}/media")
     def media(jid: str):
-        path = data_dir / "videos" / get_job(jid)["id"] / "input_annotated.mp4"
+        path = folder_of(jid) / "input_annotated.mp4"
         if get_job(jid)["status"] != "done" or not path.exists():
             raise HTTPException(404, "not analysed yet")
         return FileResponse(path, media_type="video/mp4")
