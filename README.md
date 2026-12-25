@@ -806,6 +806,33 @@ More clear photos no longer help the clips; footage that looks like a camera tra
 
 `python scripts/training_view.py` opens a page that explains the training and follows a running one live.
 
+### v7: trained on camera-trap photos, not the default
+
+v7 is v6 fine-tuned for 50 epochs (78 minutes) with camera-trap photos of leopard, wild boar and striped hyena, plus
+empty scenes and other animals from the same cameras (`scripts/download_v7.py`, `scripts/build_yolo_dataset_v7.py`;
+source: LILA BC, CDLA-Permissive). The library has none of the other five species. Cameras in the test part have no
+photo in the training part.
+
+| `scripts/evaluate_v7.py`, `scripts/compare_v7_pipeline.py`, both at conf 0.40 | v4 | v7 |
+|---|---|---|
+| mAP@50, v2 test split | 0.828 | **0.834** |
+| Precision / recall, v2 test split | 0.94 / 0.74 | **0.95 / 0.77** |
+| False alarms, 248 negatives of the v2 test split | **28** | 40 |
+| False alarms, 787 validation negatives (`scripts/threshold_v7.py`) | 124 | 124 |
+| Recall, 301 camera-trap test photos | 0.56 | **0.81** |
+| Camera-trap leopard recall, day / night | 0.67 / 0.63 | **0.87 / 0.85** |
+| Camera-trap boar recall, day / night (only 10 night photos) | 0.36 / 0.60 | **0.73 / 0.80** |
+| Clips where the expected species is found | **6 / 10** | 5 / 10 |
+| Clip tracks with a wrong species | 7 | 7 |
+
+v7 is clearly better on camera-trap photos, but not in the clips: it loses the boar of boar_berlin and gives the
+hikers four false boar tracks instead of two. The rule set before the training was to switch only if both improve, so
+**v4 stays the default**. One clip more or less out of 14 is weak evidence, and the clips are mostly not camera-trap
+footage: for a real forest camera v7 is the one to try first (`SPECIES_MODEL` in `scripts/video_pipeline.py`; weights
+in `runs/species_v7/`). v4 never saw photos from this library, so part of the camera-trap gain is familiarity with it.
+
+`python scripts/training_view.py --job v7` shows the training round by round at http://localhost:8050.
+
 ## Setup on a new machine
 
 Large files are not in git (venv, photos, videos, weights). Rebuild them:
