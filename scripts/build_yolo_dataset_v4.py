@@ -51,13 +51,17 @@ def photographers():
     return out
 
 
+def fix_old(out):
+    """For a later version that has to change labels of older photos (build_yolo_dataset_v8.py)."""
+
+
 def main():
     old, out = ROOT / f"yolo_dataset_{OLD}", ROOT / f"yolo_dataset_{NEW}"
     v2.CACHE = ROOT / "results" / f"autolabels_{NEW}.json"
     with open(ROOT / "dataset" / f"manifest_{NEW}.csv", encoding="utf-8") as fh:
         manifest = {r["file"]: r for r in csv.DictReader(fh)}
     files = {d.name: sorted(f for f in d.glob("*.jpg") if f.name in manifest)
-             for d in sorted((ROOT / f"dataset_{NEW}").iterdir())}
+             for d in sorted(p for p in (ROOT / f"dataset_{NEW}").iterdir() if p.is_dir())}
     cache = v2.autolabel(files)
     known = photographers()
 
@@ -108,6 +112,7 @@ def main():
         for f in sorted(f for f in folder.glob("*.jpg") if f.name in manifest):
             add(f, f"neg_{f.name}", "", f"neg {folder.name}", IR_SHARE / 2)
 
+    fix_old(out)
     names = "\n".join(f"  {i}: {sp}" for i, sp in enumerate(v2.CLASSES))
     (out / "data.yaml").write_text(f"path: {out.as_posix()}\ntrain: images/train\nval: images/val\n"
                                    f"test: images/test\nnames:\n{names}\n")

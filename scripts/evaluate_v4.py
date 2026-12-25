@@ -97,7 +97,8 @@ def main():
                 c_rows[g, name, t] = f"{alarms(preds, t, cid['nilgai'])} / {other} of {len(files)}"
         for clip, frames in clips.items():
             found = [[(names[int(b.cls[0])], float(b.conf[0])) for b in
-                      model.predict(fr, conf=min(CONF, best[name]), imgsz=IMGSZ, verbose=False)[0].boxes]
+                      model.predict(fr, conf=min(CONF, best[name]), imgsz=IMGSZ, verbose=False,
+                                    agnostic_nms="dog" in cid)[0].boxes if names[int(b.cls[0])] != "dog"]
                      for fr in frames]
             for t in (CONF, best[name]):
                 got = [{sp for sp, c in x if c >= t} for x in found]
@@ -109,7 +110,8 @@ def main():
                           "|---|" + "---|" * len(runs)]
     row = lambda first, cell: f"| {first} | " + " | ".join(cell(r) for r in runs) + " |"
     lines += ["\nPrecision / recall per species:\n", *head("Species")]
-    lines += [row(sp, lambda r: f"{per_sp[r][k][0]:.2f} / {per_sp[r][k][1]:.2f}") for k, sp in names.items()]
+    lines += [row(sp, lambda r: f"{per_sp[r][k][0]:.2f} / {per_sp[r][k][1]:.2f}") for k, sp in names.items()
+              if all(k in per_sp[r] for r in runs)]         # v8 has one name more
     lines += ["\nNegatives with any species box:\n", *head("Negative type")]
     lines += [row(g, lambda r: neg_rows[r][g]) for g in neg_rows[runs[0]]]
     lines += ["\n### B. New photos (test part)\n", "Precision / recall:\n", *head("Species")]

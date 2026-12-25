@@ -53,7 +53,12 @@ def inside(a, b):
     return max(0, w) * max(0, h) / max(1, (a[2] - a[0]) * (a[3] - a[1]))
 
 
-def autolabel(files_by_species):
+def good(key, entry):
+    sp, name = key.split("/")
+    return (sp, int(name[-9:-4])) not in BAD and max((b[1] for b in entry["boxes"]), default=0) >= SURE
+
+
+def autolabel(files_by_species, good=good):
     from ultralytics import YOLO
     cache = json.loads(v2.CACHE.read_text()) if v2.CACHE.exists() else {}
     model = YOLO(str(WEIGHTS))
@@ -68,10 +73,6 @@ def autolabel(files_by_species):
                 print(f"{sp} {n}/{len(todo)} photos labelled", flush=True)
                 v2.CACHE.write_text(json.dumps(cache))
         v2.CACHE.write_text(json.dumps(cache))
-
-    def good(key, entry):
-        sp, name = key.split("/")
-        return (sp, int(name[-9:-4])) not in BAD and max((b[1] for b in entry["boxes"]), default=0) >= SURE
 
     return {k: e if good(k, e) else dict(e, boxes=[]) for k, e in cache.items()}
 

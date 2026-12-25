@@ -168,7 +168,9 @@ def detect(species_model, person_model, frame, conf, species_imgsz, generic_mode
     """Return [(label, conf, (x1, y1, x2, y2), is_person), ...] for one frame.
     conf is for the species model only, the other detectors have their own."""
     species, persons = [], []
-    r = species_model.predict(frame, conf=conf, imgsz=species_imgsz, verbose=False)[0]
+    # a model that also knows dogs: one name per animal, the surest one
+    one_name = "dog" in species_model.names.values()
+    r = species_model.predict(frame, conf=conf, imgsz=species_imgsz, agnostic_nms=one_name, verbose=False)[0]
     for b in r.boxes:
         species.append((species_model.names[int(b.cls[0])], float(b.conf[0]),
                         tuple(int(v) for v in b.xyxy[0].tolist()), False))

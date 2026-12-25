@@ -31,6 +31,7 @@ PHOTOS = ROOT / "data" / "yolo_dataset_v2" / "images" / "test"
 CACHE = ROOT / "data" / "results" / "training_view.json"
 PORT = 8050
 JOB = sys.argv[sys.argv.index("--job") + 1] if "--job" in sys.argv else None
+WANTED = {"v8": 3850}           # photos a download is going to fetch, where its log does not say so
 # test photos no version was trained on, chosen because they show a change; the last one is still wrong
 EXAMPLES = ["golden_jackal_22276773", "striped_hyena_46459148", "wild_boar_2462602", "nilgai_36559338",
             "leopard_1693416", "wild_boar_184662"]
@@ -74,6 +75,9 @@ def job(v):
     got = re.findall(r"^(\d+)/(\d+) photos", log, re.M)
     end = re.search(r"^done, (\d+) photos", log, re.M)
     n, of = (int(end[1]), int(end[1])) if end else map(int, got[-1]) if got else (0, 0)
+    if log and not end and not got:         # the log counts per species: take the list of what is there
+        n = max(0, read(data / "dataset" / f"manifest_{v}.csv").count("\n") - 1)
+        of = max(n, WANTED.get(v, 0))
     steps = [{"name": "Download photos", "done": bool(end), "begun": bool(log), "n": n, "of": of, "unit": "photos"}]
 
     log = read(data / f"build_{v}.log")

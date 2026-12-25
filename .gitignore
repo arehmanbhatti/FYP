@@ -84,3 +84,9 @@ data/dataset_v7/
 data/negatives_v7/
 data/yolo_dataset_v7/
 data/results/v7_review/
+
+# v8 dataset additions (rebuild with scripts/download_v8.py and build_yolo_dataset_v8.py)
+data/dataset_v8/
+data/negatives_v8/
+data/yolo_dataset_v8/
+data/results/v8_review/
