@@ -33,5 +33,5 @@ def test_a_neighbour_in_the_picture_does_not_count():
 
 
 def test_box_at_the_edge_of_the_frame():
-    m = Model((40, 0, 80, 40))
-    assert second_look(m, FRAME, (560, 0, 600, 40)) is None or m.shape == (60, 60)
+    m, box = Model((20, 0, 60, 40)), (560, 0, 600, 40)
+    assert second_look(m, FRAME, box) == ("nilgai", 0.9, box, False) and m.shape == (60, 60)
