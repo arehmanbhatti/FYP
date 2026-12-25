@@ -853,6 +853,22 @@ The false boar that remains in the hiking clip with v4 is the hikers' black dog,
 changes is that one, so the gain is shown on one video. Cost: about 34 ms on the frames that need it (43% of the
 analysed frames in these clips), on top of about 60 ms.
 
+### A dog check: tried, not in use
+
+The person model also knows "dog", so the same idea was tried against the black dog called wild boar: a named box that
+it sees as a dog, more surely than the species model is of its name, becomes unknown_animal (v4,
+`scripts/compare_dog_check.py`).
+
+| | no dog check | for every name | for wild_boar only |
+|---|---|---|---|
+| Right names lost, 701 on the validation photos | 0 | 10 (7 of 70 jackals) | 2 of 132 boars |
+| Wrong names removed, validation photos | 0 | 15 | 3 |
+| Clips where the expected species is found | 6 / 10 | 6 / 10 | 6 / 10 |
+| Tracks with a wrong species in the clips | 6 | 4 | 5 |
+
+It does remove the black dog, but it takes one jackal in ten, and jackal is already a weak species. For wild_boar only,
+gain and loss are about equal. A dog class in the next training would be the proper fix.
+
 ## Setup on a new machine
 
 Large files are not in git (venv, photos, videos, weights). Rebuild them:
