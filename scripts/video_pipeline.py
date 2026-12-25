@@ -13,7 +13,9 @@ Three detectors run on each processed frame, and a fourth one checks the first:
     since the species model has no human class
   - a small open-vocabulary model (YOLO-World, prompt "animal") that finds animals
     the species model does not know; these are reported as 'unknown_animal'
-    instead of being forced into one of the 8 species (turn off with --no-unknown)
+    instead of being forced into one of the 8 species (turn off with --no-unknown). The species model
+    then looks at each of them once more, cut out and enlarged: far animals are too small for it in the
+    whole frame. It must be surer than usual to give a name (scripts/second_look_eval.py)
   - MegaDetector (animal / person / vehicle, made for camera traps), only when the species model
     named something: a named "animal" that is really a person becomes a person. Hikers in dark
     clothes were called wild_boar by every version of the species model (scripts/compare_guard.py)
@@ -78,6 +80,8 @@ PERSON_CONF = 0.40    # the COCO person model fired on crocodiles and nilgai at 
 CHECK_MODEL = ROOT / "models" / "md_v1000.0.0-larch.pt"
 CHECK_CONF = 0.20     # chosen on the validation photos, see scripts/compare_guard.py
 CHECK_IOU = 0.30
+LOOK_CONF = 0.80      # second look at an unknown animal, chosen on the validation photos (scripts/second_look_eval.py)
+LOOK_MARGIN = 0.5     # border around the box, in box sizes on each side
 OUT_WIDTH = 960  # annotated video is downscaled to keep files small
 # When a species box and a person box cover the same object, the more confident one wins.
 # (v1 always trusted a person box above 0.5, which turned crocodiles and nilgai into people;
@@ -128,6 +132,25 @@ def check_people(species, persons, seen):
     return keep, persons
 
 
+def second_look(species_model, frame, box, imgsz=320):
+    """The species model on the enlarged surroundings of an unknown animal. (label, conf, box, False) or None."""
+    h, w = frame.shape[:2]
+    x1, y1, x2, y2 = box
+    half = max(x2 - x1, y2 - y1) * (0.5 + LOOK_MARGIN)
+    cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+    left, top = int(max(0, cx - half)), int(max(0, cy - half))
+    crop = frame[top:int(min(h, cy + half)), left:int(min(w, cx + half))]
+    if not crop.size:
+        return None
+    best = None
+    r = species_model.predict(crop, conf=LOOK_CONF, imgsz=imgsz, verbose=False)[0]
+    for b in r.boxes:
+        a = b.xyxy[0].tolist()
+        if iou((a[0] + left, a[1] + top, a[2] + left, a[3] + top), box) >= 0.4 and (not best or float(b.conf[0]) > best[1]):
+            best = (species_model.names[int(b.cls[0])], float(b.conf[0]), box, False)
+    return best
+
+
 def load_check():
     if CHECK_MODEL.exists():
         return YOLO(str(CHECK_MODEL))
@@ -152,17 +175,30 @@ def detect(species_model, person_model, frame, conf, species_imgsz, generic_mode
     r = person_model.predict(frame, conf=PERSON_CONF, classes=[0], verbose=False)[0]
     for b in r.boxes:
         persons.append(("person", float(b.conf[0]), tuple(int(v) for v in b.xyxy[0].tolist()), True))
-    if check_model is not None and species:
-        r = check_model.predict(frame, conf=CHECK_CONF, imgsz=640, verbose=False)[0]
-        species, persons = check_people(species, persons, [
-            (r.names[int(b.cls[0])], float(b.conf[0]), tuple(int(v) for v in b.xyxy[0].tolist())) for b in r.boxes])
+    seen = None
+
+    def check(named, people):
+        nonlocal seen
+        if check_model is None or not named:
+            return named, people
+        if seen is None:        # at most once a frame
+            r = check_model.predict(frame, conf=CHECK_CONF, imgsz=640, verbose=False)[0]
+            seen = [(r.names[int(b.cls[0])], float(b.conf[0]), tuple(int(v) for v in b.xyxy[0].tolist()))
+                    for b in r.boxes]
+        return check_people(named, people, seen)
+
+    species, persons = check(species, persons)
     found = resolve(species, persons)
     if generic_model is not None:
         r = generic_model.predict(frame, conf=UNKNOWN_CONF, verbose=False)[0]
         for b in r.boxes:
             box = tuple(int(v) for v in b.xyxy[0].tolist())
             if all(overlap(box, f[2]) < 0.3 for f in found):
-                found.append(("unknown_animal", float(b.conf[0]), box, False))
+                named = second_look(species_model, frame, box, species_imgsz)
+                if named:
+                    animal, person = check([named], [])
+                    named = (animal or person)[0]
+                found.append(named or ("unknown_animal", float(b.conf[0]), box, False))
     return found
 
 

@@ -45,7 +45,7 @@ export const STEPS = [
   { id: 'detect', title: 'Finding animals', tool: 'YOLO11, YOLO-World, MegaDetector', short: 'What is in this picture?',
     what: 'Three models look at every analysed frame. The first knows our 8 species, the second only looks for people, the third finds any other animal. When the first names an animal, a fourth model checks that it is not a person.',
     why: 'Without the third one, an elk would be forced into one of the 8 names. Now most such animals are reported as "unknown animal". And without the check, hikers in dark clothes were called wild boar.',
-    detail: ['Species model: YOLO11n, trained by us, at least 40% confidence', 'Person model: YOLO11n (COCO), at least 40%', 'Any animal: YOLO-World, at least 35%, only where the others found nothing', 'Person check: MegaDetector, only on frames where a species was named'] },
+    detail: ['Species model: YOLO11n, trained by us, at least 40% confidence', 'Person model: YOLO11n (COCO), at least 40%', 'Any animal: YOLO-World, at least 35%, only where the others found nothing', 'Second look: an unknown animal is cut out, enlarged and shown to the species model again, which must then be 80% sure', 'Person check: MegaDetector, only on frames where a species was named'] },
   { id: 'track', title: 'Tracking', tool: 'ByteTrack', short: 'Is it the same animal as before?',
     what: 'Boxes in following frames are joined into one track with a number, such as #3. All frames of a track vote on its name.',
     why: 'One bad frame cannot change the name. On our test clips, name changes on the same animal fell from 163 to 6.',

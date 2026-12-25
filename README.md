@@ -869,6 +869,22 @@ it sees as a dog, more surely than the species model is of its name, becomes unk
 It does remove the black dog, but it takes one jackal in ten, and jackal is already a weak species. For wild_boar only,
 gain and loss are about equal. A dog class in the next training would be the proper fix.
 
+### A second look at unknown animals (in use)
+
+The species model sees the whole frame at 320 pixels, so a far animal is only a few pixels wide and stays
+unknown_animal. Such a box is now cut out with a border, enlarged and shown to the same model again. The name counts
+only at 80% confidence or more. Border and limit were chosen on the validation photos, then read once on the test
+photos (`scripts/second_look_eval.py`):
+
+| v4 with the person check | without | second look |
+|---|---|---|
+| Clips where the expected species is found | 6 / 10 | **7 / 10** (the nilgai of nilgai_zoo) |
+| Tracks with a wrong species in the clips | 6 | **5** |
+| Unknown boxes on 1,657 test photos that get a name | - | 21 right, 13 wrong |
+| Test photos without the 8 species that get a name | **102 / 699** | 114 / 699 |
+
+So it is a gain with a price: about one new false alarm in 60 photos of look-alikes and empty scenes.
+
 ## Behaviour: moving or in place
 
 `scripts/behaviour.py` tells for every track, in videos and live, when it was moving and when it stayed in place. The
