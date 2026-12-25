@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ur-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Training kaise hoti hai</title>
+<style>
+:root{color-scheme:light;--plane:#f3f5f1;--surface:#fff;--ink:#16201a;--ink2:#57645c;--grid:#dfe5dc;--accent:#1a6b46;--soft:#e2efe7;--s1:#1f8a5b;--s2:#257de0;--good:#26a06a;--bad:#d2473a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--plane:#0e1411;--surface:#17201b;--ink:#e9efea;--ink2:#9fada5;--grid:#2b3730;--accent:#5cc193;--soft:#1d3529;--s1:#35a873;--s2:#338ced;--good:#3cb87e;--bad:#ef6a5c}}
+*{box-sizing:border-box}body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.55 Archivo,system-ui,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:auto;padding:32px 20px 64px}h1{font-size:30px;margin:0 0 4px;letter-spacing:-.02em}h2{font-size:20px;margin:0 0 4px}p{margin:0;max-width:70ch}.dim{color:var(--ink2)}
+section{background:var(--surface);border:1px solid var(--grid);border-radius:12px;padding:22px;margin-top:22px}
+.big{font-size:40px;font-weight:650;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}.row{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end}
+.bar{height:12px;border-radius:6px;background:var(--grid);overflow:hidden;margin:16px 0 8px}.bar i{display:block;height:100%;background:var(--s1);transition:width .6s}
+button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:7px 13px;cursor:pointer}button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.two{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:16px}
+.pic{position:relative;border-radius:8px;overflow:hidden;background:#000;line-height:0}.pic img{width:100%;display:block}
+.box{position:absolute;border:3px solid;border-radius:3px;transition:all .7s ease}.box b{position:absolute;left:-3px;top:-3px;transform:translateY(-100%);font:600 13px/1.5 system-ui;color:#fff;padding:0 7px;white-space:nowrap;border-radius:3px 3px 0 0}.box.low b{top:0;transform:none;border-radius:0 0 3px 0}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-content:start}.steps li{padding:12px 14px;border-radius:8px;border:1px solid var(--grid)}.steps li.on{background:var(--soft);border-color:var(--accent)}.steps b{display:block}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}figure{margin:0}.frame{height:230px;display:flex;align-items:center;justify-content:center;background:#0b0f0d;border-radius:8px;overflow:hidden}.frame .pic{border-radius:0}.frame img{width:auto;height:auto;max-width:100%;max-height:230px}figcaption{margin-top:8px;font-size:15px}figcaption small{display:block;color:var(--ink2);font-size:12px}
+.ok{color:var(--good);font-weight:650}.no{color:var(--bad);font-weight:650}svg{width:100%;height:auto;display:block;overflow:visible}svg text{fill:var(--ink2);font:12px system-ui}.key{display:flex;gap:18px;font-size:14px;margin:6px 0}.key i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:13px;line-height:1.45;padding:6px 10px;border-radius:6px;white-space:nowrap;display:none}.chart{position:relative}details{margin-top:14px}table{border-collapse:collapse;font-size:14px;margin-top:8px}td,th{padding:4px 16px 4px 0;text-align:right;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}.scroll{max-height:260px;overflow:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<h1>Training kaise hoti hai</h1><p class="dim">Model ko hazaron photos bar bar dikhai jati hain. Har dafa wo andaza lagata hai, apni ghalti dekhta hai aur thora sa theek hota hai.</p>
+
+<section aria-live="polite"><h2 id="now">Abhi ki training</h2><div class="row" style="margin-top:12px"><div><div class="big" id="round">...</div><div class="dim">round</div></div><div><div class="big" id="left">...</div><div class="dim" id="leftnote">baqi (andaza)</div></div><div><div class="big" id="fixes">...</div><div class="dim">dafa model ne khud ko theek kiya</div></div></div>
+<div class="bar"><i id="bar" style="width:0"></i></div><p class="dim" id="inside"></p></section>
+
+<section><h2>Ek round ke andar kya hota hai</h2><p class="dim">Ek round matlab saari training photos ek dafa. Photos 16, 16 ke group mein aati hain, aur har group par ye 4 kaam hote hain.</p>
+<div class="two"><div><div class="pic" id="demo"><img src="/photo/golden_jackal_22276773.jpg" alt="Golden jackal ki photo"></div><p class="dim" style="font-size:14px;margin-top:8px">Ye harkat sirf samjhane ke liye hai. Asli farq har group par bohat chota hota hai.</p></div>
+<div><ol class="steps" id="steps"><li><b>1. Photo dikhana</b>Model ko sirf photo milti hai, jawab nahi.</li><li><b>2. Andaza</b>Model box banata hai aur naam batata hai.</li><li><b>3. Ghalti naapna</b>Asli jawab (hara box) se muqabla. Jitna farq, utni bari ghalti.</li><li><b>4. Theek hona</b>Model ke lakhon number thore se badalte hain, taake agli dafa ghalti kam ho.</li></ol><button id="play" style="margin-top:12px">Rokein</button></div></div></section>
+
+<section><h2>Asli nateeja: wohi photo, har model</h2><p class="dim">Ye photos kisi bhi model ne training mein nahi dekhi. Neeche se model badlo aur dekho ke jawab kaise badla.</p>
+<div class="tabs" id="stages"></div><p id="stagenote" style="margin-bottom:16px"></p><div class="grid" id="examples"></div>
+<p class="dim" style="font-size:14px;margin-top:16px">Ye 6 photos farq dikhane ke liye chuni gayi hain, ye poora imtihan nahi. Aakhri photo par v4 ab bhi ghalat hai.</p></section>
+
+<section><h2>Seekhne ka graph</h2><p class="dim">Har round ke baad ka hisaab. v1 aur v2 ne hamari species pehli dafa seekhin, is liye un mein farq saaf dikhta hai. v3 se har model pichle model se aagy barha, is liye us ki lakeer shuru se hi achi hai.</p>
+<div class="tabs" id="runs"></div><div class="two"><div><b>Ghalti (kam ho to acha)</b><div class="key"><span><i style="background:var(--s2)"></i>Training photos</span><span><i style="background:var(--s1)"></i>Imtihan ki photos</span></div><div class="chart" id="c1"></div></div>
+<div><b>Nateeja imtihan mein (zyada ho to acha)</b><div class="key"><span><i style="background:var(--s2)"></i>Kitne janwar pakre</span><span><i style="background:var(--s1)"></i>Kul score (mAP@50)</span></div><div class="chart" id="c2"></div></div></div>
+<p class="dim" style="font-size:14px;margin-top:12px">Imtihan ki photos har version mein alag thin, is liye do versions ke score is graph se aapas mein mat milana.</p>
+<details><summary>Numbers ki table</summary><div class="scroll"><table id="table"></table></div></details></section>
+
+<section><h2>Model photos ko aise dekhta hai</h2><p class="dim" style="margin-bottom:14px">Training mein 4 photos jor kar, kaat kar aur rang badal kar dikhai jati hain, taake model photo ratta na maare balke janwar pehchanna seekhe. Boxes par number species ka hai. Jin mein box nahi, wahan model ko chup rehna seekhna hai.</p><img id="batch" alt="Training ki 16 photos ka ek group" style="max-width:100%;border-radius:8px"></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),get=u=>fetch(u).then(r=>r.json()),nice=s=>s.replaceAll('_',' '),calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+function box(p,b,text,color){const d=document.createElement('div');d.className='box'+(b[1]<.12?' low':'');d.style.cssText=`left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%;border-color:${color}`;const t=document.createElement('b');t.textContent=text;t.style.background=color;d.append(t);p.append(d);return d}
+const clear=p=>p.querySelectorAll('.box').forEach(b=>b.remove())
+
+// live
+let newest,shown
+async function live(){try{const s=await get('/run/'+newest),n=s.rows.length,done=n>=s.total,st=s.step
+ $('now').textContent=done?`Training ${s.version} mukammal`:`Abhi ki training: ${s.version}`
+ $('round').textContent=`${done?n:Math.min(s.total,st?st.round:n+1)} / ${s.total}`
+ const part=!done&&st&&st.round===n+1?st.done/st.of:0,last=s.rows.slice(-4),per=last.length>1?(last.at(-1).time-last[0].time)/(last.length-1):null
+ $('bar').style.width=(n+part)/s.total*100+'%'
+ $('left').textContent=done?'0 min':per?Math.max(1,Math.round((s.total-n-part)*per/60))+' min':'...'
+ $('fixes').textContent=st?((n+part)*st.of|0).toLocaleString('en'):'-'
+ $('inside').textContent=done?'Saare rounds ho gaye. Ab naye model ka purane se muqabla hota hai.':st?(st.round>n?`Is round mein ${st.done} mein se ${st.of} group ho gaye. `.replace(`${st.done} mein se ${st.of}`,`${st.of} mein se ${st.done}`):'')+'Round poora hone par model ka imtihan un photos par hota hai jin se wo seekhta nahi.':''
+ if(shown===newest)draw(s)}catch(e){$('inside').textContent='Page ka server band hai. Dobara chalao, phir page refresh karo.'}}
+
+// animation
+let step=-1,timer,truth,guess
+const show=()=>{step=(step+1)%4;[...$('steps').children].forEach((l,i)=>l.classList.toggle('on',i===step));const p=$('demo'),t=truth,css=getComputedStyle(document.documentElement),g=css.getPropertyValue('--good'),r=css.getPropertyValue('--bad')
+ if(step===0)clear(p);if(step===1)guess=box(p,[t[0]-.12<0?0:t[0]-.12,t[1]+.14,t[2]-.16,Math.min(1,t[3]+.1)],'nilgai?',r);if(step===2)box(p,t,'asli: golden jackal',g)
+ if(step===3&&guess){Object.assign(guess.style,{left:t[0]*100-1+'%',top:t[1]*100+1.5+'%',width:(t[2]-t[0])*100+1+'%',height:(t[3]-t[1])*100-.5+'%'});guess.firstChild.textContent='golden jackal?';guess.classList.add('low')}}
+function play(on){clearInterval(timer);timer=on?setInterval(show,2200):0;$('play').textContent=on?'Rokein':'Chalayein'}
+$('play').onclick=()=>play(!timer)
+
+// stages
+const NOTE={coco:'Bana banaya model (COCO). Is ne hamari 8 species kabhi nahi seekhin, is liye qareeb tareen naam deta hai: dog, horse, bear.',v1:'v1: pehli training, thori si photos. Kuch theek, lekin naam aksar ghalat.',v2:'v2: zyada photos, aur aisi photos bhi jin mein hamare janwar nahi.',v3:'v3: nilgai aur us jaise janwaron par khaas training.',v4:'v4: boar, jackal, chinkara aur mor ki 1,400 nayi photos. Dashboard abhi yehi istemal karta hai.'},TAB={coco:'Training se pehle'}
+let ex
+function stage(k){[...$('stages').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('stagenote').textContent=NOTE[k];$('examples').replaceChildren(...ex.map(e=>{const f=document.createElement('figure'),fr=document.createElement('div'),p=document.createElement('div'),im=new Image,c=document.createElement('figcaption'),d=e.stages[k],ok=d.some(x=>x.label===e.species),bad=d.filter(x=>x.label!==e.species)
+ fr.className='frame';p.className='pic';im.src=`/photo/${e.id}.jpg`;im.alt=nice(e.species);p.append(im);d.forEach(x=>box(p,x.box,`${nice(x.label)} ${Math.round(x.conf*100)}%`,x.label===e.species?'var(--good)':'var(--bad)'));fr.append(p)
+ const s=document.createElement('span');s.className=ok&&!bad.length?'ok':'no';s.textContent=ok&&!bad.length?'✓ Sahi':bad.length?'✗ Ghalat: '+nice(bad[0].label):'✗ Nahi pakra';const m=document.createElement('small');m.textContent=e.credit;c.append(`Asal mein: ${nice(e.species)}. `,s,m);f.append(fr,c);return f}))}
+
+// charts
+function chart(el,rows,total,keys,pct){const W=460,H=230,L=42,B=26,all=rows.flatMap(r=>keys.map(k=>r[k[0]])),hi=pct?1:Math.max(...all)*1.05,X=n=>L+(n-1)/(Math.max(2,total)-1)*(W-L-8),Y=v=>8+(1-v/hi)*(H-B-8),f=v=>pct?Math.round(v*100)+'%':v.toFixed(2)
+ const ticks=[0,.25,.5,.75,1].map(t=>t*hi),xs=[1,...[.25,.5,.75,1].map(t=>Math.round(total*t))]
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${keys.map(k=>k[2]).join(' aur ')} har round mein">${ticks.map(t=>`<line x1="${L}" x2="${W-8}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${L-7}" y="${Y(t)+4}" text-anchor="end">${f(t)}</text>`).join('')}${xs.map(x=>`<text x="${X(x)}" y="${H-6}" text-anchor="middle">${x}</text>`).join('')}<line class="h" y1="8" y2="${H-B}" stroke="var(--ink2)" stroke-dasharray="3 3" visibility="hidden"/>${keys.map(k=>`<path d="${rows.map((r,i)=>(i?'L':'M')+X(r.round)+' '+Y(r[k[0]])).join('')}" fill="none" stroke="${k[1]}" stroke-width="2" stroke-linejoin="round"/>${rows.length?`<circle cx="${X(rows.at(-1).round)}" cy="${Y(rows.at(-1)[k[0]])}" r="4" fill="${k[1]}" stroke="var(--surface)" stroke-width="2"/>`:''}`).join('')}</svg><div class="tip"></div>`
+ const svg=el.firstChild,tip=el.lastChild,h=svg.querySelector('.h');svg.onpointermove=e=>{if(!rows.length)return;const b=svg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W,r=rows.reduce((a,c)=>Math.abs(X(c.round)-x)<Math.abs(X(a.round)-x)?c:a);h.setAttribute('x1',X(r.round));h.setAttribute('x2',X(r.round));h.setAttribute('visibility','visible');tip.innerHTML=`<b>Round ${r.round}</b><br>${keys.map(k=>`${k[2]}: ${f(r[k[0]])}`).join('<br>')}`;tip.style.display='block';const px=X(r.round)/W*b.width;tip.style.left=Math.max(0,Math.min(b.width-tip.offsetWidth,px+(px>b.width/2?-tip.offsetWidth-12:12)))+'px';tip.style.top='12px'};svg.onpointerleave=()=>{tip.style.display='none';h.setAttribute('visibility','hidden')}}
+let drawn=''
+function draw(s){const id=s.version+s.rows.length;if(id===drawn)return;drawn=id
+ chart($('c1'),s.rows,s.total,[['train','var(--s2)','Training'],['exam','var(--s1)','Imtihan']]);chart($('c2'),s.rows,s.total,[['found','var(--s2)','Pakre'],['score','var(--s1)','Score']],true)
+ $('table').innerHTML='<tr><th>Round</th><th>Ghalti, training</th><th>Ghalti, imtihan</th><th>Pakre</th><th>Score</th></tr>'+s.rows.map(r=>`<tr><td>${r.round}</td><td>${r.train.toFixed(2)}</td><td>${r.exam.toFixed(2)}</td><td>${Math.round(r.found*100)}%</td><td>${Math.round(r.score*100)}%</td></tr>`).join('')}
+async function run(v){shown=v;[...$('runs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===v));$('batch').src=`/batch/${v}.jpg`;draw(await get('/run/'+v))}
+const tab=(to,k,text,fn)=>{const b=document.createElement('button');b.dataset.k=k;b.textContent=text;b.onclick=()=>fn(k);$(to).append(b)}
+;(async()=>{const vs=await get('/versions');newest=vs.at(-1);ex=await get('/examples');truth=ex[0].truth[0]
+ Object.keys(NOTE).forEach(k=>tab('stages',k,TAB[k]||k,stage));stage('coco')
+ ;[...vs].sort((a,b)=>a.slice(1)-b.slice(1)).filter(v=>v!=='v12').forEach(v=>tab('runs',v,v===newest?v+' (sab se naya)':v,run));await run(newest);await live();setInterval(live,5000)
+ show();if(calm){play(false);show();show()}else play(true)})()
+</script></body></html>
