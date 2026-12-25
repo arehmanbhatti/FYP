@@ -12,6 +12,9 @@ import build_yolo_dataset_v4 as base
 
 base.NEW, base.OLD, base.SEED = "v5", "v4", 45
 base.OLD_MANIFESTS += ("manifest_v4.csv",)
+# boxes on herons, buffaloes and a zebra instead of the mugger / leopard
+base.SKIP = {36693560, 76700678, 150649821, 195444899, 224183320,
+             299026260, 333758526, 342354501, 345677353, 387824218, 388747763}
 
 if __name__ == "__main__":
     base.main()

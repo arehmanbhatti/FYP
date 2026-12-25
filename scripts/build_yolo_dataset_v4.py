@@ -22,9 +22,10 @@ import numpy as np
 import build_yolo_dataset_v2 as v2
 
 ROOT = v2.ROOT
-NEW, OLD = "v4", "v3"               # build_yolo_dataset_v5.py sets its own, also the two below
+NEW, OLD = "v4", "v3"               # build_yolo_dataset_v5.py sets its own, also the three below
 OLD_MANIFESTS = ("attribution.csv", "manifest_v2.csv", "manifest_v3.csv")
 SEED = 44
+SKIP = set()                         # observation ids whose boxes sit on another animal, found by eye
 IR_SHARE = 0.20                     # the old boar / jackal photos already have IR copies
 GRAY = 12                           # mean colour saturation below this: a real night (IR) photo
 
@@ -94,7 +95,7 @@ def main():
         cid = v2.CLASSES.index(sp)
         for f in photos:
             entry = cache[f"{sp}/{f.name}"]
-            boxes = v2.merge(entry)
+            boxes = [] if int(f.stem.rsplit("_", 1)[1]) in SKIP else v2.merge(entry)
             if not boxes:
                 stats[sp, "dropped"] += 1
                 continue
